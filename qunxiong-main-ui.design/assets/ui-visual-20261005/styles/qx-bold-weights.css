@@ -1,0 +1,77 @@
+/* ===========================================================================
+   qx-bold-weights.css · 游戏 DOM 字重「原值 +100」（上限 900，字号不动）
+   任务 UI_OCHRE_BOLD_HUMAN_RETRY2_20261003 · 任务 B
+   ---------------------------------------------------------------------------
+   本文件只做一件事：font-weight。**零 font-size、零 font-family、零 opacity、
+   零 color、零 display** —— 所以固定成品按钮里被隐藏的旧 DOM 文字
+   （v6-delib-bind.css 的 font-size:0 + color:transparent !important）仍然不可见，
+   地图字图集与烘入位图的按钮字也**完全没有**被加粗。
+
+   三个必须处理的来源（qa/font-weight-audit.json 逐条列出实际 selector 与原值）：
+
+   ① 继承基准
+      页面全部样式（qx-ui.css + v3/v6 共 11 个 CSS + 5 个内联 <style>）**没有任何一条
+      给 body / html / #app 声明 font-weight** ⇒ 原值来自 CSS 初始值 400。
+      把 body 抬到 500，所有「继承型」文字即 +100。
+
+   ② UA 相对关键字 bolder / font 简写（不处理就 +100 失效，这是最容易漏的一条）
+      · <b> / <strong> 的 UA 规则是 font-weight:bolder。bolder 是**相对继承值**解析的：
+        继承 400 时得 700，继承 500 时**仍得 700** —— 只改 body 的话 <b> 一个字都不会变粗。
+        故显式钉住这些宿主选择器为 800（= 原 700 + 100）。
+      · <th> 的 UA 规则是 font-weight:bold(700) ⇒ 同样钉 800。
+      · button / input / select / textarea 的 UA 规则是 font 简写
+        `font: 400 13.333px Arial`，它把 font-weight **重置**为 400，因此这些控件
+        不从 body 继承 ⇒ 单独抬到 500。（实测全部作者 CSS 中 font 简写 0 条。）
+
+   ③ 作者显式声明的 19 条 font-weight
+      逐条按「原值 +100」改写，选择器**原样保留**（含 !important），因此仍是可数的
+      十几行，不是巨型重复 CSS。
+
+   为什么用 !important：
+     页面 head 里挂了 Tailwind browser 4.3.1 的运行时 CDN，它在**运行时**注入 reset，
+     注入位置与顺序无法离线核实（且 tailwindcss <style type="text/tailwindcss"> 里
+     确实重置了 h1..h6 的 font-weight:inherit）。用 !important 可以让「+100」不依赖
+     注入顺序。本页已核：DOM 与 qx-ui.js 中 font-thin/lighter 之类的字重工具类 **0 个**。
+   =========================================================================== */
+
+/* ── ① 继承基准：初始 400 → 500 ── */
+body { font-weight: 500 !important; }
+
+/* ── ② UA 相对关键字的宿主：原 700（bolder/bold）→ 800 ── */
+b, strong, th { font-weight: 800 !important; }
+
+/* ── ② UA font 简写把表单控件钉在 400：→ 500 ── */
+button, input, select, textarea { font-weight: 500 !important; }
+
+/* ── ③ 作者显式声明逐条 +100（选择器与 !important 原样保留）── */
+/* 原 normal(400) */
+h1, h2, h3, h4,
+.era b,
+.res-item b,
+#tip .row b,
+.qx-opt b,
+.qx-delib-done b,
+.qx-lines h4,
+.qx-table th { font-weight: 500 !important; }
+
+/* 原 500 */
+#leftPanel .kv .v,
+#mBody .kv .v,
+.v3-tier-head .t { font-weight: 600 !important; }
+/* 原 500，但被 v6-panels.css 的 !important 覆盖了内联 normal ⇒ 有效原值 500 */
+.msg-item b { font-weight: 600 !important; }
+
+/* 原 600 */
+.mini-info .mname { font-weight: 700 !important; }
+/* 原 600（作者原为 !important） */
+#modal .modal-body b { font-weight: 700 !important; }
+
+/* 原 400（作者原为 !important，逐个 id 保留） */
+html[data-v6="on"] button#btn-load,
+html[data-v6="on"] button#btn-theme,
+html[data-v6="on"] button#btn-help,
+html[data-v6="on"] button#btn-orient,
+html[data-v6="on"] button#btn-audio { font-weight: 500 !important; }
+
+/* 上限自检：若将来某条原值 ≥ 800，本表需要写 900 而不是溢出。
+   规则：newWeight = min(original + 100, 900)。当前 19 条最大原值为 600 ⇒ 最大 700。 */

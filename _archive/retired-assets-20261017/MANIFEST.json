@@ -1,0 +1,119 @@
+{
+  "created_at": "2026-10-17",
+  "session": "RETIRED_ASSETS_ARCHIVE_20261017",
+  "actor": "opencode",
+  "purpose": "移出 12 个非运行时资产（真孤儿为 0；8 个 Retired + 3 张非运行时底图 + 1 个已孤儿 CSS），合计 3803188 B",
+  "reference_scan": {
+    "method": "game-shell.html 的 61 个 script/link 路径 -> 60 个真实 js/css + 页面本身，逐文件全文搜文件名",
+    "scan_sources": 60,
+    "hits": 13,
+    "verdict": "13 条命中经块注释状态机逐行复核，**全部是注释**（8 条 game-shell.html 的 <!-- Retired -->、5 条 CSS/JS 注释内），**无一条代码引用**"
+  },
+  "files": [
+    {
+      "archived_rel": "assets/舆图-绢本-辨识.png",
+      "original_rel": "qunxiong-main-ui.design/assets/舆图-绢本-辨识.png",
+      "bytes": 1145174,
+      "sha256": "A59E41CB41875B3A398489306DD5E0FE09AB9DEC33B2559B878631FA5B4F2252",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/舆图-绢本-克制.png",
+      "original_rel": "qunxiong-main-ui.design/assets/舆图-绢本-克制.png",
+      "bytes": 1158138,
+      "sha256": "9F1350F9F25D8B62B34117E90BB418B75459AB25E6307C175E44351788583A17",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/舆图-绢本.png",
+      "original_rel": "qunxiong-main-ui.design/assets/舆图-绢本.png",
+      "bytes": 1169848,
+      "sha256": "C55DAAEAEC202C1368A918C442984EF315EA0F9CE9DED0BBFA5829B1E164EDC1",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/shell-themes.css",
+      "original_rel": "qunxiong-main-ui.design/assets/shell-themes.css",
+      "bytes": 18889,
+      "sha256": "F4C4788B1BCC9FC1ED62CA8DED3E9FF9AD9C66C0EF559522734D4D81E92FA7F1",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/ui-visual-20261005/scripts/v6/v6-delib-bind.js",
+      "original_rel": "qunxiong-main-ui.design/assets/ui-visual-20261005/scripts/v6/v6-delib-bind.js",
+      "bytes": 21980,
+      "sha256": "7530CD54BBD5F398C2D9D0BF98C868D5D26F13FFC38CFD9E97528B4E9A1586DE",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/ui-visual-20261005/scripts/v6/v6-plaque.js",
+      "original_rel": "qunxiong-main-ui.design/assets/ui-visual-20261005/scripts/v6/v6-plaque.js",
+      "bytes": 8322,
+      "sha256": "178BF3E832AE6873A0539C1F26498BBCF93FD0458429AE38DB9E787BD47EAEE3",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/ui-visual-20261005/styles/v6-btnsrc.css",
+      "original_rel": "qunxiong-main-ui.design/assets/ui-visual-20261005/styles/v6-btnsrc.css",
+      "bytes": 32428,
+      "sha256": "DEA976C204C810932BD44D56B9C4098ADD4BBB2601CBC6418CFCA460EBBDD717",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/ui-visual-20261005/styles/v6-buttons-complete.css",
+      "original_rel": "qunxiong-main-ui.design/assets/ui-visual-20261005/styles/v6-buttons-complete.css",
+      "bytes": 17350,
+      "sha256": "5FE92260278BBAC42CA7878E76388B309CAAEE4EE7877791983D080990C8462B",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/ui-visual-20261005/styles/v6-delib-bind.css",
+      "original_rel": "qunxiong-main-ui.design/assets/ui-visual-20261005/styles/v6-delib-bind.css",
+      "bytes": 50548,
+      "sha256": "8A49F75DBFDDB0EAF184A8C38DA146E6400FC82507D7DE5873A15A95A7BE6805",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/ui-visual-20261005/styles/v6-frame.css",
+      "original_rel": "qunxiong-main-ui.design/assets/ui-visual-20261005/styles/v6-frame.css",
+      "bytes": 17191,
+      "sha256": "C5FE892C53EC3E28DFBF6E9CF813636B73A863863B84A820ED8968BEC66ABD1B",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/ui-visual-20261005/styles/v6-paper-cinnabar.css",
+      "original_rel": "qunxiong-main-ui.design/assets/ui-visual-20261005/styles/v6-paper-cinnabar.css",
+      "bytes": 156449,
+      "sha256": "AC800D67FFCDC5D0616C134B892160A55DFCA920E5803CDA910A0B280075EA0E",
+      "action": "MOVE"
+    },
+    {
+      "archived_rel": "assets/ui-visual-20261005/styles/v6-plaque.css",
+      "original_rel": "qunxiong-main-ui.design/assets/ui-visual-20261005/styles/v6-plaque.css",
+      "bytes": 6871,
+      "sha256": "5031FA2ABE9F7F4CDD0DCFA1D46EC50B1C3DF6E6C4860C92116B7CABF8C0318F",
+      "action": "MOVE"
+    }
+  ],
+  "total_bytes": 3803188,
+  "restore": {
+    "script": "RESTORE.ps1",
+    "note": "逐条按 original_rel 移回 qunxiong-main-ui.design/assets/，校验 sha256",
+    "default": "dry-run, writes nothing",
+    "apply": "add -Apply"
+  },
+  "protected_untouched": [
+    "qunxiong-main-ui.design/pages/**",
+    "qunxiong-main-ui.design/assets/qx-*.js",
+    "qunxiong-main-ui.design/assets/qx-ui.*",
+    "qunxiong-main-ui.design/assets/qx-map*",
+    "tests/**",
+    "verify/**",
+    "qa/**",
+    "docs/**",
+    "_seed-tmp/**",
+    "opencode-relay/**",
+    "preview/**"
+  ],
+  "post_check": "四组规则测试 549/549 全绿（归档后复跑）"
+}

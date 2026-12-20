@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群雄 · 主界面预览 A 素宣棋局</title>
+<style>
+/* ===============================================================   A「素宣棋局」· 浅宣纸 · 墨阶 · 少量朱砂
+   构图：经典三分栏，地图居中占视觉中心，左右纸面留白型信息带   ===============================================================*/
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+:root{
+  --font-serif:"Songti SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --paper:#f4f3ee;      /* 宣纸底 */
+  --panel:#faf9f5;      /* 纸面 */
+  --panel-2:#efeee7;    /* 次级纸面 */
+  --sunk:#e9e7df;
+  --ink-1:#141412;      /* 浓墨 */
+  --ink-2:#37352f;      /* 正文 */
+  --ink-3:#605d56;      /* 次级 5.9:1 */
+  --ink-4:#6b6861;      /* 辅助 5.0:1 */
+  --hair:#dcd9d1;       /* 发丝 */
+  --hair-2:#c0bcb2;
+  --red:#c23b22;        /* 朱砂：唯一饱和色 */
+  --red-ink:#a82f18;
+  --sea:#dcebee;
+  --top-h:46px;--nav-h:46px;--left-w:316px;--right-w:304px;
+}
+html{color-scheme:light;background:var(--paper)}
+body{
+  font-family:var(--font-sans);font-size:13px;line-height:1.7;
+  color:var(--ink-2);background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+b,strong{font-weight:600}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;font-weight:normal}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.serif,.era,.sec,.prov-name,.pname,.af-tag,.lh-label{font-family:var(--font-serif)}
+
+#app{
+  display:grid;height:100vh;width:100vw;
+  grid-template-rows:var(--top-h) minmax(0,1fr) var(--nav-h);
+  grid-template-columns:var(--left-w) 1fr var(--right-w);
+  grid-template-areas:"top top top" "left map right" "nav nav nav";
+  background:var(--paper);
+}
+#app>*{min-height:0}
+
+/* ── 顶栏：一条通栏细纸，纯数据 ── */
+.topbar{
+  grid-area:top;display:flex;align-items:center;
+  background:var(--panel);border-bottom:1px solid var(--hair);
+  padding:0 18px;min-width:0;z-index:30;
+}
+.brand{
+  margin:0 14px 0 0;padding:0;white-space:nowrap;
+  font-family:var(--font-serif);font-size:17px;font-weight:600;
+  letter-spacing:5px;color:var(--ink-1);line-height:1;
+}
+.era{
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  font-family:var(--font-serif);font-size:15px;letter-spacing:2px;color:var(--ink-1);
+  padding-right:16px;margin-right:4px;border-right:1px solid var(--hair);
+}
+.era .dyn,.era .season{color:var(--ink-3);font-size:13px;letter-spacing:1px}
+.era b{font-weight:600}
+.res{display:flex;align-items:center;flex:1;min-width:0;overflow:hidden}
+.res-item{
+  display:flex;align-items:baseline;gap:5px;white-space:nowrap;
+  padding:0 15px;min-height:24px;line-height:24px;
+  font-size:12.5px;color:var(--ink-3);
+  border-right:1px solid var(--hair);
+}
+.res-item:first-child{padding-left:12px}
+.res-item b{font-size:15.5px;color:var(--ink-1);letter-spacing:.3px;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.res-item .unit{font-size:11.5px;color:var(--ink-4)}
+.res-item .rk{font-family:var(--font-serif);letter-spacing:1px}
+.ap{
+  margin-left:auto;padding-left:16px;white-space:nowrap;
+  font-size:12px;color:var(--ink-3);letter-spacing:1px;
+}
+.ap b{font-size:15px;color:var(--ink-1);margin:0 3px;
+  font-variant-numeric:tabular-nums}
+
+/* ── 左：选中势力 + 行动区 ── */
+.left{
+  grid-area:left;display:flex;flex-direction:column;min-width:0;
+  background:var(--panel);border-right:1px solid var(--hair);z-index:20;
+}
+.left-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 16px 8px;border-bottom:1px solid var(--hair);
+  background:var(--panel-2);flex-shrink:0;
+}
+.lh-label{font-size:11.5px;letter-spacing:4px;color:var(--ink-3)}
+.lh-name{font-family:var(--font-serif);font-size:16px;letter-spacing:4px;color:var(--ink-1)}
+.left-scroll{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 10px;
+  scrollbar-width:thin;scrollbar-color:var(--hair-2) var(--panel)}
+.left-scroll::-webkit-scrollbar{width:8px}
+.left-scroll::-webkit-scrollbar-track{background:var(--panel)}
+.left-scroll::-webkit-scrollbar-thumb{background:var(--hair-2);border-radius:4px}
+
+.prov-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.prov-name{font-family:var(--font-serif);font-size:30px;letter-spacing:9px;
+  color:var(--ink-1);line-height:1.15}
+.prov-sub{font-size:11.5px;letter-spacing:2px;color:var(--ink-3);margin-top:5px}
+.seal{
+  width:34px;height:34px;flex-shrink:0;margin-top:3px;
+  display:grid;place-items:center;
+  font-family:var(--font-serif);font-size:19px;color:#faf9f5;
+  background:var(--red);border:1px solid var(--red-ink);
+  box-shadow:inset 0 0 0 1.5px rgba(250,249,245,.55);
+}
+.sec{
+  display:flex;align-items:center;gap:9px;
+  margin:15px 0 9px;font-family:var(--font-serif);
+  font-size:13.5px;letter-spacing:5px;color:var(--ink-1);
+}
+.sec::before{content:"";width:6px;height:6px;background:var(--red);border-radius:1px;flex-shrink:0}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--hair-2),transparent)}
+
+.act-primary{
+  display:block;width:100%;margin-bottom:8px;
+  font-family:var(--font-serif);font-size:16px;letter-spacing:10px;
+  padding:9px 12px 8px;color:var(--panel);
+  background:var(--ink-1);border:1px solid var(--ink-1);
+}
+.act-primary:hover{background:#000}
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.act-grid button{
+  font-size:14.5px;letter-spacing:5px;padding:8px 4px 7px;
+  color:var(--red-ink);background:transparent;border:1px solid var(--red);
+}
+.act-grid button:hover{background:rgba(194,59,34,.07)}
+.act-grid button.alt{color:var(--ink-2);border-color:var(--hair-2);background:var(--panel-2)}
+.act-grid button.alt:hover{background:var(--sunk)}
+.act-hint{margin:8px 0 0;font-size:11px;line-height:1.6;color:var(--ink-4);letter-spacing:.4px}
+
+.occ-row{display:flex;align-items:center;gap:8px;margin-top:9px}
+.occ-btn{
+  flex:1;font-size:13.5px;letter-spacing:4px;padding:7px 6px 6px;
+  color:var(--ink-2);background:var(--panel-2);border:1px solid var(--hair-2);
+}
+.occ-btn:hover{border-color:var(--ink-3)}
+.occ-btn.is-direct{color:#faf9f5;background:var(--red);border-color:var(--red-ink)}
+.occ-btn.is-vassal{color:#faf9f5;background:var(--ink-1);border-color:var(--ink-1)}
+.occ-state{font-size:11px;color:var(--ink-3);letter-spacing:1px;white-space:nowrap}
+
+.blurb{margin:0;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+.kv{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding:6px 0;border-bottom:1px dashed var(--hair);font-size:13px;
+}
+.kv:last-of-type{border-bottom:none}
+.kv .k{color:var(--ink-3);letter-spacing:2px;flex-shrink:0}
+.kv .v{color:var(--ink-1);text-align:right;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.kv .v.dim{color:var(--ink-3);font-size:12.5px}
+.kv-stack{display:block}
+.kv-stack .kv-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.meter{height:6px;margin-top:5px;background:rgba(20,20,18,.08);border:1px solid rgba(20,20,18,.14);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink-3);transition:width .25s ease-out}
+.meter.good i{background:#4f6b52}
+.meter.mid i{background:#7a7466}
+.meter.bad i{background:var(--red)}
+
+.force-list{display:flex;flex-direction:column;gap:6px}
+.force{
+  display:flex;justify-content:space-between;gap:8px;
+  padding:6px 9px;background:rgba(20,20,18,.035);
+  border:1px solid rgba(20,20,18,.09);font-size:12.5px;
+}
+.force .fn{color:var(--ink-3)}
+.force .fv{color:var(--ink-1);font-variant-numeric:tabular-nums}
+.left-foot{
+  flex-shrink:0;padding:9px 14px 10px;background:var(--panel-2);
+  border-top:1px solid var(--hair);
+}
+.foot-row{display:flex;gap:7px}
+.foot-btn{
+  flex:1;font-size:13px;letter-spacing:3px;padding:7px 4px 6px;
+  color:var(--ink-2);background:var(--panel);border:1px solid var(--hair-2);
+}
+.foot-btn:hover{border-color:var(--ink-3);color:var(--ink-1)}
+.foot-btn.primary{color:#faf9f5;background:var(--red);border-color:var(--red-ink)}
+.foot-btn.primary:hover{background:#a82f18}
+
+/* ── 中：地图（视觉中心） ── */
+.map-pane{
+  grid-area:map;position:relative;min-width:0;min-height:0;overflow:hidden;
+  background:var(--paper-2);
+}
+.map-frame{
+  position:absolute;inset:16px;overflow:hidden;
+  background:linear-gradient(165deg,#f1eee4 0%,#e9e4d5 55%,#e0dac9 100%);
+  box-shadow:0 0 0 1px var(--hair-2),0 0 0 5px var(--paper),0 0 0 6px var(--ink-1);
+}
+.map-zoom{position:absolute;inset:0;overflow:hidden}
+/* meet：整幅位图四边完整（含左上竖题款），空余带以宣纸墨底衬填，非留白 */
+#map{display:block;width:100%;height:100%;cursor:crosshair;
+  background-color:#eeeade;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(20,20,18,.05) 0 1px,rgba(20,20,18,0) 1px 7px),
+    linear-gradient(165deg,#f1eee4 0%,#e9e4d5 55%,#e0dac9 100%);
+  filter:saturate(.88) brightness(1.02)}
+.map-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(ellipse 80% 84% at 50% 48%,
+    rgba(0,0,0,0) 56%,rgba(20,20,18,.05) 84%,rgba(20,20,18,.12) 100%);
+}
+.safe-corner{position:absolute;width:14px;height:14px;pointer-events:none;z-index:5;
+  border:1.5px solid rgba(20,20,18,.45)}
+.safe-corner.tl{left:9px;top:9px;border-right:none;border-bottom:none}
+.safe-corner.tr{right:9px;top:9px;border-left:none;border-bottom:none}
+.safe-corner.bl{left:9px;bottom:9px;border-right:none;border-top:none}
+.safe-corner.br{right:9px;bottom:9px;border-left:none;border-top:none}
+.map-note,.variant-mark{
+  position:absolute;bottom:10px;z-index:6;
+  font-size:11px;letter-spacing:1.5px;padding:3px 9px;
+  background:rgba(250,249,245,.9);border:1px solid var(--hair-2);
+  color:var(--ink-3);pointer-events:none;
+}
+.map-note{left:10px}
+.variant-mark{right:10px;font-family:var(--font-serif);color:var(--ink-2);letter-spacing:3px}
+
+#tip{
+  position:absolute;z-index:9;min-width:180px;max-width:250px;display:none;
+  pointer-events:none;background:rgba(250,249,245,.97);
+  border:1px solid var(--ink-3);padding:8px 11px;color:var(--ink-2);
+  font-size:12px;line-height:1.65;box-shadow:0 8px 24px rgba(20,20,18,.14);
+}
+#tip h4{font-family:var(--font-serif);font-size:16px;letter-spacing:3px;color:var(--ink-1);margin-bottom:2px}
+#tip .tag{font-size:10px;letter-spacing:1px;color:var(--red-ink);margin-left:5px}
+#tip .tag.k{color:var(--ink-3);margin-left:0}
+#tip .row{color:var(--ink-3)}
+#tip .row b{color:var(--ink-1);font-weight:600}
+#tip .bl{margin-top:4px;padding-top:4px;border-top:1px dashed var(--hair-2);
+  color:var(--ink-4);font-size:11px;line-height:1.6}
+
+/* ── 右：天下大势 + 政事记要 ── */
+.right{
+  grid-area:right;display:flex;flex-direction:column;min-width:0;
+  background:var(--panel);border-left:1px solid var(--hair);z-index:20;
+}
+.power{flex-shrink:0;padding:14px 16px 8px;border-bottom:1px solid var(--hair)}
+.affairs{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 16px 12px}
+.right .sec{margin-top:0}
+.power-list{display:flex;flex-direction:column}
+.prow{
+  display:grid;grid-template-columns:16px 42px 64px 1fr 56px;
+  align-items:center;gap:7px;text-align:left;
+  padding:8px 3px;border-bottom:1px dashed var(--hair);
+  transition:background .15s;
+}
+.prow:hover{background:rgba(20,20,18,.04)}
+.prow:last-child{border-bottom:none}
+.prank{font-family:var(--font-serif);font-size:12px;color:var(--ink-4)}
+.pname{font-family:var(--font-serif);font-size:16.5px;letter-spacing:2px;color:var(--ink-1)}
+.pmeta{font-size:10.5px;color:var(--ink-4);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar{height:7px;background:rgba(20,20,18,.07);border:1px solid rgba(20,20,18,.1);position:relative}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--hair-2),var(--ink-1))}
+.pval{text-align:right;font-size:13.5px;color:var(--ink-1);
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.pval small{font-size:10.5px;color:var(--ink-3);margin-left:1px}
+.prow.is-player .pname{color:var(--red-ink)}
+.prow.is-sel{background:rgba(194,59,34,.07)}
+.prow.is-sel .pname{color:var(--red-ink)}
+.prow.is-sel .pbar i{background:linear-gradient(90deg,#c98d7f,var(--red))}
+.power-foot{margin-top:7px;font-size:10.5px;color:var(--ink-4);letter-spacing:1px}
+
+.affair-list{display:flex;flex-direction:column;gap:0;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--hair-2) var(--panel)}
+.af-item{
+  display:grid;grid-template-columns:34px 1fr;gap:9px;
+  padding:9px 2px 9px 0;border-bottom:1px dashed var(--hair);
+}
+.af-item:last-child{border-bottom:none}
+.af-time{font-family:var(--font-serif);font-size:11.5px;color:var(--ink-4);letter-spacing:1px;padding-top:1px}
+.af-body{min-width:0}
+.af-tag{
+  display:inline-block;font-size:10.5px;letter-spacing:2px;color:var(--red-ink);
+  border:1px solid rgba(194,59,34,.5);padding:0 5px;margin-right:6px;vertical-align:1px;
+}
+.af-text{font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+
+/* ── 底：文字页签导航 ── */
+.navbar{
+  grid-area:nav;display:flex;align-items:center;
+  background:var(--panel);border-top:1px solid var(--hair);
+  padding:0 18px;min-width:0;z-index:30;
+}
+#navItems{display:flex;align-items:center;gap:2px;flex:1;min-width:0;
+  justify-content:center;overflow:hidden}
+.nav-item{
+  font-family:var(--font-serif);font-size:14.5px;letter-spacing:4px;
+  padding:7px 15px 5px;color:var(--ink-3);white-space:nowrap;flex-shrink:0;
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s;
+}
+.nav-item .ico{font-size:12px;margin-right:6px;color:var(--ink-4);font-family:var(--font-sans)}
+.nav-item:hover{color:var(--ink-1);border-bottom-color:var(--hair-2)}
+.nav-item.on{color:var(--ink-1);border-bottom-color:var(--red)}
+.nav-item.emph{color:var(--ink-1)}
+.nav-item.emph .ico{color:var(--red)}
+.nav-tools{display:flex;gap:6px;flex-shrink:0;margin-left:12px;
+  padding-left:14px;border-left:1px solid var(--hair)}
+.nav-tool{
+  font-size:12px;letter-spacing:2px;padding:4px 10px 3px;
+  color:var(--ink-3);border:1px solid var(--hair-2);background:var(--panel-2);
+}
+.nav-tool:hover{color:var(--ink-1);border-color:var(--ink-3)}
+.nav-tool.on{color:var(--red-ink);border-color:var(--red);background:rgba(194,59,34,.08)}
+
+/* ── toast ── */
+#toasts{position:fixed;top:74px;left:50%;transform:translateX(-50%);z-index:120;
+  display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{
+  font-size:13px;letter-spacing:2px;padding:8px 18px;text-align:center;
+  background:rgba(20,20,18,.92);color:#f4f3ee;border:1px solid var(--ink-1);
+  animation:toastIn .18s ease-out;
+}
+.toast.is-out{opacity:0;transition:opacity .3s}
+@keyframes toastIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ── 1280×800：收紧但不换布局 ── */
+@media (max-width:1440px){
+  :root{--left-w:300px;--right-w:288px}
+  .prov-name{font-size:27px;letter-spacing:7px}
+  .prow{grid-template-columns:15px 38px 58px 1fr 52px;gap:6px}
+}
+@media (max-height:1040px){
+  .sec{margin:11px 0 7px}
+  .act-hint{margin-top:6px}
+  .kv{padding:5px 0}
+}
+@media (max-height:900px){
+  .left-scroll{padding:10px 14px 8px}
+  .prov-name{font-size:25px;letter-spacing:6px}
+  .sec{margin:11px 0 7px;font-size:12.5px;letter-spacing:4px}
+  .act-primary{font-size:15px;padding:7px 10px 6px}
+  .act-grid button{padding:6px 4px 5px;font-size:13.5px}
+  .kv{padding:4px 0;font-size:12.5px}
+  .blurb{font-size:12px;line-height:1.7}
+  .force{padding:5px 8px}
+  .prow{padding:6px 3px}
+  .af-item{padding:7px 2px 7px 0}
+  .act-hint{display:none}
+}
+@media (max-height:830px){
+  #descSec,#descBlurb,#forcesSec,#pForces{display:none}
+  .affairs{padding:9px 14px 7px}
+  .af-item{padding:3px 2px 3px 0;font-size:11.5px;line-height:1.5}
+  .af-text{font-size:11.5px;line-height:1.5}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ══ 顶栏：纯数据 ══ -->
+  <header class="topbar">
+    <h1 class="brand" title="界面标题（舆图位图内竖题款为原图像素，未改动）">群雄争霸</h1>
+    <div class="era" title="预览占位纪年（未锁定具体历史年份）"><span class="dyn">战国</span><span>·</span><b>秦</b><span class="season">元年 · 春</span></div>
+    <div class="res" id="resBar" aria-label="国家级资源（四项）">
+      <div class="res-item" title="银两"><span class="rk">银两</span><b>480</b><span class="unit">万</span></div>
+      <div class="res-item" title="粮仓"><span class="rk">粮仓</span><b>400</b><span class="unit">万石</span></div>
+      <div class="res-item" title="兵力"><span class="rk">兵力</span><b>23.5</b><span class="unit">万</span></div>
+      <div class="res-item" title="名望"><span class="rk">名望</span><b>65</b></div>
+    </div>
+    <div class="ap">行动点<b>3</b>/5</div>
+  </header>
+
+  <!-- ══ 左：选中势力 + 行动区 ══ -->
+  <aside class="left" id="leftPanel" aria-label="疆域明细">
+    <div class="left-head">
+      <span class="lh-label">疆域明细</span>
+      <span class="lh-name" id="headName">秦</span>
+    </div>
+    <div class="left-scroll">
+      <div class="prov-head">
+        <div>
+          <div class="prov-name" id="pName">秦</div>
+          <div class="prov-sub" id="pSub">西陲强国 · 伯国</div>
+        </div>
+        <div class="seal" id="pSeal">秦</div>
+      </div>
+
+      <div class="sec">本省军政<span class="sec-line"></span></div>
+      <button type="button" class="act-primary" data-op="recruit">征 兵</button>
+      <div class="act-grid">
+        <button type="button" data-op="move">移防</button>
+        <button type="button" data-op="relief">赈灾</button>
+        <button type="button" data-op="rebel">平叛</button>
+        <button type="button" class="alt" data-op="general">换将</button>
+      </div>
+      <div class="occ-row">
+        <button type="button" class="occ-btn" id="pOccBtn">占 领</button>
+        <span class="occ-state" id="pOccState">当前：无</span>
+      </div>
+      <p class="act-hint">征兵 · 移防 · 赈灾升民心；平叛降动乱 · 点地图看此区</p>
+
+      <div class="sec" id="descSec">区域描述<span class="sec-line"></span></div>
+      <p class="blurb" id="descBlurb"><span id="pBlurb">据崤函之固、拥雍州之地，东向以争天下。</span></p>
+
+      <div class="sec">地方状态<span class="sec-line"></span></div>
+      <div class="kv"><span class="k">人口</span><span class="v" id="pPop">480万</span></div>
+      <div class="kv kv-stack">
+        <div class="kv-line"><span class="k">民心</span><span class="v" id="pMorale">66 · 赈灾/减乱可升</span></div>
+        <div class="meter mid" id="pMoraleBar"><i style="width:66%"></i></div>
+      </div>
+      <div class="kv"><span class="k">动乱</span><span class="v" id="pUnrest">28</span></div>
+      <div class="kv"><span class="k">城防等级</span><span class="v" id="pFort">8</span></div>
+      <div class="kv"><span class="k">税粮（岁）</span><span class="v" id="pTax">72万石</span></div>
+      <div class="kv"><span class="k">驻军</span><span class="v dim" id="pGarrison">秦军 10.2万；机动力量 5.1万</span></div>
+
+      <div class="sec" id="forcesSec">驻军<span class="sec-line"></span></div>
+      <div class="force-list" id="pForces">
+        <div class="force"><span class="fn">秦部伍</span><span class="fv">10.2 万</span></div>
+        <div class="force"><span class="fn">机动力量</span><span class="fv">5.1 万</span></div>
+        <div class="force"><span class="fn">城防丁壮</span><span class="fv">4.0 万</span></div>
+      </div>
+    </div>
+    <div class="left-foot">
+      <div class="foot-row">
+        <button type="button" class="foot-btn primary" data-op="edict">下旨</button>
+        <button type="button" class="foot-btn" data-op="inspect">巡视</button>
+        <button type="button" class="foot-btn" data-op="more">···</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══ 中：地图 ══ -->
+  <main class="map-pane" aria-label="天下舆图">
+    <div class="map-frame">
+      <div class="map-zoom">
+        <svg id="map" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet">
+          <image id="mapBg" x="0" y="0" width="1536" height="1024" href="../../无错.png"></image>
+          <g id="borderLayer" fill="none" pointer-events="none"></g>
+          <image id="dominionTint" x="0" y="0" width="1536" height="1024" opacity="0.82"></image>
+          <image id="hitHighlight" x="0" y="0" width="1536" height="1024" opacity="1"></image>
+        </svg>
+      </div>
+      <span class="safe-corner tl"></span><span class="safe-corner tr"></span>
+      <span class="safe-corner bl"></span><span class="safe-corner br"></span>
+      <div id="tip" role="tooltip"></div>
+      <div class="map-note">朱线为国界 · 点击疆域同步左栏</div>
+      <div class="variant-mark">A 素宣棋局</div>
+    </div>
+  </main>
+
+  <!-- ══ 右：天下大势 + 政事记要 ══ -->
+  <aside class="right" aria-label="天下大势与政事">
+    <section class="power">
+      <div class="sec">天下大势<span class="sec-line"></span></div>
+      <div class="power-list" id="powerList"></div>
+      <div class="power-foot">以兵员为序 · 取当世七雄</div>
+    </section>
+    <section class="affairs">
+      <div class="sec">政事记要<span class="sec-line"></span></div>
+      <div class="affair-list" id="affairList"></div>
+    </section>
+  </aside>
+
+  <!-- ══ 底：导航 ══ -->
+  <nav class="navbar" aria-label="主导航">
+    <div id="navItems"></div>
+    <div class="nav-tools">
+      <button type="button" class="nav-tool" data-tool="save">存档</button>
+      <button type="button" class="nav-tool on" data-tool="audio">乐·开</button>
+      <button type="button" class="nav-tool" data-tool="help">图例</button>
+    </div>
+  </nav>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="../../map-mask.js"></script>
+<script src="../../map-borders.js"></script>
+<script src="ink-data.js"></script>
+<script>
+/* A 素宣棋局：浅纸聚光 · 淡墨压四周，选中区提亮，边界用浓墨 */
+window.INK_CFG = {
+  dim: [[0, "rgba(20,20,16,0.12)"], [0.65, "rgba(20,20,16,0.18)"], [1, "rgba(18,18,14,0.27)"]],
+  edgeIn: "#141412",
+  edgeOut: "rgba(20,20,16,0.5)",
+  glow: [[0, "rgba(255,255,255,0.20)"], [0.45, "rgba(255,255,255,0.09)"], [1, "rgba(255,255,255,0)"]]
+};
+</script>
+<script src="ink-core.js"></script>
+</body>
+</html>
+

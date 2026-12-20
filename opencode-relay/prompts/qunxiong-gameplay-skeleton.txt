@@ -1,0 +1,14 @@
+【群雄长期玩法骨架｜独立于地图预览】
+项目：C:\Users\Administrator\Desktop\qunxiong。先读 docs/GAMEPLAY_DECISIONS.md、docs/DEMO_PARAMS.md、_AGENT_SYNC.md，检查当前 qunxiong-main-ui.design/assets/qx-core.js、tests/test-qx-core.js，登记你的独占范围。用户要求先搭玩法骨架，已有可玩 Demo 的季度结算、AI、朝议、政策与存档不得重写或复制第二套状态源。
+
+你独占修改：qunxiong-main-ui.design/assets/qx-core.js、tests/test-qx-core.js、docs/DEMO_PARAMS.md，以及新建 docs/GAMEPLAY_STATE_SCHEMA.md；必要时可以在 tests/ 新建纯规则测试。不要改 game-shell.html、qx-ui.js、地图资产、preview/dynamic-map/**、preview/dynamic-map-labels/**、verify/**。设计审美会话正在整合地图预览，不要碰它的写入范围。
+
+第一里程碑：为现有单一 QX 状态补可持久化的“领土归属”骨架。当前 32 国以稳定 nation ID 标识；map rid 只作显示索引，初始32块各归属本国。状态和公开纯函数能查询/改变 owner，支持未来一个国家多块领土、飞地、吞并、灭亡与读档，且不凭空绘制郡县或在本轮发动真实战争。状态不能把“一个国家永远只有一块”写死。切换归属必须对非法 region/nation、海域 rid0、同 owner 重复设置等情况作明确处理，并保持输入状态不可变或遵守当前 core 已有的 clone/return 契约。
+
+第二里程碑：为存档加版本迁移。旧 qx-core/1 存档须能读入并补初始归属；新档包含归属和随机状态，手动/季初自动档、同档同决策确定性与失败不覆自动档继续成立。不要以遇旧版本就报不兼容代替迁移；不要无声覆盖未知未来版本或损坏档。给出可执行的旧档 fixture 与回归测试。
+
+第三里程碑：给事件工坊未来接入留最小数据契约文档和纯校验入口，覆盖事件 ID、触发季/条件、2–4 选项、成本/效果、人口/关系的目标范围、必须回应与否；不要把任意文本执行成代码，不要现在扩写大量事件或重做 UI。当前硬编码朝议保持可玩，文档说明如何逐步迁移成数据事件，明确“被动必答不耗行动力”“确认政策下季生效”“不能撤回本季命令”。
+
+验收：运行既有 tests/test-qx-core.js，新增有意义的领土/迁移/数据验证测试，覆盖32国初始归属、秦吞楚/晋/郑/蜀、琉球易主、飞地、非法输入、旧档加载、新档往返、确定性与自动档不覆盖；检查生产页面仍能引用 core 且无脚本语法错误。更新文档列出状态字段、API、暂未实现的真实战争/郡县精度。若发现当前实现无法在不影响地图工作时完成某一步，清楚报告并停在可测试的边界，不私自改主页面。完成标记 GAMEPLAY_SKELETON_READY，并列实际文件与测试结果。
+
+遇到可依据上述规则自行决定的工程细节，请直接作出审慎选择并记录理由，不使用可能使无界面后台任务挂住的 question 工具；真正改变已定玩法或缺少关键事实时，在正常最终回复中提出。

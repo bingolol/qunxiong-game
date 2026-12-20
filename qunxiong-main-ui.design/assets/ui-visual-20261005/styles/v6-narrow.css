@@ -1,0 +1,122 @@
+/* ══════════════════════════════════════════════════════════════════════
+   v5-narrow.css — V5 窄屏层：摘要条 + 抽屉 + 配色切换条
+   ─────────────────────────────────────────────────────────────────────
+   保留 V4 已验证的窄屏形态：≤900px 左栏改为浮层抽屉、选中只给紧凑摘要条，
+   关闭（×/Esc/蒙层）**保留选中态**。这里只换纸面材质与字阶，不改行为。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 待办角标（深色底栏上的朱砂印） */
+.nav-item .v6-todo {
+  margin-left: 5px; padding: 0 5px;
+  background: var(--seal); color: var(--ink-inv);
+  border-radius: 2px; font-size: 10.5px; font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+.nav-item.v3-ref .v6-todo { background: #6d6350; color: #efe7d7; }
+/* 已有 V5 角标的入口，隐藏生产的 .bdg，避免同一个数字出现两次（V4 遗留问题） */
+.nav-item:has(> .v6-todo) > .bdg { display: none !important; }
+
+/* ── 摘要条：纸签，不是深色条 ─────────────────────────────────────── */
+#v6-dock { display: none; }
+#v6-dock.is-on { display: block !important; }
+#v6-dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+  padding: 0 14px 10px;
+  background: linear-gradient(180deg, rgba(242, 232, 214, 0) 0%, var(--paper) 42%);
+  pointer-events: none;
+}
+#v6-dock .v6-dock-row {
+  pointer-events: auto;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--paper-2);
+  border: 1px solid var(--line2);
+  box-shadow: 0 1px 0 var(--paper-mount), 0 -2px 14px rgba(40, 30, 20, .14);
+  padding: 9px 12px;
+}
+#v6-dock .v6-name {
+  font-size: 17px; letter-spacing: 4px; color: var(--ink);
+  font-family: var(--font-serif); flex: 0 0 auto;
+}
+#v6-dock .v6-meta { display: flex; gap: 14px; min-width: 0; overflow: hidden; }
+#v6-dock .v6-meta span { font-size: 11.5px; color: var(--ink-3); font-family: var(--font-sans); white-space: nowrap; }
+#v6-dock .v6-meta b { color: var(--ink-2); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+#v6-dock .v6-open {
+  margin-left: auto; flex: 0 0 auto;
+  font-size: 12.5px; letter-spacing: 2px; font-family: var(--font-sans);
+  color: var(--seal-2); background: var(--seal-wash);
+  border: 1px solid var(--seal-edge); border-radius: 2px;
+  padding: 6px 12px; cursor: pointer;
+}
+#v6-dock .v6-open:hover { background: var(--seal); color: var(--ink-inv); }
+
+/* ── ≤900px：左栏变浮层抽屉 ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* 在 #app 本身归零网格列：V3 的窄态轨道现在来自 preview-v3.css 外链，
+     不是当前HTML内联块。只改 :root 不会覆盖 #app 自身的 --left-w。 */
+  :root, #app, #app.is-left-wide { --left-w: 0px !important; }
+
+  #leftPanel {
+    position: fixed !important; left: 0; top: 0; bottom: 0; z-index: 1000;
+    width: min(330px, 88vw) !important;
+    transform: translateX(-102%) !important;
+    transition: transform .2s ease;
+    box-shadow: none !important;
+    visibility: hidden;
+  }
+  #leftPanel.v6-drawer-open {
+    transform: none !important;
+    visibility: visible !important;
+    box-shadow: 1px 0 0 var(--paper-mount), 14px 0 40px rgba(35, 27, 19, .30) !important;
+  }
+  body.v6-drawer-open::before {
+    content: ""; position: fixed; inset: 0; z-index: 999;
+    background: rgba(33, 26, 20, .40);
+  }
+  /* 抽屉里给底栏留位，别压住「详情」条 */
+  #leftPanel.v6-drawer-open { bottom: 0; padding-bottom: 12px; }
+
+  /* 模态纸页在窄屏改为整幅，行长仍受 --r-measure 约束 */
+  #modal { padding: 2vh 3vw !important; }
+  #modal .modal-card {
+    width: 96vw !important; max-width: 96vw !important;
+    padding: 20px 20px 18px !important; max-height: 92vh !important;
+  }
+  #modal .modal-card.wide { width: 96vw !important; }
+  #modal .modal-body { font-size: 14.5px !important; }
+  #mTitle { font-size: 18px !important; letter-spacing: 5px !important; }
+}
+
+/* ── 配色切换条（预览脚手架）──────────────────────────────────────────
+   位置经过三次调整，理由记录在案：
+     ① 右上角 → 压住顶栏右端的「民 480 万」等四资源（游戏自己的信息）
+     ② 左下角 → 压住模态纸页的「收起」按钮
+     ③ 现位置：顶栏**之下**、贴右上。窄屏顶栏是 auto 高度，故用 fixed 像素。
+   原则：脚手架可以压住画面，但绝不能压住任何可读信息或可点按钮。 */
+#v5-palette-bar {
+  position: fixed; right: 10px; top: calc(var(--topbar-h, 42px) + 8px); z-index: 1200;
+  display: flex; align-items: center; gap: 6px;
+  background: var(--paper-2); border: 1px solid var(--line2);
+  box-shadow: 0 1px 0 var(--paper-mount), 0 3px 12px rgba(40, 30, 20, .18);
+  padding: 5px 8px;
+}
+@media (max-width: 900px) {
+  #v5-palette-bar { top: 52px; }   /* 窄屏顶栏高度是 auto，留出余量 */
+}
+#v5-palette-bar .lbl {
+  font-size: 10.5px; letter-spacing: 2px; color: var(--ink-3);
+  font-family: var(--font-sans);
+}
+#v5-palette-bar button {
+  font-size: 11.5px; letter-spacing: 1px; font-family: var(--font-sans);
+  color: var(--ink-2); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 2px; padding: 3px 9px; cursor: pointer;
+}
+#v5-palette-bar button[aria-pressed="true"] {
+  color: var(--seal-2); background: var(--seal-wash); border-color: var(--seal-edge);
+}
+#v5-palette-bar button:hover { border-color: var(--seal-edge); }
+
+/* 焦点可见（键盘核查）*/
+#v6-dock :focus-visible, #v5-palette-bar :focus-visible {
+  outline: 2px solid var(--seal) !important; outline-offset: 2px !important;
+}

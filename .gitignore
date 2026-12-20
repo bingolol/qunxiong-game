@@ -1,0 +1,85 @@
+# ============================================================
+# 《群雄》快照范围 —— .gitignore
+#
+# 依据（本项目自身文档，非外部臆断）：
+#
+#   FILE_INDEX.md 第 521 行（§四.6 / 待决项 11）原文：
+#     "建议 git init：本项目当前无任何版本控制兜底。建议先写 .gitignore
+#      排除 opencode-relay/.runtime/、_seed-tmp/preview/、
+#      _seed-tmp/cdp-profiles/、_archive/**/shots/，再做首次提交。
+#      需用户/Codex 决定，本轮未执行。"
+#     → 该决定已于 2026-10-17 作出，此文件即其落地。
+#
+#   另经实测验证后追加：
+#     qunxiong-main-ui.design/preview/  —— 全量核对 game-shell.html：
+#       运行时 <link>/<script>/<img> 指向 ../assets/ 共 58 处，
+#       指向 preview/ 的为 0 处；preview 仅出现在 HTML 注释中
+#       （来源说明，非加载路径）。故属非运行时产物。
+#
+# 【重要】本文件只缩小 OpenCode 快照的扫描范围，不删除任何文件。
+# 【重要】它不替代项目自己的可逆机制。按 AGENTS.md 第 18/23 行，
+#   改 pages/game-shell.html 或 assets/ 生产文件前，仍须先复制到
+#   preview/.../backup/ 并写 MANIFEST.json（含 sha256），
+#   还原统一走 RESTORE.ps1。不要依赖 git 回滚。
+# ============================================================
+
+# ---------- FILE_INDEX.md §521 明确指定的四项 ----------
+
+# 调度设施的运行状态：内含 ALIVE pid、db/wal、logs、work。
+# FILE_INDEX 第 248 行标注「勿动、勿清理」——本文件只让快照跳过它，
+# 不做任何删除。
+opencode-relay/.runtime/
+
+# 地图生成链的预览产物。生成器脚本本身保留（AGENTS.md 第 17 行：
+# dm4-merge.py / dm7-genassets.py 在 _seed-tmp/ 下，不得手改生成物，
+# 要改就改生成器并重跑）。
+_seed-tmp/preview/
+
+# 陈旧 Edge 调试浏览器档案。FILE_INDEX 第 221 行实测
+# 2,007 文件 / 529,993,885 B ≈ 505 MiB，无脚本引用。
+# 注意：该行同时记录「删除前须确认无在跑的 msedge 进程持有这些
+# profile」——那约束的是删除，不是快照排除。这里不删除任何东西。
+_seed-tmp/cdp-profiles/
+
+# 归档目录内的截图
+_archive/**/shots/
+
+# ---------- 实测验证后追加 ----------
+
+# 单项最大：19,892 文件 / 2,447.9 MB。已核对 game-shell.html
+# 无任何运行时引用（详见文件头）。AGENTS.md 第 14 行：
+# 「独立方案、截图与验收图放 preview/<任务名>/；确认接入前
+# 不要冒充正式资源」。
+qunxiong-main-ui.design/preview/
+
+# 冒烟测试输出，非调度状态本体
+opencode-relay/.smoke/
+
+# ---------- 依赖与打包产物 ----------
+
+node_modules/
+.opencode/node_modules/
+__pycache__/
+*.pyc
+*.zip
+
+# ============================================================
+# 以下内容【刻意保留】在快照范围内，不得排除：
+#
+#   qunxiong-main-ui.design/pages/game-shell.html
+#       唯一正式游戏入口。FILE_INDEX 第 16 行锁定
+#       26992B / SHA256 6451e2bc93d9bf60f4cc4a326cf69f97a37ff64299967d21ca1525d050974358
+#
+#   qunxiong-main-ui.design/assets/**   （含 ui-visual-20261005/ 586 MB）
+#       正式实际运行依赖。game-shell.html 有 21 <link> + 27 <script>
+#       指向 ../assets/ui-visual-20261005/（第 72~419 行）。
+#       FILE_INDEX 第 27 行：「正式实际运行依赖，21CSS/27JS/377PNG」。
+#       【曾误判为可排除，经核对引用后否决——勿再排除】
+#
+#   _seed-tmp/*.py       地图生成器（AGENTS.md 第 17 行）
+#   _seed-tmp/backup_v4/ 可逆还原点
+#   opencode-relay/*.mjs 活跃调度设施源码
+#   docs/ tests/ qa/ verify/ 日月将沉-ref/
+#   _archive/（shots/ 除外）  可逆归档本体
+#   根目录散装 .py/.md/.js/.svg/.png
+# ============================================================

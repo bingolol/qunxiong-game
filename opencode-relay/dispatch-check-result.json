@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "first": {
+    "code": 0,
+    "sessionID": "ses_f2ba9cb45ffepdrxKqqmouScKy",
+    "texts": [
+      "DISPATCH_RELAY_ONE_OK"
+    ],
+    "errors": []
+  },
+  "second": {
+    "code": 0,
+    "sessionID": "ses_f2ba9cb45ffepdrxKqqmouScKy",
+    "texts": [
+      "DISPATCH_RELAY_TWO_OK"
+    ],
+    "errors": []
+  },
+  "at": "2026-09-24T16:54:01.719Z"
+}

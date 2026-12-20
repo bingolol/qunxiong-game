@@ -1,0 +1,265 @@
+{
+  "checks": [
+    {
+      "name": "新主页面本地引用全部存在",
+      "pass": true,
+      "detail": "local=3 missing=[]"
+    },
+    {
+      "name": "新主页面远程引用",
+      "pass": true,
+      "detail": "['https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js', 'https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js']"
+    },
+    {
+      "name": "design 资产在位: assets/无错.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "design 资产在位: assets/map-mask.js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "design 资产在位: assets/map-borders.js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "design 资产在位: assets/shell-themes.css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "design 资产在位: colors_and_type.css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "design 资产在位: validation-report.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链在位: _seed-tmp/seg_v2.py",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链在位: gen-map-mask.py",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链在位: gen-borders.py",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链在位: probe.py",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链在位: 无错.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链在位: mask.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链在位: map-mask.js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链在位: map-borders.js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链中间源文件在位: _seed-tmp/mask_v2.png",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链中间源文件在位: _seed-tmp/kingdom_paths_v3.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "生成链中间源文件在位: _seed-tmp/map-mask-v2.js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "根目录已无: game-shell.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档内存在: game-shell.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "根目录已无: index.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档内存在: index.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "根目录已无: map-demo.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档内存在: map-demo.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "根目录已无: theme-picker.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档内存在: theme-picker.html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "根目录已无: css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档内存在: css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "根目录已无: js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档内存在: js",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "根目录已无: design-previews",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档内存在: design-previews",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "根目录已无: shots",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档内存在: shots",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: docs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: 日月将沉-ref",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: opencode-relay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: _seed-tmp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: _AGENT_SYNC.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: FILE_INDEX.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: README.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: OpenCode多会话自动接力可行性报告.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留原位: qunxiong-main-ui.design",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档清单文件: MANIFEST.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档清单文件: MANIFEST.md",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "归档清单文件: restore.ps1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MANIFEST moved=8",
+      "pass": true,
+      "detail": "count=8"
+    },
+    {
+      "name": "MANIFEST failed=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MANIFEST 记录新主页面引用=0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保留区路径级引用仅历史脚本 _seed-tmp/dump_nations.py（已列入待定）",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "生成链脚本不读取被移动的旧入口",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "ok": true
+}

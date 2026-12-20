@@ -1,0 +1,224 @@
+# 《群雄》项目协作与文件归属
+
+每次开始修改前，先读 `docs/GAMEPLAY_DECISIONS.md`、`FILE_INDEX.md` 和 `_AGENT_SYNC.md`。多人并行时在 `_AGENT_SYNC.md` 登记会话、独占写入范围和禁动范围；不要同时编辑别人的独占文件。协作与验收流程另见 `docs/PROJECT_MANAGEMENT_SYSTEM.md`，任务单/验收/资产登记用 `docs/templates/`。
+
+## 会话使用（用户指令，2026-10-02）
+
+- 默认每个执行会话只使用一次，承担一个边界清楚的任务；该任务内可以完成必要修正与验收，结束后不再复用处理下一任务。
+- 后续新任务或结束后的返修，优先新建干净会话，不复制整段旧对话。只交接用户最新要求、允许写入范围、真实文件与接口、必要的已验证证据和验收标准；旧自报结论必须重新核对。
+- 新会话接管前核实旧会话及其精确进程已停止写入，撤销旧独占范围，更新协作登记与现有监督目标，避免双线写同文件。不为同一未确认送达的任务重复创建会话。
+
+## 文件放置
+
+- 正式游戏入口只在 `qunxiong-main-ui.design/pages/game-shell.html`；运行依赖放 `qunxiong-main-ui.design/assets/`（只放主页面**实际引用**的文件；已知的非运行时遗留见 `FILE_INDEX.md`）。
+- 独立方案、截图与验收图放 `qunxiong-main-ui.design/preview/<任务名>/`；确认接入前不要冒充正式资源。
+- 规则、设计决定与状态契约放 `docs/`；可复现测试放 `tests/`，浏览器验收与报告放 `verify/`，人工 QA 放 `qa/`。
+- 地图生成链保留现有根目录及 `_seed-tmp/` 固定路径；`opencode-relay/` 是活跃调度设施，其 `.runtime/` 是运行状态，不当作游戏资产。
+- **生成物不要手改**：`assets/qx-map-data.js`、`assets/qx-map-terrain.png`、`assets/qx-map-glyphs.png` 由 `_seed-tmp/dm4-merge.py` / `dm7-genassets.py` 生成（file:// 不能 `fetch`，故 PNG 被内联为 `data:` URI 写进 `qx-map-data.js`）。要改就改生成器并重跑，再更新 `FILE_INDEX.md`。
+- 本项目**不受 git 跟踪**。改 `pages/game-shell.html` 或任何 `assets/` 生产文件前，先做可逆快照：复制到 `preview/dynamic-map/stage2-backup/` 这类目录，并写 `MANIFEST.json`（含 sha256）+ 还原说明；**还原统一走 `RESTORE.ps1`（默认只读 dry-run，只有显式 `-Apply` 才覆盖）**，不要手写 `Copy-Item` 相对路径命令——那类命令只在「当前工作目录 = 快照目录」时成立。
+- 旧文件只在核对引用、进程与生成链后可逆归档到 `_archive/`，附清单和恢复方式；不要因名称像“临时文件”就删除。
+
+每项任务完成时，核对新增文件的用途与引用，更新 `FILE_INDEX.md` 中的正式入口、预览、生成源、测试或归档归属；必要时同步 `README.md`。完成标记、报告与截图应落在所属任务目录，避免散落根目录。历史记录可保留，但要明确标注过时内容，不能把旧 Demo 参数写成现行决定。验收前不要清理其他会话正在使用的文件。
+
+归属审计、引用扫描证据与待清理候选统一写进 `docs/FILE_GOVERNANCE_AUDIT.md`（每轮任务完工在该文件追加，结论区分「已验证」与「待确认」）。任何移动、重命名、删除前必须先核实引用、进程与可逆恢复方案；本项目**不受 git 跟踪**，可逆性只能靠先复制再移动加 `MANIFEST`，不要依赖版本控制回滚。正在被其他会话使用的文件只记待办，不操作。
+
+## 代码结构速查（模块地图）
+
+详版（每条带 `文件:行号`、含 2026-10-17 实测与复现命令）：**[docs/MODULE_SPLIT_MAP_20261017.md](docs/MODULE_SPLIT_MAP_20261017.md)**。
+改动代码结构前先读它，不要凭印象推。本节是要点浓缩，**不是**详版替代品 —— 两者行号口径一致，如有冲突以详版实测为准。
+
+### 三层总图
+
+```
+┌─ C 显示层 ────────────────────────────────────────────┐
+│ game-shell.html 骨架(421行/60个script+link标签)         │
+│ ui-visual-20261005/scripts 外壳行为(26个,24个被引用)   │
+│ qx-ui.js 规则→DOM(946行) · qx-map.js 归属渲染(567行)   │
+│ 23 个 CSS + ui-unified.css + ui-unified-frame.svg      │
+└───────────────┬────────────────────────────────────────┘
+                │ 只读调用 QX.xxx(state) → 拿新 state
+┌───────────────▼────────────────────────────────────────┐
+│ qx-core.js  纯装配门面 · 71 键 · 零业务 · 141 行          │
+└───────────────┬────────────────────────────────────────┘
+                │
+┌─ B 进行逻辑层 ── ⚠ 无独立模块，寄生在 qx-settle.js ─────┐
+│ settleTurn(323行) · enterNextSeason · flow.advance      │
+│ canSettle · checkGameOver · phase 状态机               │
+└───────────────┬────────────────────────────────────────┘
+                │
+┌─ A 游戏逻辑层（规则与状态 · 零 DOM）───────────────────┐
+│ params · util · territory · events · save · settle(规则半) │
+└────────────────────────────────────────────────────────┘
+```
+
+### A 层 · 游戏逻辑（6 模块 + 1 门面）
+
+| 模块 | 行 | 导出键 | 职责 | 关键锚点 |
+|---|---:|---:|---|---|
+| `qx-params.js` | 273 | 10 | **纯常量**：32 国 `NATION_SEED`、四资源 `RES_KEYS`、存档版本 | `VERSION="qx-core/2"` L20 · `SEASONS` L22 · `RES_KEYS` L23 · `PARAMS` L30 · `NATION_SEED` L224 · `PLAYER_RID=17`（秦）L258 |
+| `qx-util.js` | 46 | 7 | **纯算术** + 确定性 `nextRand`（xorshift，**不用 `Math.random`**） | `clone/has/round1/clamp/max0/nextRand/pick` L19–34 |
+| `qx-territory.js` | 390 | 26 | **归属唯一真相源**。写操作全走 `clone(state)` 返回新对象 | `ownerOf` L115 · `regionOwnerMap` L127 · `nationRegions` L133 · `isExtinct` L148 · `validateTerritory` L221 · `setRegionOwner` L275 · `annexRegions` L303 · `withInitialTerritory` L350 · owner 表 key 只收正整数 L92 |
+| `qx-events.js` | 352 | 6 | **事件 schema 契约 + 校验**，**不触发事件** | `EVENT_CONTRACT` L51 · `normalizeEventDef` L86 · `validateEventDef` L167 · `optionToRuntimeEff` L308 · `eventToRuntime` L328 |
+| `qx-save.js` | 171 | 11 | **存档信封 + 版本迁移** | `KNOWN_SAVE_VERSIONS=["qx-core/1","qx-core/2"]` L82 · `migrateState` L95 · `deserialize` L106 · `serialize` L129 · `saveTo` L138 · `loadFrom` L143 · `hasSave` L149 |
+| `qx-settle.js` | **1116** | 28 | **规则计算 + 推进流程混装**（见 B 层） | `newGame` L164 |
+| `qx-core.js` | 141 | 71 | **纯装配门面，零业务** | 守卫主体 L49–52（缺任一模块 → `console.error` + `return null`，loader **不挂 QX**） · `TERRITORY` 门面自建三字段 L73–77 |
+
+**生产接入状态**：6 模块 + 门面**已接入生产**，`game-shell.html:361-367` 按固定顺序加载
+（`qx-params → qx-util → qx-territory → qx-events → qx-save → qx-settle → qx-core`）。
+`assets/qx-core.js` 现为门面本体（6,618 B / 141 行），**不再是**历史 108,965 B 单体。
+
+**门面纪律**：`E-5 不新增任何公开键`。`clone/has/round1/clamp/max0/nextRand/pick/SAVE_VERSION_RE/PLAYER_INDEX/findNation` 一律不外露。
+`TERRITORY` 聚合对象是门面**自建**三字段（`SEA_RID`/`REGION_COUNT`/`FEATURE_FLAGS`），**不是** `qx-territory.js` 的导出。
+
+### B 层 · 进行逻辑（真实流程，⚠ 无独立模块）
+
+**状态机只有两态**：`season` ↔ `report`
+
+| 位置 | 赋值 | 含义 |
+|---|---|---|
+| `qx-settle.js:192` | `phase: "season"` | 新局进入季内 |
+| `qx-settle.js:955` | `s.phase = "report"` | 季末结算完成，等玩家看季报 |
+| `qx-settle.js:1021` | `s.phase = "season"` | 季初复位 |
+
+`qx-ui.js:104` 据此决定启动落哪个面板：`gameOver` 或 `phase==="report"` → `settle`；否则有待决朝议 → `court`。
+
+**推进主流程** `flow.advance`（`qx-settle.js:1064-1071`）：
+`settleTurn` →（`!r.ok` 则直接返回，★**失败结算不覆盖自动档** L1066）→ `gameOver` 则停（L1067）→ 否则 `enterNextSeason` + `saveTo(auto)`（L1068-1069）。
+
+**双门闸**：`canSettle` L609（返 `{ok, reasons[]}`）· `checkGameOver` L594。
+`settleTurn` 第一步即闸：L730-731 `if(!gate.ok) return`；另有 L732 `if(state.phase!=="season") return「本季已结算」`。
+
+**`settleTurn`（L729–960，323 行，全项目最长函数）6 段流水线**：
+
+| 段 | 行 | 要点 |
+|---|---|---|
+| 1a 32 国按**季初快照**选行动 | 742–748 | 只选不执行 → **消除先手顺序偏差** |
+| 1b 统一执行已存选择 | 749–760 | 执行期再验全成本，不可行则退合法替代（`aiFallbackChain` L634 / `firstAffordable` L645） |
+| 2 边境冲突 | 762–809 | L805 原文自证：**抽象演示事件，不涉及地图疆界变动** |
+| 3 经济入库 | 811–856 | 银/粮拆到「基数·季节倍率·豪绅·政策」四行 |
+| 4–5 声望/风险/朝议生成/季报 | – | `makeDeliberation` L961 · `risksOf` L969 · `yearLabel` L991 |
+| 6 `enterNextSeason` | 997–1029 | 见下 |
+
+**`enterNextSeason`（L997–1029）季初 6 件事**：① `turn+1`/`seasonIdx` 循环/`seasonIdx===0` 时 `yearIdx+1`（L1001-1003）② AP 重置为 `PARAMS.apPerSeason`（L1004）③ **`pendingPolicies` → `activePolicies`，本季开始生效**（L1006-1017）④ `pendingPolicyDiscussion=null` + `seasonLog` 清空（L1018-1019）⑤ `openRes` 重取（L1020）⑥ **强制保证本季至少一项必须回应的朝议**（L1024-1027）。
+
+**确定性契约**：RNG 走 `state.rngState`，**不碰 `Math.random`**（L735-736）；L728 注释自证「纯函数：同档同决策结果必相同」；全部 `clone(state)` 后返回 `{ok, state}`，**无外部可变状态**。
+
+**AI（规则型，无学习）**：`AI_ACTIONS` L49–59 · `aiAffordable` L625 · `aiFallbackChain` L634 · `firstAffordable` L645 · `aiChoose` L652 · `applyAiAction` L672。AI 也走季初快照（L746），与玩家同口径。
+
+**其余进行逻辑函数**：`previewAction` L391 · `queueAction` L448 · `pendingDeliberations` L525 · `resolveDeliberation` L528 · `proposePolicy` L270 · `enactPolicy` L288 · `deferPolicy` L320 · `computeEconomy` L348 · `playerEconomy` L367 · `previewEconomy` L1032 · `estimate` L692 · `policyMods` L326 · `discussionOf` L245。
+
+### C 层 · 显示（4 个子层）
+
+**C-1 静态骨架** `pages/game-shell.html`（421 行 / 27,307 B / **60 个真实 script+link 标签**）
+
+| 行 | 区块 | 主锚点 |
+|---|---|---|
+| L127 | 根容器 | `app`（`data-viewport-mode="app-shell"`） |
+| L129 | 顶栏（纯数据，6 个显示位） | `era` L132 · `res` L139 |
+| L168 | 左明细栏（窄/宽两态） | `leftPanel` L169 · `leftMini` L171 · `leftScroll` L193 |
+| L273 | 中地图 | `mapPane` L274 · `qxMapError` L276 · `mapZoom` L277 |
+| L293 / L295 | 悬停 tip / 详情 | `tip` · `detail` |
+| L309 | 右三消息框 | `msgCourt` L311 · `msgBorder` L315 · `msgPalace` L319 |
+| L324 | 底导航（10 入口） | `navbar` L325 · `navItems` L326 |
+| L340 | 弹窗 | `modal` L340 · `mSub` L343 · `mBody` L344 |
+| L353 | toast | `toasts` L353 |
+
+**C-2 外壳行为** `assets/ui-visual-20261005/scripts/`（26 个脚本，**24 个被真实标签引用**）
+- **`shell/` 15 个**按序 `01-shell-core.js` → `15-startup-ready.js`。**唯一启动握手 = `shell/14-bootstrap.js`**：四条件（mask 成功 ∧ 依赖解析 ∧ `QXUI.boot` ∧ `QXMAP.init` 齐备）才**一次**初始化导航/消息/QXUI/地图（L2/L17/L24/L31）。**`QXMAP.init(...)` 真实调用在 `14-bootstrap.js:88`。**
+- **`layers/` 6 个**：`wash-v2` · `wash-b2-overlay.landonly` · `terrain-decor.data` · `terrain-decor-layer` · `sea_waves_asset` · `composition-adapter`
+- **`ocean/` 1 个**：`qx-ocean-ochre.js`
+- **`v5/` 2 个**：`tier-sync.js` · `msg-entry.js`；**`v6/` 1 个**：`preview-v6.js`
+- 导航元数据在 `shell/03-navbar-config-init.js`：`NAV_ITEMS` L11（10 项：大朝会/官员/国政/探报/邦交/军备/军务/关市/新政/季末结算）+ `PANEL_TITLES` L23 + `initNavbar()` L30。**徽章由 qx-ui 画** —— 该文件 L46 显式委托 `QXUI.decorateNavbar`。
+
+**C-3 规则→DOM** `qx-ui.js`（946 行 / 54,121 B）
+
+| 位置 | 内容 |
+|---|---|
+| L13 | 存储降级：`localStorage` 不可用（隐私模式/file 例外）时退化为内存 |
+| L92–109 | `boot`：auto 档 → manual 档 → `QX.flow.newGame` 三级回退 |
+| L118–130 | `renderAll`：`renderTop` → `decorateNavbar` → `renderPanel` → `enrichLeftCurrent` → **`QXMAP.render(this.state)` L128** |
+| L124–126 | 注释自证：归属签名缓存让「归属没变时是空操作」 |
+| L131–162 | `renderTop`：6 显示位 + 阈值表 L145（`silver[50,20] grain[60,25] troops[8,4] prestige[30,15]`） |
+| L163–183 | `decorateNavbar`：3 类徽章（待决朝议/政策待决/季报待看） |
+| L186–203 | `renderPanel`：**10 面板 switch** |
+| L713 | `body.addEventListener("click", …)` — **事件委托只绑一次**（`bodyBound` L89） |
+| L865 / L932 | `syncLeft` 左栏接线 · `showTip` 情报行 |
+
+12 视图函数真实行号：`viewCourt` L217 · `viewOfficials` L258 · `viewState` L295 · `viewIntel` L354 · `viewDiplo` L378 · `viewArmy` L414 · `viewWar` L445 · `viewTrade` L483 · `viewReform` L499 · `viewSettle` L562 · `viewReport` L597 · `viewGameOver` L689。
+（`renderPanel` 的 switch 只派发前 10 个；`viewReport`/`viewGameOver` 由季末结算路径单独调用。）
+
+**C-4 地图渲染** `qx-map.js`（567 行 / 27,227 B）
+
+| 行 | 内容 |
+|---|---|
+| L3–4 | **归属唯一真相源声明；不保存第二套 owners** |
+| L31 / L43 | `wash(pig)` / `buildMask(cb)` |
+| L65–66 / L68 | `find`/`union`（**并查集**）/ `buildComponents`（同 owner 连通块） |
+| L119 / L128 | `ownerMap(state)` / **`sigOf(om)` 归属签名缓存** |
+| L136 / L145 / L153 | `buildHome` / `pigFor` / `itemByKind` |
+| L168 / L188 / L247 | `drawGlyph` / `inkRect` / `boxOf` |
+| L197 / L251 / L486 | `render(state)` / `hits(b)` / `clearanceAt(...)` |
+| L506 / L512 | `fail` / `fallback` — **降级到静态原图并在 `#qxMapError` 显示原因** |
+| L526 / L530 / L543 | `init(cb)` / `step()` / `loadImg(src,onok)` |
+| L549 / L554 | `loadImg(D.terrain,…)` / `loadImg(D.atlas,…)` — **走 `QXMAP_DATA` 的 data: URI** |
+| L517 | 回退：`bg.setAttribute('href','../assets/无错.png')` |
+
+配套：`qx-map-vector.js`（3,481 B）+ `qx-map-vector-data.js`（15,023,869 B，含 5 段 data:image）。
+`qx-navkeys.js`（116 行）纯键盘模块，**已被 `game-shell.html:388` 引用**。
+
+**C-5 样式**：`qx-ui.css`（11,221 B）· `ui-visual-20261005/styles/` 20 个 CSS（14 个被标签引用）· `ui-unified.css`（12,059 B）+ `ui-unified-frame.svg`（2,051,575 B，被 `ui-unified.css` 的 `border-image: url()` 引用）· `ui-unified-controls.js`（555 B）。
+加载序：`game-shell.html` L100–L122（V3 分级层 L104 → V6 覆盖层 L106–L112）→ L400–L405（shell 系列）→ L406（ui-unified，最后压）。
+
+### 四条不可破的纪律
+
+1. **依赖单向**：规则层零 DOM 引用 —— `qx-settle.js:37` 明文「依赖解包：只从形参取，不读 window / globalThis」。显示层只读 `QX.xxx(state)`，**不回写状态**。
+2. **归属单一真相源**：`QX.ownerOf` / `state.territory.owner`。`qx-map.js:3-4` 自声明「本文件不保存任何归属状态」。**前端不得出现第二套 owners。**
+3. **门面不加键**：`qx-core.js` 是纯转发，不新增公开键；`TERRITORY` 是门面自建三字段，不是 `qx-territory.js` 的导出。
+4. **RNG 只走 `state.rngState`**（`qx-settle.js:735-736`）。**任何模块不得引入 `Math.random`**，否则破坏「同档同决策结果必相同」与存档确定性。
+
+### 2026-10-17 实测基线（四组规则测试，本机 Node）
+
+`test-qx-core` **184/0** · `test-qx-territory` **146/0** · `test-qx-event-contract` **96/0** · `test-qx-map` **120/1 FAIL** = **546/547**
+
+### 三处待处理（未修，仅登记 —— 勿重复排查，也**勿当成已完成**）
+
+- ① **B 层没有独立模块**（结构）：`qx-settle.js` 1116 行里 A 层规则（C6–C12）与 B 层推进（C13、C15）混装；C13 单段 323 行是全项目最长函数。项目自己已识别并给出切法，**但未立项**（原始登记见 `preview/module-split/b1-staging/qa/E/REPORT.md` §0-A.5 L188–199，原文「本轮处置：**只记录，不动代码**」）。建议：新建 `qx-turnflow.js` 收 `settleTurn/enterNextSeason/canSettle/checkGameOver/flow/yearLabel`，注入签名 `(P,U,T,E,V)` 不变。**未获放行前不得擅自开。**
+- ② **`tests/test-qx-map.js:422` M11d 断言量错了文件**：它要求 `game-shell.html` 含 `QXMAP.init`，但该调用在 `ui-visual-20261005/scripts/shell/14-bootstrap.js:88`（ripgrep 对 `game-shell.html` 零命中；同一正则在 test 文件命中 6 处 M11a–M11f，证明正则有效）。**这是测试缺陷，不是生产缺陷** —— 生产地图初始化正常。
+- ③ **`assets/` 内 3,803,188 B 非运行时资产滞留**（治理待办）：**真孤儿为 0**（59 源全量扫描：标签 + 被引用文件内容两层判定，逐条打开命中行确认是代码还是注释）。构成：8 个已 Retired 的 `v6-*`（311,139 B，`game-shell.html:107,108,109,114,116,118,396,398` 为 `<!-- Retired … -->` 退役注释）+ `舆图-绢本*.png` ×3（3,473,160 B，README 已登记非运行时）+ `shell-themes.css`（18,889 B，README 已登记已孤儿）。按本文件规矩**只能可逆归档 + `MANIFEST` + `RESTORE.ps1`（默认 dry-run）**，不得直接删。
+- 另记两处**过时自述**（未改）：`qx-navkeys.js:1` 仍写「CANDIDATE，未接入正式页面」，但它已被 `game-shell.html:388` 真实引用。
+
+---
+
+## 回复用户前的自检（用户指令，2026-10-16）
+
+**先声明事实**：agent 没有跨会话记忆。本节写在这里，是因为 `AGENTS.md` 每次会话启动都会注入指令——这是唯一能让规则持久生效的机制。写别处无效。
+
+**每次向用户汇报前，逐条过下面 5 关。任何一关没过，先查证再开口，不许先说结论后补证据。**
+
+1. **证据关**：每条结论后面能不能挂上 `文件:行号` / 实测数值 / sha256？挂不上就标「未验证」，不许用「应该」「看起来」代替。
+2. **量对元素关**：报「未接线 / 已接线」前，确认量的是**真正承载视觉的那个元素**。样式可能挂在子元素（如 `<b>`、`.plaque-face`）而不是按钮本身；只认某个 state 的图（如只查 `-normal`）会漏掉 `disabled` 态其实已接上的情况。**量错元素和量错规则一样会造出假结论。**
+3. **检索关**：grep/搜索的正则要**先验证能命中**再下结论。正则漏一个引号就会把「已完成」误判成「被回退」。中文一律用 ripgrep/`grep` 工具，不用可能受编码影响的 `Select-String`。**只搜 `*.css` 会漏掉 `index.html` 里行内 `<style>` 的规则**——本项目 `index.html` 有一个 202 条规则的行内样式块，加载顺序在所有外链 CSS 之后，是常见的隐形压制源。
+4. **别猜关**：用户说「都不对」或表达不满时，**不要重新猜**。立刻去**看真实的东西**——打开真实页面、读真实代码、跑真实浏览器。不要拿抽象样张、目录名、文件名、历史结论去反推用户的意思。用户指着一个具体元素时，以那个元素为准。
+5. **完成关**：说「做完了 / 全过 / 统一了」之前，必须有**一次覆盖全量的扫描**（枚举全部目标，不是抽样），并把**未完成项单独列出来**。允许有例外（如动态文字无法烘图），但要写明是设计决定还是遗漏。
+
+**这几条不是泛泛的谨慎，是本项目已经踩过的坑**（V6 按钮工作 2026-10-16 单日复盘，详见 `_AGENT_SYNC.md`）：
+
+- 把「整站是米黄素宣」当成事实说了三轮——真实素材就是朱砂红印框，判断来自看错了裁切图
+- 因为 grep 正则少一个引号，误报「昨天的成果被回退」，实际完好
+- 量 `.qx-opt` 本身，误判朝议 6 个按钮全空白；图其实在子 `<b>` 上，6/6 正常
+- 校验只认 `-normal.png`，把带 `disabled` 的 `#pOccBtn` 误报成未接线
+- 审计脚本漏了通用 `[data-qx="X"]` 匹配，凭空造出 10 个「未接线」
+- 读乱码文本，误把「征 兵」当「征募」、「执行」当「使」
+- 只 grep 了 `*.css`，漏掉 `index.html` 的行内样式，找错压制源
+- **只扫 `<script src>` / `<link href>` 标签就判「孤儿」，漏了 CSS 的 `url()` 与 JS 里的字符串引用** —— 2026-10-17 实测会误判 `无错.png`（`game-shell.html:280` 有 `<image href>`）、`ui-unified-frame.svg`（`ui-unified.css` 的 `border-image: url()`）、`qx-map-terrain.png`（走 `QXMAP_DATA.terrain` 的 data: URI）为孤儿。判引用必须**标签 + 被引用文件内容**两层都扫。
+- **文本命中 ≠ 代码引用** —— 2026-10-17 实测：`game-shell.html:107,108,109,114,116,118,396,398` 命中 8 个 `v6-*` 文件名，但全部是 `<!-- Retired … -->` **退役注释**，不是加载指令。不区分就报「9 个孤儿 330KB 治理缺陷」，**实际真孤儿为 0**。凡「零引用」结论，必须逐条打开命中行确认是代码还是注释。
+- 自定 12px 门槛后停下等批准，而用户早已说过「所有的」——该做完的事没做完
+
+**另外两条硬规矩**：
+
+- 改产品文件前：先备份 + 记 sha256 → 在内存里构造候选 → 断言全过 → **一次写盘** → 读回复验。断言没过就**如实报未过并说清差在哪**，不许改断言迁就，不许只报告门禁报错就收尾。
+- 承认错误要快、要具体到行。用户指出问题时，先核实再回应；核实下来是自己错，直接认，不要辩解。
+
+## 桌面视频下载约定
+
+若任务涉及从网上下载视频，统一存到 `C:\Users\Administrator\Desktop\视频下载\`，下载后按 `YYYYMMDD_作者_handle_主题_时长.mp4` 重命名；日期为下载当天、作者用 handle、主题用简短英文 slug、时长用秒数，只用小写字母、数字和连字符，不保留 `video.mp4`、`full.mp4` 等默认名。X/Twitter 的 `api.x.com` 直连可能超时；需要下载时从浏览器网络面板找最高分辨率 HLS 视频和独立音频 playlist，`ffmpeg` 请求 `video.twimg.com` 使用 `-http_proxy http://127.0.0.1:7500`，再合并音视频。页面加载后才发请求时可刷新抓取；MSE blob 视频可在 reload 后立即查看网络请求。

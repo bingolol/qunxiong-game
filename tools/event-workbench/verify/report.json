@@ -1,0 +1,302 @@
+{
+  "tool": "event-workbench",
+  "page": "file:///C:/Users/Administrator/Desktop/qunxiong/tools/event-workbench/index.html",
+  "startedAt": "2026-09-26T15:08:45.666Z",
+  "elapsedMs": 8632,
+  "total": 55,
+  "passed": 55,
+  "failed": 0,
+  "browser": "headless edge/chrome (unique isolated profile per run)",
+  "profile": "qx-evt-workbench-40756-1790435324375",
+  "profileRemoved": true,
+  "browserResidue": [],
+  "preCleanup": {
+    "killedOrphanLegacy": 0,
+    "removedDirs": [],
+    "skippedActive": []
+  },
+  "roundTripJsonTitle": "西市商贾请免市税",
+  "consoleErrors": [],
+  "results": [
+    {
+      "name": "加载 file:// 页面且无 JS 报错",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "测试钩子 window.EventWorkbench 存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "实时预览显示标题/背景/两个选项",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "预览显示数值效果（银两 -4）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "添加选项后共有 3 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "缺郡目标时检查报错",
+      "pass": true,
+      "detail": "错误第 3 个选项：填了「人口」增减，但没选影响哪个郡 —— 请选择郡；未选目标时该影响不会应用。"
+    },
+    {
+      "name": "非法数字被拦住（银两 abc）",
+      "pass": true,
+      "detail": "错误第 1 个选项 · 银两：不是有效数字，只能填数字（例：-6、3）。 / 提示第 1 个选项：没有任何数值效果（纯叙事选项）—— 游戏里选它不会改变任何资源。"
+    },
+    {
+      "name": "点错误提示可定位到出错输入框",
+      "pass": true,
+      "detail": "active=opt-0-silver"
+    },
+    {
+      "name": "修正后检查通过（ok-note 出现）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "保存为草稿成功",
+      "pass": true,
+      "detail": "已保存为草稿「西市商贾请免市税」。可随时导出，交 Codex 润色验收后加入游戏。"
+    },
+    {
+      "name": "刷新后工作副本自动恢复",
+      "pass": true,
+      "detail": "西市商贾请免市税"
+    },
+    {
+      "name": "草稿列表含已保存草稿",
+      "pass": true,
+      "detail": "options=2"
+    },
+    {
+      "name": "导出可读文本含标题/背景/选项/数值",
+      "pass": true,
+      "detail": "got: 【群雄 · 事件草稿】（草稿 —— 保存为草稿，交 Codex 润色验收后加入游戏）\n\n标题：西市商贾请免市税\n背景：商贾联名上书，请免西市岁税，以招徕关东客商。\n\n1）准奏免税\n   后果：商贾鼓舞，市税短绌。\n   数值：银两 -4\n2）驳回所请\n   后果：市税如故，商贾怨望。\n   数值：名望 +2\n3）减免一半\n   后果：各让一步。\n   数值：人口 +5\n   人口发生地：内史\n\n—— 补充设想（以下机制游戏暂未实现，仅作说明，不要当作已支持）——\n（无）\n\n—— 元数据 ——\n草稿 ID：ev_mu"
+    },
+    {
+      "name": "导出文本标注为草稿（不承诺直接入游戏）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "JSON 顶层字段受控",
+      "pass": true,
+      "detail": "schemaVersion,id,title,text,options,extra,status,meta"
+    },
+    {
+      "name": "schemaVersion/status 正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "eff 全部在白名单内",
+      "pass": true,
+      "detail": "reason,silver,prestige,pop,cmd"
+    },
+    {
+      "name": "人口效果带 cmd 郡目标",
+      "pass": true,
+      "detail": "{\"reason\":\"减免一半\",\"pop\":5,\"cmd\":\"内史\"}"
+    },
+    {
+      "name": "选项 ID 为 a/b/c",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "未选郡的人口不写入 eff（防误伤内史）",
+      "pass": true,
+      "detail": "hasPop=false"
+    },
+    {
+      "name": "导入时也拦住「人口无郡目标」",
+      "pass": true,
+      "detail": "第 1 个选项：有人口变化但没有 eff.cmd（郡），未选目标不会应用。"
+    },
+    {
+      "name": "点击导出 JSON 有反馈（下载或复制兜底）",
+      "pass": true,
+      "detail": "JSON 已下载为 西市商贾请免市税_草稿.json（文本也显示在下方）。把文件发给 Codex 即可。"
+    },
+    {
+      "name": "下载的 JSON 可被解析且标题正确",
+      "pass": true,
+      "detail": "西市商贾请免市税"
+    },
+    {
+      "name": "JSON 导出为 UTF-8 原文（无 BOM、中文不转义）",
+      "pass": true,
+      "detail": "{ \"schemaVersion\": \"qx-event-draft/1\", \"id\": \"ev_muiiyqxyv8kcp\", \"title\": "
+    },
+    {
+      "name": "粘贴 JSON 重新导入成功",
+      "pass": true,
+      "detail": "导入成功，但原 ID 已被占用，已改用新 ID：ev_muiiytxfqcf2q（原 ID 冲突已自动处理）"
+    },
+    {
+      "name": "非法 JSON 导入被拒绝并说明原因",
+      "pass": true,
+      "detail": "导入失败：JSON 有 3 处问题，详见「检查」列表。 || 错误缺 text（背景描述），或不是文字。错误options 必须是 2—4 个，现在是 1 个。错误第 1 个选项：不是对象。"
+    },
+    {
+      "name": "导入拒绝未知郡（中文提示带目标名）",
+      "pass": true,
+      "detail": "第 1 个选项：eff.cmd「虚构郡」不是已知郡（可选：内史、雍、栎阳、陇西、北地、上郡），该目标不会被应用。 | 第 1 个选项：有人口变化但没有 eff.cmd（郡），未选目标不会应用。"
+    },
+    {
+      "name": "导入拒绝未知国家（中文提示带目标名）",
+      "pass": true,
+      "detail": "第 1 个选项：rel 国家「虚构国」不是已知国家（可选：北狄、月氏、大夏、西戎、匈奴、东胡、扶余、燕、齐、鲁、宋、吴、越、日本、晋、曹、周、郑、楚、吐蕃、天竺、蜀、巴、夜郎、百漢、桂、占城、狮子国、南越、闽、琉球），该关系不会被应用。"
+    },
+    {
+      "name": "UI 导入未知目标失败且不替换当前草稿",
+      "pass": true,
+      "detail": "status/issue: 导入失败：JSON 有 2 处问题，详见「检查」列表。 || 错误第 1 个选项：eff.cmd「虚构郡」不是已知郡（可选：内史、雍、栎阳、陇西、北地、上郡），该目标不会被应用。错误第 1 个选项：有人口变化但没有 eff.cmd（郡），未选目标不会应用。 ; title 西市商贾请免市税 -> 西市商贾请免市税"
+    },
+    {
+      "name": "未知目标在下拉里显式标示（不是空选择）",
+      "pass": true,
+      "detail": "⚠ 未知目标：虚构郡（请重新选择郡）"
+    },
+    {
+      "name": "表单校验拦住未知郡（中文提示）",
+      "pass": true,
+      "detail": "第 1 个选项：人口发生地「虚构郡」不是已知郡（可选：内史、雍、栎阳、陇西、北地、上郡）—— 请重新选择，未选对时该人口影响不会应用。"
+    },
+    {
+      "name": "存在未知目标时导出被拒绝（不生成新导出）",
+      "pass": true,
+      "detail": "还有 1 个错误，修正后才能导出（已定位第一条）。"
+    },
+    {
+      "name": "改选合法郡后未知目标错误消失",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复制草稿成功（草稿数 +1）",
+      "pass": true,
+      "detail": "1 -> 2"
+    },
+    {
+      "name": "删除需二次确认（确认条出现且可见）",
+      "pass": true,
+      "detail": "hidden=false visible=true"
+    },
+    {
+      "name": "取消后确认条真正隐藏（DOM + 视觉）",
+      "pass": true,
+      "detail": "stillVisible=false"
+    },
+    {
+      "name": "取消删除后草稿仍在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "确认删除后草稿减少",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "手写事件模板已预填（含字段说明）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复制模板有状态反馈（成功或兜底提示）",
+      "pass": true,
+      "detail": "复制失败，请手动全选文本复制。"
+    },
+    {
+      "name": "注入标签在预览中按纯文本显示",
+      "pass": true,
+      "detail": "{\"bad\":0,\"literal\":true,\"fired\":false,\"stray\":0}"
+    },
+    {
+      "name": "注入脚本未执行（无全局副作用）",
+      "pass": true,
+      "detail": "{\"bad\":0,\"literal\":true,\"fired\":false,\"stray\":0}"
+    },
+    {
+      "name": "导出文本同样原样保留注入串（不解析为标签）",
+      "pass": true,
+      "detail": "【群雄 · 事件草稿】（草稿 —— 保存为草稿，交 Codex 润色验收后加入游戏）\n\n标题：<img src=x onerror=\"window.__xssT=1\">武安\n背景：<script>window.__xssB=1</script>背\n\n1）准奏免税\n   后果：</textarea><script>win"
+    },
+    {
+      "name": "所有表单控件都有 <label>",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "存在跳过导航链接（skip-link）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "状态区为 aria-live",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "桌面截图已保存",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "窄屏（480px）无横向溢出",
+      "pass": true,
+      "detail": "{\"scrollW\":480,\"clientW\":480,\"bodyW\":480}"
+    },
+    {
+      "name": "窄屏关键元素不超出视口",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "窄屏截图已保存",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "全程无未捕获 JS 异常/控制台 error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "本次 profile 唯一（pid+时间戳，不与他人冲突）",
+      "pass": true,
+      "detail": "qx-evt-workbench-40756-1790435324375"
+    },
+    {
+      "name": "启动时仅清理自建的旧 profile（未碰用户 Edge）",
+      "pass": true,
+      "detail": "{\"killedOrphanLegacy\":0,\"removedDirs\":[],\"skippedActive\":[]}"
+    },
+    {
+      "name": "浏览器进程无残留（该 profile 的 msedge = 0）",
+      "pass": true,
+      "detail": "{\"residue\":[],\"removed\":true,\"profile\":\"qx-evt-workbench-40756-1790435324375\"}"
+    },
+    {
+      "name": "自建 profile 目录已删除",
+      "pass": true,
+      "detail": "{\"residue\":[],\"removed\":true,\"profile\":\"qx-evt-workbench-40756-1790435324375\"}"
+    }
+  ],
+  "screenshots": [
+    "shot-desktop-form.jpg",
+    "shot-desktop-full.jpg",
+    "shot-narrow-full.jpg"
+  ]
+}

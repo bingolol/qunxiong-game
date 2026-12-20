@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="screen-orientation" content="landscape">
+<meta name="x5-orientation" content="landscape">
+<meta name="x5-page-mode" content="default">
+<!-- 页面级横屏声明：QQ/UC/X5 内核的 WebView（TapTap H5 容器多为此类）会直接给横屏视口，
+     软旋转不再触发；不认此声明的容器自动忽略，游戏内「屏·横/竖」切换不受影响。 -->
+<title>日月将沉：崇祯元年</title>
+<link rel="stylesheet" href="style.css?v=243">
+</head>
+<body>
+<div id="app"></div>
+<div id="ryjc-boot-splash" style="position:fixed;inset:0;background:#1a140d;color:#d8c9a3;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99990;text-align:center">
+  <div style="font-size:26px;letter-spacing:10px;margin-bottom:16px;color:#e8d7b0">日 月 将 沉</div>
+  <div style="font-size:14px;color:#a8894f;letter-spacing:4px">江山载入中，请稍候…</div>
+</div>
+<script>
+/* 启动兜底：脚本加载失败或老设备白屏时，给玩家一个说法；载入画面在 game.js 就绪后撤下 */
+window.__ryjcBooted = false;
+window.__ryjcSplashOff = function(){ var s=document.getElementById('ryjc-boot-splash'); if(s&&s.parentNode) s.parentNode.removeChild(s); };
+window.addEventListener('error', function(e){
+  if(window.__ryjcBooted) return;
+  var d=document.getElementById('ryjc-boot-err');
+  if(!d){
+    d=document.createElement('div'); d.id='ryjc-boot-err';
+    d.style.cssText='position:fixed;inset:0;background:#1a140d;color:#d8c9a3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;font-size:15px;line-height:2;z-index:99999';
+    d.innerHTML='<div style="font-size:22px;letter-spacing:6px;margin-bottom:14px">日 月 将 沉</div><div>此番未能载入——或因此机浏览器内核过旧，或网络不畅。</div><div style="margin-top:10px;color:#a8894f">请尝试：① 彻底退出后重进　② 清理缓存　③ 更换较新机型</div><div onclick="location.reload()" style="margin-top:18px;padding:10px 34px;background:#8a5a20;color:#f5ead0;border-radius:6px;letter-spacing:4px">点 此 重 试</div><div style="margin-top:14px;font-size:12px;color:#7a6a4a">'+(e&&e.message?String(e.message).slice(0,80):'')+'</div>';
+    document.body.appendChild(d);
+  }
+}, true);
+window.addEventListener('unhandledrejection', function(e){
+  if(window.__ryjcBooted) return;
+  var d=document.getElementById('ryjc-boot-err');
+  if(!d){
+    d=document.createElement('div'); d.id='ryjc-boot-err';
+    d.style.cssText='position:fixed;inset:0;background:#1a140d;color:#d8c9a3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;font-size:15px;line-height:2;z-index:99999';
+    d.innerHTML='<div style="font-size:22px;letter-spacing:6px;margin-bottom:14px">日 月 将 沉</div><div>载入中途出了岔子——请彻底退出后重进。若屡次如此，多半是此机浏览器内核过旧。</div>';
+    document.body.appendChild(d);
+  }
+});
+setTimeout(function(){
+  if(window.__ryjcBooted) return;
+  var app=document.getElementById('app');
+  if(app && app.children.length>0){ window.__ryjcBooted=true; if(window.__ryjcSplashOff) window.__ryjcSplashOff(); return; }
+  var d=document.getElementById('ryjc-boot-err');
+  if(!d){
+    d=document.createElement('div'); d.id='ryjc-boot-err';
+    d.style.cssText='position:fixed;inset:0;background:#1a140d;color:#d8c9a3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;font-size:15px;line-height:2;z-index:99999';
+    d.innerHTML='<div style="font-size:22px;letter-spacing:6px;margin-bottom:14px">日 月 将 沉</div><div>载入超时——请检查网络后重进。若屡次如此，多半是此机浏览器内核过旧，换机可玩。</div><div onclick="location.reload()" style="margin-top:18px;padding:10px 34px;background:#8a5a20;color:#f5ead0;border-radius:6px;letter-spacing:4px">点 此 重 试</div>';
+    document.body.appendChild(d);
+  }
+}, 9000);
+</script>
+<script src="mapdata.js?v=243"></script>
+<script src="mapfuxian.js?v=243"></script>
+<script src="mapborders.js?v=243"></script>
+<script src="map-hit.js?v=243"></script>
+<script src="fuxian.js?v=243"></script>
+<script src="data.js?v=243"></script>
+<script src="nanming.js?v=243"></script>
+<script src="tianxia.js?v=243"></script>
+<script src="game.js?v=243"></script>
+<script src="armychips.js?v=243"></script>
+<script src="frontier.js?v=243"></script>
+<script src="dufu.js?v=243"></script>
+<script src="warzone.js?v=243"></script>
+<script src="zei.js?v=243"></script>
+<script src="junchen.js?v=243"></script>
+<script src="dialogue.js?v=243"></script>
+<script src="guanzhi.js?v=243"></script>
+<script src="marriage.js?v=243"></script>
+<script src="nmrival.js?v=243"></script>
+<script src="shiguan.js?v=243"></script>
+<script src="haifen.js?v=243"></script>
+<script src="zhishi.js?v=243"></script>
+<script src="mifu.js?v=243"></script>
+<script src="mifu2.js?v=243"></script>
+<script src="arcs.js?v=243"></script>
+<script src="ad.js?v=243"></script>
+<script src="achievements.js?v=243"></script>
+<script>
+/* 构建号：标题页与右下角角标共用。打包脚本以 version.json 为准自动同步此处。 */
+window.RYJC_BUILD = 'v243';
+</script>
+<div id="buildTag" style="position:fixed;right:8px;bottom:5px;z-index:9990;font-size:10px;color:#8a7a55;opacity:.55;letter-spacing:1px;user-select:none;padding:6px"></div>
+<script>
+try{ document.getElementById('buildTag').textContent = 'v2.0.43' +                                                                                               window.RYJC_BUILD; }catch(e){}
+/* v202 启动报错捕获：game.js 崩了角标也还在，玩家五连点即可把报错拍给我们（进不去游戏之查） */
+window._bootErrs = []; window._hasNewErr = false;
+try{ var _pe = localStorage.getItem('ryjc_boot_errs'); if(_pe) window._bootErrs = JSON.parse(_pe)||[]; }catch(e){}
+window.addEventListener('error', function(e){
+  try{
+    var msg = (e.message||'?')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||'');
+    window._bootErrs.push(msg); if(window._bootErrs.length>8) window._bootErrs.shift();
+    localStorage.setItem('ryjc_boot_errs', JSON.stringify(window._bootErrs));
+    window._hasNewErr = true;
+  }catch(_){}
+});
+window.addEventListener('unhandledrejection', function(e){
+  try{
+    window._bootErrs.push('Promise: '+String(e.reason||'?').slice(0,120)); if(window._bootErrs.length>8) window._bootErrs.shift();
+    localStorage.setItem('ryjc_boot_errs', JSON.stringify(window._bootErrs));
+    window._hasNewErr = true;
+  }catch(_){}
+});
+/* v202 触诊台：版本号连点 5 下（2秒内）显触摸日志+启动报错——真机排查用，玩家无感 */
+try{
+  var _btN=0,_btT=0,_bt=document.getElementById('buildTag');
+  _bt.addEventListener('click',function(){
+    var now=Date.now(); if(now-_btT>2000)_btN=0; _btT=now; _btN++;
+    if(_btN>=5){ _btN=0;
+      var old=document.getElementById('_dbgTouchView'); if(old)old.remove();
+      var d=document.createElement('div'); d.id='_dbgTouchView';
+      d.style.cssText='position:fixed;left:6px;right:6px;bottom:26px;z-index:99999;background:rgba(20,14,8,.94);color:#e8d8b0;font-size:11px;line-height:1.6;padding:10px 12px;border:1px solid #8a7a55;border-radius:6px;max-height:44vh;overflow:auto;white-space:pre-wrap;font-family:monospace';
+      var L=(window._dbgTouchLog||[]);
+      var B=(window._bootErrs||[]);
+      d.textContent='触诊台（再点一下关闭，请截图发给作者）\nbuild='+window.RYJC_BUILD+' game.js='+(typeof startIntro!=='undefined'?'活':'死/未载入')
+        +'\nUA='+String(navigator.userAgent||'?').slice(0,90)
+        +'\n云端= tap:'+(typeof tap!=='undefined'?'有':'无')+' 云库:'+((typeof tap!=='undefined'&&tap&&tap.getCloudSaveManager)?'有':'无')+' 文库:'+((typeof tap!=='undefined'&&tap&&tap.getFileSystemManager)?'有':'无')+' 仓道:'+((typeof tap!=='undefined'&&tap&&tap.env&&tap.env.USER_DATA_PATH)?'有':'无')
+        +'\n— 启动报错 —\n'+(B.length?B.join('\n'):'（无）')
+        +'\n— 触摸日志 —\n'+(L.length?L.join('\n'):'（尚无触摸事件）');
+      d.addEventListener('click',function(){d.remove()});
+      document.body.appendChild(d);
+    }
+  });
+}catch(e){}
+</script>
+</body>
+</html>

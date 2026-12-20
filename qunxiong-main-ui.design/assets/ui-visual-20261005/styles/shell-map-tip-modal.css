@@ -1,0 +1,172 @@
+/* qx · 模块化拆分 · styles/shell-map-tip-modal.css
+ * 职责：地图区（.map-pane/.map-frame/.map-zoom/#map）+ 悬停 tip + 点击详情浮窗 + 模态框 + Toast + 详情浮窗停用
+ * 逐字来源：preview/ui-map-nav-parity-20261004/index.html L1987–L2152（原内联 <style> 的内容区；该元素在原位替换为 <link>）
+ * 除本说明注释外内容逐字未改：原始缩进、原始行尾、原始规则顺序全部保留。
+ * 本页保留 <base href=".../pages/">，相对 URL 会解析到 pages/，故 href 必须写绝对 file:///。
+ */
+/* ═══ 中：地图 ═══ */
+.map-pane{
+  grid-area:map;position:relative;overflow:hidden;
+  background:var(--map-pane-bg);min-width:0;min-height:0;
+}
+.map-frame{
+  position:absolute;inset:6px;
+  background:var(--map-sea-fill); /* 整图 meet 留白由图内同调海水承接 */
+  box-shadow:0 0 0 4px var(--frame-1),0 0 0 7px var(--frame-2),
+    inset 0 0 0 1px var(--frame-in);
+  overflow:hidden;
+}
+.map-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(ellipse 78% 82% at 50% 48%,
+    rgba(0,0,0,0) 52%,var(--vign-a) 78%,var(--vign-b) 100%);
+  box-shadow:inset 0 0 80px var(--vign-box);
+}
+.map-zoom{
+  position:absolute;inset:0;
+  transform-origin:0 0;
+  will-change:transform;
+}
+#map{
+  display:block;width:100%;height:100%;
+  background:var(--map-sea-fill);cursor:crosshair;
+  pointer-events:auto;
+}
+/* 安全框角标已移除（纯装饰，且压在舆图上干扰读图） */
+
+/* 悬停 tip */
+#tip{
+  position:absolute;pointer-events:none;z-index:9;
+  min-width:170px;max-width:240px;display:none;
+  background:linear-gradient(180deg,var(--tip-a),var(--tip-b));
+  border:1px solid var(--tip-border);border-radius:4px;
+  padding:8px 11px;color:var(--tip-ink);
+  box-shadow:0 6px 18px rgba(0,0,0,.6);
+  font-size:12px;line-height:1.6;
+}
+#tip h4{margin:0 0 2px;font-size:16px;letter-spacing:3px;color:var(--tip-h)}
+#tip .tag{font-size:10px;color:var(--tip-tag);letter-spacing:1px;margin-left:4px}
+#tip .row{color:var(--tip-row)}
+#tip .row b{color:var(--tip-hi);font-weight:normal}
+#tip .bl{
+  margin-top:4px;padding-top:4px;
+  border-top:1px dashed rgba(200,168,106,.35);
+  color:var(--tip-bl);font-size:11px;
+}
+
+/* 点击详情（左栏同步 + 可选浮窗） */
+#detail{
+  position:absolute;z-index:12;display:none;pointer-events:none;
+}
+#detail.on{display:block}
+#detail .card{
+  position:relative;width:300px;max-height:min(380px,65vh);overflow:auto;
+  pointer-events:auto;
+  background:linear-gradient(180deg,var(--detail-a),var(--detail-b));
+  border:1px solid var(--detail-border);border-radius:4px;
+  box-shadow:0 14px 40px rgba(0,0,0,.7),0 0 0 3px var(--detail-ring);
+  padding:14px 16px 12px;color:var(--detail-ink);font-size:13px;line-height:1.6;
+}
+#detail .close{
+  position:absolute;top:8px;right:8px;width:22px;height:22px;
+  line-height:20px;text-align:center;cursor:pointer;
+  color:var(--detail-sub);border:1px solid rgba(160,120,60,.5);
+  border-radius:50%;background:rgba(20,12,6,.5);font-size:13px;
+}
+#detail .close:hover{color:var(--on-text);border-color:var(--detail-act-hover-border)}
+#detail h3{
+  margin:0 28px 2px 0;font-size:20px;letter-spacing:5px;color:var(--title);
+}
+#detail .sub{color:var(--detail-sub);font-size:11px;letter-spacing:1px}
+#detail .acts{display:flex;gap:6px;margin-top:10px}
+#detail .acts button{
+  flex:1;font-size:12px;letter-spacing:2px;padding:6px 8px;
+  color:var(--ink);background:linear-gradient(180deg,var(--btn-a),var(--btn-b));
+  border:1px solid var(--btn-border);border-radius:3px;
+}
+#detail .acts button:hover{filter:brightness(1.12)}
+#detail .acts button.dom1{
+  background:linear-gradient(180deg,var(--on-a),var(--on-b));
+  border-color:var(--on-border);color:var(--on-text);
+}
+
+/* ── 右栏旧样式已移除，由上方 .right + .msg-box 替代 ── */
+
+/* ═══ 模态（大朝会等占位） ═══ */
+#modal{
+  position:fixed;inset:0;z-index:100;display:none;
+  background:var(--modal-mask);
+  align-items:center;justify-content:center;
+}
+#modal.on{display:flex}
+.modal-card{
+  width:min(520px,92vw);max-height:80vh;overflow:auto;
+  background:linear-gradient(180deg,var(--modal-a),var(--modal-b));
+  border:1px solid var(--line2);border-radius:6px;
+  box-shadow:0 20px 60px rgba(0,0,0,.75),0 0 0 4px var(--modal-ring1),0 0 0 6px var(--modal-ring2);
+  padding:22px 26px 20px;color:var(--ink);
+  position:relative;
+  animation:modalIn .18s ease-out;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(10px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+.modal-card::before{
+  content:"";position:absolute;inset:6px;pointer-events:none;
+  border:1px solid var(--modal-inner);border-radius:3px;
+}
+.modal-card h2{
+  font-size:22px;letter-spacing:8px;color:var(--title);
+  margin-bottom:6px;text-align:center;
+}
+.modal-card .msub{
+  text-align:center;font-size:12px;letter-spacing:3px;
+  color:var(--ink-dim);margin-bottom:16px;
+}
+.modal-body{
+  font-size:14px;line-height:1.8;color:var(--ink);
+  min-height:80px;
+}
+.modal-body .placeholder{
+  padding:20px;text-align:center;color:var(--ink-faint);
+  border:1px dashed var(--ph-border);border-radius:4px;
+  font-size:13px;letter-spacing:2px;
+}
+.modal-foot{
+  display:flex;gap:8px;justify-content:center;margin-top:18px;
+}
+/* 收起＝关闭，不是确认：不占用朱砂（DESIGN.md 印章 Rule） */
+.modal-foot button{
+  font-size:14px;letter-spacing:3px;padding:8px 28px 7px;
+  color:var(--ink);background:var(--btn);
+  border:1px solid var(--line2);border-radius:3px;
+}
+.modal-foot button.ghost{
+  color:var(--ink-dim);background:transparent;border-color:var(--line);
+}
+.modal-foot button:hover{color:var(--gold-hi);border-color:var(--gold);filter:none}
+
+/* Toast */
+#toasts{
+  position:fixed;top:80px;left:50%;transform:translateX(-50%);
+  z-index:120;display:flex;flex-direction:column;gap:8px;
+  pointer-events:none;
+}
+.toast{
+  font-size:13px;letter-spacing:2px;padding:8px 18px;
+  background:var(--toast-bg);color:var(--gold-hi);
+  border:1px solid var(--line2);border-radius:4px;
+  box-shadow:0 6px 20px rgba(0,0,0,.55);
+  animation:toastIn .2s ease-out;
+  text-align:center;
+}
+.toast.is-out{opacity:0;transition:opacity .3s}
+@keyframes toastIn{
+  from{opacity:0;transform:translateY(-8px)}
+  to{opacity:1;transform:none}
+}
+
+/* ── 详情浮窗：隐藏，不再使用 ── */
+#detail{ display:none !important }
+

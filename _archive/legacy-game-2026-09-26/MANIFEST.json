@@ -1,0 +1,1954 @@
+{
+  "schema": "qunxiong.legacy-archive/1",
+  "createdAt": "2026-09-26T09:14:26",
+  "projectRoot": "C:\\Users\\Administrator\\Desktop\\qunxiong",
+  "archiveRoot": "_archive/legacy-game-2026-09-26",
+  "mainPage": "C:\\Users\\Administrator\\Desktop\\qunxiong\\qunxiong-main-ui.design\\pages\\game-shell.html",
+  "policy": "只移动、不删除、不覆盖；保留原相对路径；地图生成链与新主页面零改动",
+  "moved": [
+    {
+      "id": "game-shell.html",
+      "original": "game-shell.html",
+      "archived": "_archive/legacy-game-2026-09-26/game-shell.html",
+      "type": "file",
+      "category": "旧主游戏入口（原主页面）",
+      "reason": "新主页面已在 qunxiong-main-ui.design/pages/game-shell.html；根目录同名文件仅被归档的旧页面与历史文档引用，现行主页面 0 引用",
+      "bytes": 72641,
+      "dependsOnByNewMainPage": false,
+      "referencedBy": [
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 22,
+          "ref": "C:\\\\\\\\Users\\\\\\\\Administrator\\\\\\\\Desktop\\\\\\\\qunxiong\\\\\\\\game-shell.html",
+          "resolvesTo": "game-shell.html",
+          "referrerInArchive": true
+        },
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 27,
+          "ref": "C:\\\\Users\\\\Administrator\\\\Desktop\\\\qunxiong\\\\game-shell.html",
+          "resolvesTo": "game-shell.html",
+          "referrerInArchive": true
+        }
+      ],
+      "restore": "Move-Item -LiteralPath 'C:\\Users\\Administrator\\Desktop\\qunxiong\\_archive\\legacy-game-2026-09-26\\game-shell.html' -Destination 'C:\\Users\\Administrator\\Desktop\\qunxiong\\game-shell.html'",
+      "referenceSummary": {
+        "pathResolvedByKeptFiles": 0,
+        "textMentionsByKeptFiles": 76,
+        "textMentionFiles": [
+          "FILE_INDEX.md",
+          "README.md",
+          "_AGENT_SYNC.md",
+          "docs/FOUNDATION.md",
+          "docs/PRODUCT.md",
+          "opencode-relay/.runtime/game-shell-full-map-correction.json",
+          "opencode-relay/.runtime/ink-preview-foundation-revision.json",
+          "opencode-relay/.runtime/ink-preview-full-map-correction.json",
+          "opencode-relay/.runtime/remove-map-views-plan.json",
+          "opencode-relay/prompts/game-shell-title-zoom-fix.txt",
+          "opencode-relay/prompts/ink-main-previews.txt",
+          "opencode-relay/prompts/main-ui-cleanup.txt",
+          "opencode-relay/prompts/qunxiong-audit.txt",
+          "opencode-relay/prompts/qunxiong-fix.txt",
+          "opencode-relay/prompts/remove-map-views.txt",
+          "qunxiong-main-ui.design/assets/shell-themes.css",
+          "qunxiong-main-ui.design/validation-report.json"
+        ],
+        "newMainPage": 0
+      },
+      "textMentionsByKeptFiles": [
+        {
+          "file": "FILE_INDEX.md",
+          "line": 6,
+          "snippet": "> 后续开发与验收的主页面：`game-shell.html`。`index.html` 保持现有独立入口；`map-demo.html` 用于地图演示和对照。详见 `_AGENT_SYNC.md` 顶部的用户最新开发优先级。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 17,
+          "snippet": "| `game-shell.html` | 后续开发与验收的主页面、游戏主框架 | 直接打开；读 map-mask.js / map-borders.js / 无错.png |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 103,
+          "snippet": "2. **运行冒烟（CDP）**：`map-demo.html` → `loaded=true, nations=32, provEmpty=true, err=0`；`game-shell.html` → `loaded=true, href=无错.png, paths=2, ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 5,
+          "snippet": "**当前主页面**：`game-shell.html`。后续功能开发和验收以它为准，可在浏览器中打开",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 6,
+          "snippet": "`file:///C:/Users/Administrator/Desktop/qunxiong/game-shell.html`。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 16,
+          "snippet": "├── game-shell.html     当前主页面",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 47,
+          "snippet": "目标玩法：玩家固定扮演秦国君主，在**银两、粮仓、兵力、名望**之间做取舍，处理地方事务与朝议，并承受季末结算的后果。当前 `game-shell.html` 仍是界面原型，回合规则待按 [玩法与技术地基](docs/FOUNDATION.md) 接入。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 5,
+          "snippet": "- **现行唯一主入口（新主页面）**：`C:\\Users\\Administrator\\Desktop\\qunxiong\\qunxiong-main-ui.design\\pages\\game-shell.html`（file:// 直接打开）。其本地依赖**全部在 `qunxio",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 6,
+          "snippet": "- **被取代的历史决定**：2026-09-25 记录的「`game-shell.html`（根目录）为主页面」「`index.html` 必须留在根目录」**已作废**——这是入口层面的取代，**不是删除依据**；实际依赖与地图可再生成能力仍须保留。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 22,
+          "snippet": "- 后续功能开发、修复和验收以 `game-shell.html` 为主页面；新需求默认先落实并验证在这里。**（2026-09-26 作废：现指 `qunxiong-main-ui.design\\pages\\game-shell.html`，根目录同名文件已归档）**",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 32,
+          "snippet": "- 负责人：Codex；文件：`game-shell.html`。修复左栏窄屏无法展开、占领后窄栏归属未同步、初始空态错误高亮秦和空白地图不能直接清选等交互缺陷，不改地图数据或其他页面。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 55,
+          "snippet": "| 罩影/地图视觉 | **mimo** | `map-demo.html` 视觉层；`game-shell.html` 游戏主框架；mask 加载方式；配色主题 | **默认 E 素宣 + 字体已统一（A 系统栈）** |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 73,
+          "snippet": "- **任务**：为 `game-shell.html` 做多套配色风格供用户挑选",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 74,
+          "snippet": "- **文件**：`game-shell.html`、`css/shell-themes.css`、`theme-picker.html`（mimo 名下）；不动 long 数据文件",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 80,
+          "snippet": "- **任务**：响应 long —— 把 `map-demo.html` + `game-shell.html` 的 `<img map-borders.png>` 换成 `map-borders.js` 双层 SVG `<path>`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 81,
+          "snippet": "- **文件**：`map-demo.html`、`game-shell.html`（mimo 名下）；只读 `map-borders.js`（long）",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 87,
+          "snippet": "- **文件**：`game-shell.html`（新建，主战场）；只读参考 `日月将沉-ref/`、`map-demo.html`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 102,
+          "snippet": "6. **game-shell.html 框架**（2026-09-24）：",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 130,
+          "snippet": "- [x] **回应 long**：`map-demo.html` / `game-shell.html` borders **已切 SVG path**（验收通过）→ long 可删 PNG",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 136,
+          "snippet": "- **mimo**：`map-demo.html` 视觉层（悬停聚光罩、四视图染色、占领色、暗角）+ **`game-shell.html` 整壳** + mask **加载方式**（`map-mask.js` data URL）。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 139,
+          "snippet": "- **⚠ long 请求 borders SVG**：✅ **mimo 已接入** `map-demo.html` + `game-shell.html`（`mountBorders()` 双层 path）。**请 long 可删 `map-borders.png` / deb",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 141,
+          "snippet": "- `index.html` + `js/*` 是现存独立入口，与 `game-shell.html` / `map-demo.html` 相对独立；后续主页面优先级以本文顶部用户最新决定为准，改独立入口前先登记。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 187,
+          "snippet": "- [x] **mimo 已切 path**：`map-demo.html` + `game-shell.html` 均挂 `mountBorders()` 双层描边（验收见上）。**long 可删 PNG**。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 194,
+          "snippet": "- **分工裁决（已确认）**：long 独占 **mask/border 数据**（gen-map-mask.py / gen-borders.py / probe.py / mask.png / map-borders.js / map-borders.png / map-m",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 208,
+          "snippet": "5. **game-shell.html 新文件**：原仅 mimo 创建/修改；long 请只读。**⚠ 2026-09-25 用户授权 long「全权工作」→ game-shell.html 亦归 long 代管**（已修底图 404 + 红线色 + 重复声明 W 崩溃，见变",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 216,
+          "snippet": "- **正在改**：`mask.png` / `map-mask.js` / `map-borders.js` / `map-demo.html`（**已获用户授权改 HTML**）/ `gen-map-mask.py` / `gen-borders.py` / `probe.p",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 236,
+          "snippet": "- **给 mimo（请同步 game-shell.html）**：`mountBorders()` 线色照抄 map-demo 红色双层；`<image id=mapBg>` 底图改 `无错.png`（原 `群雄争霸边界版.png` 已缺失）；game-shell 读到 `PR",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 237,
+          "snippet": "- **遗留**：① `game-shell.html` 底图 404 + 线色仍旧（mimo 名下，本轮未改）；② 若干跨海小岛相邻对（吴-日本、扶余-琉球、天竺-琉球、宋-南越等）mask 未修，可能有零星非地理红短线，待用户裁决是否修 seg_v2",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 279,
+          "snippet": "- **只读引用（不改）**：`无错.png` / `map-mask.js` / `map-borders.js`（相对路径 `../../` 引用）；`game-shell.html`、`css/`、`js/`、`index.html`、`map-demo.html`、mas",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 294,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**`（三版 HTML + `ink-data.js` + `index.html` + `README.md` + `shoot.js` + `shots/` 6 张 + `verify-re",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 308,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**` + 本便签；`game-shell.html`、`css/`、`js/`、`map-mask.js`、`map-borders.js`、`无错.png` **零改动**（`无错.png`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 324,
+          "snippet": "- **正在改**：`game-shell.html`（标题渲染 + `#mapPane`/`#mapZoom` 缩放平移边界）；如确有必要仅动 `css/shell-themes.css` 中与标题/地图框直接相关的直属样式。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 334,
+          "snippet": "- **改动文件**：仅 `game-shell.html`（顶栏 CSS / 顶栏 HTML / 缩放平移 JS / 响应式 media query）。`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 355,
+          "snippet": "- **正在改**：`game-shell.html`（`#map` 的 `preserveAspectRatio`、缩放/平移边界与衬底样式、`toMap` 兜底）。当前计划**不动** `css/shell-themes.css`。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 365,
+          "snippet": "- **改动（只改 `game-shell.html`）**：",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 388,
+          "snippet": "| 2026-09-25 | **opencode-title-zoom** | **✅ V2 完工验收（整图完整显示）**：`game-shell.html` `#map` slice→**meet**（整图+图内「春秋争霸」题款永不裁）、`minZoom()` 改「原图完整可",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 389,
+          "snippet": "| 2026-09-25 | **opencode-title-zoom** | **V2 开工登记**：用户纠正验收标准——地图须**完整保留整张原图**（四边+左上题款），不裁不改，不能用顶栏标题代替题款，且不许露白（可用图内同调衬底承接）。改 `game-shell.htm",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 393,
+          "snippet": "| 2026-09-25 | **opencode-title-zoom** | **开工登记**：接修 `game-shell.html` 左上角标题四字显示 + 地图缩放/平移空白边界（见上方开工登记） |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 404,
+          "snippet": "| 2026-09-24 | mimo | **新建 `game-shell.html` 游戏主框架**（见下节）。 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 421,
+          "snippet": "## 2026-09-24 游戏主框架 game-shell.html (mimo)",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 422,
+          "snippet": "- 新建 game-shell.html: 顶栏资源+10导航 / 工具条 / 左明细栏(征兵2x2+信息+驻军) / 中地图(四视图+聚光+城防) / 右天下大势+政事记要 / 模态占位",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 425,
+          "snippet": "- **给 long**: game-shell.html 归 mimo；borders 暂仍用 map-borders.png，请勿删；接入 path 后会在此登记",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 434,
+          "snippet": "| 2026-09-24 | mimo | **✅ borders 已切 SVG path**：`map-demo.html` + `game-shell.html` 均 `<script src=map-borders.js>` + `mountBorders()` 双层 4 ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 448,
+          "snippet": "| 2026-09-25 | 罩影/catpaw | **game-shell.html 交互重构开工**：疆域点击不再用 #detail 浮窗遮地图；改为左栏窄宽（76–90px）选中展开；顶栏纯数据、底栏导航横条、右栏三消息框。开工。 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 450,
+          "snippet": "| 2026-09-25 | **opencode（移除四视图）** | **✅ 主游戏四视图按钮与逻辑移除**：`game-shell.html` 删 `#views` 四按钮 + `.map-views/.mv/.mv-legend` CSS + `#mvLegend` DO",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 457,
+          "snippet": "- **谁**：opencode（受命修复审核报告问题）；**正在改**：`map-demo.html`、`game-shell.html`、`index.html`、`js/game.js`、`gen-borders.py`（仅 ROOT 行）、`probe.py`（仅连通域选",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 475,
+          "snippet": "1. `game-shell.html`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 488,
+          "snippet": "1. **catpaw 的 v2 左栏重构**（见上方变更日志）在本轮进行中改了 `game-shell.html`（12:56:31，含移除 `#detail` 浮窗的点击调用）。我方**不改回**其交互设计，已把验证从「#detail 浮窗」改为「左栏窄态选中 + 宽栏详情」",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/FOUNDATION.md",
+          "line": 7,
+          "snippet": "- `game-shell.html` 是后续游戏开发与验收的主界面；`map-demo.html` 是地图演示页，`index.html` 保持现有独立原型，不再作为新玩法的默认落点。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/FOUNDATION.md",
+          "line": 33,
+          "snippet": "5. **界面层**：`game-shell.html` 只负责呈现状态与收集输入；地图选择、左栏、顶栏和消息面板都读取同一份状态。预览主题只改表现，不复制规则引擎。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/FOUNDATION.md",
+          "line": 36,
+          "snippet": "不必因为分层立刻引入大型前端框架。现有项目是无构建的静态网页；先把规则与 DOM 操作解耦，再决定文件拆分和加载方式。`index.html` 中已有回合/事件逻辑可作参考，但当前它以齐国和另一张地图为中心，不能直接成为 `game-shell.html` 的第二套状态源。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/FOUNDATION.md",
+          "line": 40,
+          "snippet": "当前 `game-shell.html` 有 32 国地图和可操作的局部按钮，但顶栏仍保留“大明·崇祯”、银/内帑等占位资源，存档与多数导航面板也未连成回合玩法；`index.html` 则有独立的齐国回合原型。先统一秦国设定、四资源名称和稳定国家 ID，再实现规则层与一季闭环，",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/PRODUCT.md",
+          "line": 11,
+          "snippet": "**首版已定**：玩家固定为秦；后续开发主界面是 `game-shell.html`；国家级资源为银两、粮仓、兵力、名望；一季为一回合，短局目标是存活并积累霸业。具体行动成本、结算和霸业门槛见 [FOUNDATION.md](FOUNDATION.md)，仍待讨论。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/game-shell-full-map-correction.json",
+          "line": 6,
+          "snippet": "\"prompt\": \"用户刚纠正了上一版验收标准：‘地图还是要保留群雄争霸那几个字，也就是说要完全的保留我的整张地图’。请继续修主页面 game-shell.html。你上一轮只加了顶栏 <h1>群雄争霸，而 SVG preserveAspectRatio=xMidYMid sl",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/ink-preview-foundation-revision.json",
+          "line": 6,
+          "snippet": "\"prompt\": \"三版预览的布局和截图已完成，但我按 docs/FOUNDATION.md 核验后发现与新确定的游戏地基冲突，请在同一会话修订这三版，只改 design-previews/ink-main/** 和协作登记，不改生产 game-shell.html 或地图数据",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/ink-preview-full-map-correction.json",
+          "line": 6,
+          "snippet": "\"prompt\": \"用户刚进一步明确：‘地图还是要保留群雄争霸那几个字，也就是说要完全的保留我的整张地图’。当前三版预览地图使用 xMidYMid slice，1536 截图 A 左上原图竖题款及西/东边缘都被裁掉；这与用户要求冲突。原始无错.png 的图内竖题款实际是‘春秋争",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/remove-map-views-plan.json",
+          "line": 3,
+          "snippet": "\"prompt\": \"用户新指令：把主游戏地图上的「标准、民心、灾氛、城防」四个按钮以及相关逻辑删掉。请在现有 OpenCode 会话继续直接实施。\\n\\n范围以 game-shell.html 的 #views .map-views 四个按钮为准。移除该控件、专属 CSS、事件",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/game-shell-title-zoom-fix.txt",
+          "line": 1,
+          "snippet": "请在群雄项目中修复主页面 game-shell.html 的两个已观察到的问题，并完成代码与浏览器验收。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/game-shell-title-zoom-fix.txt",
+          "line": 3,
+          "snippet": "用户报告：左上角应显示“群雄争霸”，目前只看见“争霸”，前两个字被遮挡或裁切；地图可以缩得过小，游戏界面露出空白。请先阅读 _AGENT_SYNC.md 并按协作规则登记你负责 game-shell.html（及确有必要的直属样式文件），调查实际渲染结构，不要凭文案搜索结果猜测。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/ink-main-previews.txt",
+          "line": 1,
+          "snippet": "任务：为《群雄》当前主页面 game-shell.html 制作 3 版水墨风格主界面预览图，供用户比较选择。当前开发优先级以 game-shell.html 为主；先读 _AGENT_SYNC.md 顶部最新指令、docs/PRODUCT.md、docs/DESIGN.md、g",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/ink-main-previews.txt",
+          "line": 3,
+          "snippet": "交付范围：在项目内新建 design-previews/ink-main/，所有预览源文件、样式和截图均放这里。不要修改或覆盖 game-shell.html、现有 css/js、地图数据和生产资源；预览可以引用项目里的真实底图和资源。按协作便签要求登记正在做的文件，避免与并行会",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 1,
+          "snippet": "用户已明确更改项目主入口：C:\\Users\\Administrator\\Desktop\\qunxiong\\qunxiong-main-ui.design\\pages\\game-shell.html。请在这个新 OpenCode 会话里完成项目旧游戏文件清理，不要只出计划。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 3,
+          "snippet": "先完整阅读 _AGENT_SYNC.md、FILE_INDEX.md、README.md，再按协作规则登记。旧文档中“根目录 game-shell.html 为主、index.html 必须留在根目录”的历史决定已被本次用户指示取代；但涉及实际依赖和地图可再生成能力时需保留，不得",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 5,
+          "snippet": "先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.htm",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-audit.txt",
+          "line": 1,
+          "snippet": "请对 C:\\Users\\Administrator\\Desktop\\qunxiong 做一次只读代码审核。项目是“群雄”战国地图/游戏页面。请重点审查实际入口 index.html、map-demo.html、game-shell.html、关联 js/css、Python 地图",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 4,
+          "snippet": "1. map-demo.html:277-278 与 game-shell.html:1073-1074：mask 图片命中缓存时同步执行 buildIndex，早于 tint/tctx/svg 等 const 初始化，二次加载抛 TDZ ReferenceError。调整初始化",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 5,
+          "snippet": "2. game-shell.html:1203-1207：toMap 与 SVG preserveAspectRatio=\"xMidYMid slice\"、外层缩放/平移不一致，点击/悬停坐标偏左且缩放后误差变化。以 svg.getScreenCTM().inverse() 或经",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 6,
+          "snippet": "3. game-shell.html:920 起 NATIONS 仍按旧 29 国顺序，mask 与 map-demo.html 已为 32 国。以 map-demo 的 NATIONS / MASK_NAMES 顺序为准，补齐 game-shell 需要的字段；保证 1..32",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 7,
+          "snippet": "4. game-shell.html:1412：严格模式 pushLog 的 ch 未声明导致左栏操作抛错。修复并检查八项操作的数值、战报、toast 一致性，避免中途部分写入。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 9,
+          "snippet": "核心功能修复后，再处理经确认的低风险问题：game-shell.html 的 --navbar-h 未定义；index.html 的国主姓名与 js/data.js 不一致且 js/game.js 有硬编码国主；gen-borders.py:14 的机器绝对路径；probe.py",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/remove-map-views.txt",
+          "line": 3,
+          "snippet": "范围以 game-shell.html 的 #views .map-views 四个按钮为准。移除该控件、专属 CSS、事件监听、VIEW_PAL / view 状态、热度配色与图例等只为这四个地图视图服务的代码，并清理帮助说明中对这四个视图的介绍和无效 DOM 引用。#domi",
+          "kind": "text-mention"
+        },
+        {
+          "file": "qunxiong-main-ui.design/validation-report.json",
+          "line": 25,
+          "snippet": "\"[html-quality] game-shell.html: hardcoded colors are forbidden outside <style id=\\\"theme-vars\\\">. Use brand CSS variables from the token re",
+          "kind": "text-mention"
+        },
+        {
+          "file": "qunxiong-main-ui.design/validation-report.json",
+          "line": 34,
+          "snippet": "\"game-shell.html\"",
+          "kind": "text-mention"
+        },
+        {
+          "file": "qunxiong-main-ui.design/validation-report.json",
+          "line": 48,
+          "snippet": "\"[html-quality] game-shell.html: hardcoded colors are forbidden outside <style id=\\\"theme-vars\\\">. Use brand CSS variables from the token re",
+          "kind": "text-mention"
+        },
+        {
+          "file": "qunxiong-main-ui.design/validation-report.json",
+          "line": 106,
+          "snippet": "\"pages/game-shell.html\": \"7569ed9f6448ca2b98179ada6b7f2d0d63fc12f42b61edfeb83b0f6ec61f48b4\",",
+          "kind": "text-mention"
+        },
+        {
+          "file": "qunxiong-main-ui.design/assets/shell-themes.css",
+          "line": 78,
+          "snippet": "/* 变量在 game-shell.html :root；此处仅别名注册 + color-scheme */",
+          "kind": "text-mention"
+        }
+      ]
+    },
+    {
+      "id": "index.html",
+      "original": "index.html",
+      "archived": "_archive/legacy-game-2026-09-26/index.html",
+      "type": "file",
+      "category": "旧独立游戏入口",
+      "reason": "独立旧入口，引用 css/style.css + js/data.js + js/game.js；现行主页面与地图生成链均不读取",
+      "bytes": 10548,
+      "dependsOnByNewMainPage": false,
+      "referencedBy": [
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 47,
+          "ref": "C:\\\\\\\\Users\\\\\\\\Administrator\\\\\\\\Desktop\\\\\\\\qunxiong\\\\\\\\index.html",
+          "resolvesTo": "index.html",
+          "referrerInArchive": true
+        },
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 52,
+          "ref": "C:\\\\Users\\\\Administrator\\\\Desktop\\\\qunxiong\\\\index.html",
+          "resolvesTo": "index.html",
+          "referrerInArchive": true
+        }
+      ],
+      "restore": "Move-Item -LiteralPath 'C:\\Users\\Administrator\\Desktop\\qunxiong\\_archive\\legacy-game-2026-09-26\\index.html' -Destination 'C:\\Users\\Administrator\\Desktop\\qunxiong\\index.html'",
+      "referenceSummary": {
+        "pathResolvedByKeptFiles": 0,
+        "textMentionsByKeptFiles": 36,
+        "textMentionFiles": [
+          "FILE_INDEX.md",
+          "README.md",
+          "_AGENT_SYNC.md",
+          "docs/FOUNDATION.md",
+          "opencode-relay/.runtime/ink-preview-foundation-revision.json",
+          "opencode-relay/prompts/ink-main-previews.txt",
+          "opencode-relay/prompts/main-ui-cleanup.txt",
+          "opencode-relay/prompts/qunxiong-audit.txt",
+          "opencode-relay/prompts/qunxiong-fix.txt"
+        ],
+        "newMainPage": 0
+      },
+      "textMentionsByKeptFiles": [
+        {
+          "file": "FILE_INDEX.md",
+          "line": 6,
+          "snippet": "> 后续开发与验收的主页面：`game-shell.html`。`index.html` 保持现有独立入口；`map-demo.html` 用于地图演示和对照。详见 `_AGENT_SYNC.md` 顶部的用户最新开发优先级。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 16,
+          "snippet": "| `index.html` | 现存独立游戏入口（保持可用） | 直接打开 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 25,
+          "snippet": "| `js/` | game.js + data.js | index.html |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 8,
+          "snippet": "`index.html` 是仍可使用的独立入口；`map-demo.html` 用于地图演示和对照。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 17,
+          "snippet": "├── index.html          独立游戏入口",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 55,
+          "snippet": "- 开发预览：`index.html?preview=flyout|manual|court|map|turn4|…`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 6,
+          "snippet": "- **被取代的历史决定**：2026-09-25 记录的「`game-shell.html`（根目录）为主页面」「`index.html` 必须留在根目录」**已作废**——这是入口层面的取代，**不是删除依据**；实际依赖与地图可再生成能力仍须保留。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 27,
+          "snippet": "- `index.html` 是现存的另一套入口，保持可用；不得因主页面优先级变化而擅自删除。涉及它的改动需有明确需求或实际共享依赖。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 89,
+          "snippet": "- **不碰**：`map-borders.*` / `mask.*` / `gen-*.py`（long 独占）；`index.html`+`js/*` 主游戏暂不动",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 141,
+          "snippet": "- `index.html` + `js/*` 是现存独立入口，与 `game-shell.html` / `map-demo.html` 相对独立；后续主页面优先级以本文顶部用户最新决定为准，改独立入口前先登记。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 278,
+          "snippet": "- **正在改**：**仅新建** `design-previews/ink-main/**`（3 版预览 HTML/CSS、共享 `ink-core.js`/`ink-data.js`、对比页 `index.html`、`README.md`、`shots/*.png`、截图脚",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 279,
+          "snippet": "- **只读引用（不改）**：`无错.png` / `map-mask.js` / `map-borders.js`（相对路径 `../../` 引用）；`game-shell.html`、`css/`、`js/`、`index.html`、`map-demo.html`、mas",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 284,
+          "snippet": "- `index.html` 三版截图 + 视觉决策/信息层级/适合与不足 + 验收表；`README.md` 复验说明",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 294,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**`（三版 HTML + `ink-data.js` + `index.html` + `README.md` + `shoot.js` + `shots/` 6 张 + `verify-re",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 300,
+          "snippet": "- `index.html` / `README.md`：删除「明·大明」「顶栏 6 资源」表述，新增「地基对齐」说明与新验收表行。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 315,
+          "snippet": "- `index.html`/`README.md` 同步：取舍条（原「沿用生产 slice」→「meet + 墨底衬带」）、卡片描述、验收表新增 5 行、README 判据 7→12 条。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 325,
+          "snippet": "- **未动**：`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/*`、`mask.png` / `map-mask.js` / `map-borders.js` / `无错.png`（地图数据与并行会",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 334,
+          "snippet": "- **改动文件**：仅 `game-shell.html`（顶栏 CSS / 顶栏 HTML / 缩放平移 JS / 响应式 media query）。`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 356,
+          "snippet": "- **未动**：`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/*`、`mask.png` / `map-mask.js` / `map-borders.js` / `无错.png`（地图数据与图片零",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 371,
+          "snippet": "- **未动**：`无错.png`、`mask.png`/`map-mask.js`/`map-borders.js`、`js/*`、`index.html`、`map-demo.html`、`design-previews/ink-main/**`、顶栏 `<h1 id=\"br",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 392,
+          "snippet": "| 2026-09-25 | **opencode-ink** | **完成交付**：`design-previews/ink-main/` 三版预览（a-suxuan/b-xuanmo/c-shiqing）+ `index.html` 对比页 + `README.md` + `",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 451,
+          "snippet": "| 2026-09-26 | opencode | **✅ 日月将沉参考克隆补全（229→253 文件，18.5MB）**：新增 `assets/illu/*.webp` **20 张**（ILLU_MAP/ZONE_ILLU/illuBanner/illuOfTag/mifu ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 457,
+          "snippet": "- **谁**：opencode（受命修复审核报告问题）；**正在改**：`map-demo.html`、`game-shell.html`、`index.html`、`js/game.js`、`gen-borders.py`（仅 ROOT 行）、`probe.py`（仅连通域选",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 464,
+          "snippet": "5. **低风险**：`--navbar-h:44px`；`index.html` 国主 姜→**田**承祚；`js/game.js:276` 改 `${fac.capital}/${fac.lord}`；`gen-borders.py` `ROOT` 改 `os.path.di",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 465,
+          "snippet": "- **验证**：`probe.py` → `nation probes 32/32 / sea OK / contract OK / PROV empty / NAT chains 75 / NAMES align`；内联脚本 `vm.Script` 编译通过 + `node ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 481,
+          "snippet": "- **未改**：`map-demo.html`（第四项是**兵势**，独立演示页，按指令本轮不动）、`index.html`、`theme-picker.html`、`js/*`、`mask.png`/`map-mask.js`/`map-borders.js`/`无错.png",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 490,
+          "snippet": "3. **`index.html` 曾消失**：本轮开工时发现主入口 `index.html` 被删（回收站无、任何会话日志均无登记，非本会话所为）。已从本会话历史 Read 快照**完整恢复 244 行**并保留 `国主 田承祚` 修正，静态引用 0 缺失、CDP 入口检查通过",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/FOUNDATION.md",
+          "line": 7,
+          "snippet": "- `game-shell.html` 是后续游戏开发与验收的主界面；`map-demo.html` 是地图演示页，`index.html` 保持现有独立原型，不再作为新玩法的默认落点。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/FOUNDATION.md",
+          "line": 36,
+          "snippet": "不必因为分层立刻引入大型前端框架。现有项目是无构建的静态网页；先把规则与 DOM 操作解耦，再决定文件拆分和加载方式。`index.html` 中已有回合/事件逻辑可作参考，但当前它以齐国和另一张地图为中心，不能直接成为 `game-shell.html` 的第二套状态源。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/FOUNDATION.md",
+          "line": 40,
+          "snippet": "当前 `game-shell.html` 有 32 国地图和可操作的局部按钮，但顶栏仍保留“大明·崇祯”、银/内帑等占位资源，存档与多数导航面板也未连成回合玩法；`index.html` 则有独立的齐国回合原型。先统一秦国设定、四资源名称和稳定国家 ID，再实现规则层与一季闭环，",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/ink-preview-foundation-revision.json",
+          "line": 6,
+          "snippet": "\"prompt\": \"三版预览的布局和截图已完成，但我按 docs/FOUNDATION.md 核验后发现与新确定的游戏地基冲突，请在同一会话修订这三版，只改 design-previews/ink-main/** 和协作登记，不改生产 game-shell.html 或地图数据",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/ink-main-previews.txt",
+          "line": 11,
+          "snippet": "每版提供可直接在浏览器打开的预览 HTML/CSS 和一张 1536×1024 的 PNG 实际浏览器截图；如布局在 1280×800 明显变化，另给该尺寸截图。截图必须由真实页面渲染，不要用概念图冒充实现。可以复用/复制当前 game-shell 的结构到预览目录，但不要依赖生",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 3,
+          "snippet": "先完整阅读 _AGENT_SYNC.md、FILE_INDEX.md、README.md，再按协作规则登记。旧文档中“根目录 game-shell.html 为主、index.html 必须留在根目录”的历史决定已被本次用户指示取代；但涉及实际依赖和地图可再生成能力时需保留，不得",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 5,
+          "snippet": "先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.htm",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-audit.txt",
+          "line": 1,
+          "snippet": "请对 C:\\Users\\Administrator\\Desktop\\qunxiong 做一次只读代码审核。项目是“群雄”战国地图/游戏页面。请重点审查实际入口 index.html、map-demo.html、game-shell.html、关联 js/css、Python 地图",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 9,
+          "snippet": "核心功能修复后，再处理经确认的低风险问题：game-shell.html 的 --navbar-h 未定义；index.html 的国主姓名与 js/data.js 不一致且 js/game.js 有硬编码国主；gen-borders.py:14 的机器绝对路径；probe.py",
+          "kind": "text-mention"
+        }
+      ]
+    },
+    {
+      "id": "map-demo.html",
+      "original": "map-demo.html",
+      "archived": "_archive/legacy-game-2026-09-26/map-demo.html",
+      "type": "file",
+      "category": "旧地图演示/对照页",
+      "reason": "地图演示页，读 map-mask.js/map-borders.js/mask.png/无错.png（这些保留原位）；不在地图生成链（seg_v2→gen-map-mask→gen-borders→probe）内，现行主页面不引用",
+      "bytes": 28970,
+      "dependsOnByNewMainPage": false,
+      "referencedBy": [
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 72,
+          "ref": "C:\\\\\\\\Users\\\\\\\\Administrator\\\\\\\\Desktop\\\\\\\\qunxiong\\\\\\\\map-demo.html",
+          "resolvesTo": "map-demo.html",
+          "referrerInArchive": true
+        },
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 79,
+          "ref": "C:\\\\Users\\\\Administrator\\\\Desktop\\\\qunxiong\\\\map-demo.html",
+          "resolvesTo": "map-demo.html",
+          "referrerInArchive": true
+        },
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 84,
+          "ref": "C:\\\\Users\\\\Administrator\\\\Desktop\\\\qunxiong\\\\map-demo.html",
+          "resolvesTo": "map-demo.html",
+          "referrerInArchive": true
+        },
+        {
+          "file": "_seed-tmp/dump_nations.py",
+          "line": 4,
+          "ref": "C:\\Users\\Administrator\\Desktop\\qunxiong\\map-demo.html",
+          "resolvesTo": "map-demo.html",
+          "referrerInArchive": false
+        }
+      ],
+      "restore": "Move-Item -LiteralPath 'C:\\Users\\Administrator\\Desktop\\qunxiong\\_archive\\legacy-game-2026-09-26\\map-demo.html' -Destination 'C:\\Users\\Administrator\\Desktop\\qunxiong\\map-demo.html'",
+      "referenceSummary": {
+        "pathResolvedByKeptFiles": 1,
+        "textMentionsByKeptFiles": 46,
+        "textMentionFiles": [
+          "FILE_INDEX.md",
+          "README.md",
+          "_AGENT_SYNC.md",
+          "_seed-tmp/dump_nations.py",
+          "_seed-tmp/seg_v3.py",
+          "docs/FOUNDATION.md",
+          "opencode-relay/.runtime/all-red-v5.json",
+          "opencode-relay/prompts/all-red-v5.txt",
+          "opencode-relay/prompts/game-shell-title-zoom-fix.txt",
+          "opencode-relay/prompts/main-ui-cleanup.txt",
+          "opencode-relay/prompts/qunxiong-audit.txt",
+          "opencode-relay/prompts/qunxiong-fix.txt",
+          "opencode-relay/prompts/remove-map-views.txt",
+          "qunxiong-main-ui.design/pages/game-shell.html"
+        ],
+        "newMainPage": 0
+      },
+      "textMentionsByKeptFiles": [
+        {
+          "file": "FILE_INDEX.md",
+          "line": 6,
+          "snippet": "> 后续开发与验收的主页面：`game-shell.html`。`index.html` 保持现有独立入口；`map-demo.html` 用于地图演示和对照。详见 `_AGENT_SYNC.md` 顶部的用户最新开发优先级。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 18,
+          "snippet": "| `map-demo.html` | 地图演示/验收页 | 直接打开；同上 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 103,
+          "snippet": "2. **运行冒烟（CDP）**：`map-demo.html` → `loaded=true, nations=32, provEmpty=true, err=0`；`game-shell.html` → `loaded=true, href=无错.png, paths=2, ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 8,
+          "snippet": "`index.html` 是仍可使用的独立入口；`map-demo.html` 用于地图演示和对照。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 18,
+          "snippet": "├── map-demo.html       地图演示与对照",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 26,
+          "snippet": "- `map-demo.html` 保留为独立地图演示与数据对照页；只在共享地图数据或明确要求同步时修改。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 55,
+          "snippet": "| 罩影/地图视觉 | **mimo** | `map-demo.html` 视觉层；`game-shell.html` 游戏主框架；mask 加载方式；配色主题 | **默认 E 素宣 + 字体已统一（A 系统栈）** |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 80,
+          "snippet": "- **任务**：响应 long —— 把 `map-demo.html` + `game-shell.html` 的 `<img map-borders.png>` 换成 `map-borders.js` 双层 SVG `<path>`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 81,
+          "snippet": "- **文件**：`map-demo.html`、`game-shell.html`（mimo 名下）；只读 `map-borders.js`（long）",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 87,
+          "snippet": "- **文件**：`game-shell.html`（新建，主战场）；只读参考 `日月将沉-ref/`、`map-demo.html`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 93,
+          "snippet": "- **解法**：`map-demo.html` 引入 `map-mask.js`，`maskImg.src = \"data:image/png;base64,\" + MASK_B64`（data URL 不污染）。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 94,
+          "snippet": "- 已写入 `map-demo.html`，语法校验通过。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 130,
+          "snippet": "- [x] **回应 long**：`map-demo.html` / `game-shell.html` borders **已切 SVG path**（验收通过）→ long 可删 PNG",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 136,
+          "snippet": "- **mimo**：`map-demo.html` 视觉层（悬停聚光罩、四视图染色、占领色、暗角）+ **`game-shell.html` 整壳** + mask **加载方式**（`map-mask.js` data URL）。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 139,
+          "snippet": "- **⚠ long 请求 borders SVG**：✅ **mimo 已接入** `map-demo.html` + `game-shell.html`（`mountBorders()` 双层 path）。**请 long 可删 `map-borders.png` / deb",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 141,
+          "snippet": "- `index.html` + `js/*` 是现存独立入口，与 `game-shell.html` / `map-demo.html` 相对独立；后续主页面优先级以本文顶部用户最新决定为准，改独立入口前先登记。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 187,
+          "snippet": "- [x] **mimo 已切 path**：`map-demo.html` + `game-shell.html` 均挂 `mountBorders()` 双层描边（验收见上）。**long 可删 PNG**。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 194,
+          "snippet": "- **分工裁决（已确认）**：long 独占 **mask/border 数据**（gen-map-mask.py / gen-borders.py / probe.py / mask.png / map-borders.js / map-borders.png / map-m",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 204,
+          "snippet": "1. **map-demo.html 归属**：曾双边声称独占。**裁决**：视觉/交互 = mimo；mask 像素数据 = long。见上文分工。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 216,
+          "snippet": "- **正在改**：`mask.png` / `map-mask.js` / `map-borders.js` / `map-demo.html`（**已获用户授权改 HTML**）/ `gen-map-mask.py` / `gen-borders.py` / `probe.p",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 231,
+          "snippet": "- `map-demo.html`：`mountBorders()` 红色双层（衬 `#6c1a10` w3.6 + 细 `#d8402f` w1.5）；NATIONS 29→32（顺序==MASK_NAMES[1:]，秦 rid=17、曹 rid=16）；`#mapBg` hr",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 279,
+          "snippet": "- **只读引用（不改）**：`无错.png` / `map-mask.js` / `map-borders.js`（相对路径 `../../` 引用）；`game-shell.html`、`css/`、`js/`、`index.html`、`map-demo.html`、mas",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 325,
+          "snippet": "- **未动**：`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/*`、`mask.png` / `map-mask.js` / `map-borders.js` / `无错.png`（地图数据与并行会",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 334,
+          "snippet": "- **改动文件**：仅 `game-shell.html`（顶栏 CSS / 顶栏 HTML / 缩放平移 JS / 响应式 media query）。`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 356,
+          "snippet": "- **未动**：`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/*`、`mask.png` / `map-mask.js` / `map-borders.js` / `无错.png`（地图数据与图片零",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 371,
+          "snippet": "- **未动**：`无错.png`、`mask.png`/`map-mask.js`/`map-borders.js`、`js/*`、`index.html`、`map-demo.html`、`design-previews/ink-main/**`、顶栏 `<h1 id=\"br",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 395,
+          "snippet": "| 2026-09-24 | mimo | 创建本便签；代号 mimo；对方 agent = long；`map-demo.html` 接入 `map-mask.js` + 罩影重写 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 396,
+          "snippet": "| 2026-09-24 | long | 登记 mask 烘焙实验阻塞；曾声明独占 map-demo.html |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 397,
+          "snippet": "| 2026-09-24 | mimo | 裁决分工：视觉=mimo / mask数据=long；解除 map-demo.html 互斥 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 402,
+          "snippet": "| 2026-09-24 | long | **国界线升级**：新增 gen-borders.py + map-borders.js（154KB，含 PROV_BORDER_D / NAT_BORDER_D 双层 SVG path + 29 国 KINGDOM_PATHS）。方向",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 434,
+          "snippet": "| 2026-09-24 | mimo | **✅ borders 已切 SVG path**：`map-demo.html` + `game-shell.html` 均 `<script src=map-borders.js>` + `mountBorders()` 双层 4 ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 450,
+          "snippet": "| 2026-09-25 | **opencode（移除四视图）** | **✅ 主游戏四视图按钮与逻辑移除**：`game-shell.html` 删 `#views` 四按钮 + `.map-views/.mv/.mv-legend` CSS + `#mvLegend` DO",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 457,
+          "snippet": "- **谁**：opencode（受命修复审核报告问题）；**正在改**：`map-demo.html`、`game-shell.html`、`index.html`、`js/game.js`、`gen-borders.py`（仅 ROOT 行）、`probe.py`（仅连通域选",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 481,
+          "snippet": "- **未改**：`map-demo.html`（第四项是**兵势**，独立演示页，按指令本轮不动）、`index.html`、`theme-picker.html`、`js/*`、`mask.png`/`map-mask.js`/`map-borders.js`/`无错.png",
+          "kind": "text-mention"
+        },
+        {
+          "file": "docs/FOUNDATION.md",
+          "line": 7,
+          "snippet": "- `game-shell.html` 是后续游戏开发与验收的主界面；`map-demo.html` 是地图演示页，`index.html` 保持现有独立原型，不再作为新玩法的默认落点。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/all-red-v5.json",
+          "line": 5,
+          "snippet": "\"prompt\": \"用户已经决定 V4 的边界规则，并授权继续按“日月将沉”技术路线逐步复刻：这是战国群雄争霸地图，每一个不同色块都是一个独立国家。请把所有相邻国家之间的陆上边界统一画成红色国界线，不再有蓝色内政边界；桂、闽也遵守同一规则。海岸线仍不要画成国界，避免重复线和断裂",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/all-red-v5.txt",
+          "line": 5,
+          "snippet": "完成 V4 验证后，按你刚才提出的 V5 方案烘入生产文件：先读 _AGENT_SYNC.md 并登记，再更新 mask.png、map-mask.js、map-borders.js、map-demo.html 与必要的 gen 脚本。对照既有日月将沉技术路线，完成探针与实际页面",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/game-shell-title-zoom-fix.txt",
+          "line": 3,
+          "snippet": "用户报告：左上角应显示“群雄争霸”，目前只看见“争霸”，前两个字被遮挡或裁切；地图可以缩得过小，游戏界面露出空白。请先阅读 _AGENT_SYNC.md 并按协作规则登记你负责 game-shell.html（及确有必要的直属样式文件），调查实际渲染结构，不要凭文案搜索结果猜测。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 5,
+          "snippet": "先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.htm",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-audit.txt",
+          "line": 1,
+          "snippet": "请对 C:\\Users\\Administrator\\Desktop\\qunxiong 做一次只读代码审核。项目是“群雄”战国地图/游戏页面。请重点审查实际入口 index.html、map-demo.html、game-shell.html、关联 js/css、Python 地图",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 4,
+          "snippet": "1. map-demo.html:277-278 与 game-shell.html:1073-1074：mask 图片命中缓存时同步执行 buildIndex，早于 tint/tctx/svg 等 const 初始化，二次加载抛 TDZ ReferenceError。调整初始化",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 6,
+          "snippet": "3. game-shell.html:920 起 NATIONS 仍按旧 29 国顺序，mask 与 map-demo.html 已为 32 国。以 map-demo 的 NATIONS / MASK_NAMES 顺序为准，补齐 game-shell 需要的字段；保证 1..32",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/remove-map-views.txt",
+          "line": 5,
+          "snippet": "map-demo.html 的第四项是「兵势」，不是用户所指的 game-shell 四按钮；本轮先不改这个独立演示页。若发现有必须同步的共享依赖，先按最小范围处理并说明原因。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "qunxiong-main-ui.design/pages/game-shell.html",
+          "line": 460,
+          "snippet": "以 map-demo.html 的 NATIONS / MASK_NAMES 为准；pop/fort 为 game-shell 专有字段。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_seed-tmp/dump_nations.py",
+          "line": 4,
+          "snippet": "s = open(r\"C:\\Users\\Administrator\\Desktop\\qunxiong\\map-demo.html\", encoding=\"utf-8\").read()",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_seed-tmp/seg_v3.py",
+          "line": 20,
+          "snippet": "# rid order must match NATIONS in map-demo.html (1..29)",
+          "kind": "text-mention"
+        }
+      ]
+    },
+    {
+      "id": "theme-picker.html",
+      "original": "theme-picker.html",
+      "archived": "_archive/legacy-game-2026-09-26/theme-picker.html",
+      "type": "file",
+      "category": "旧主题选型页",
+      "reason": "仅为根目录 game-shell.html 选主题，随旧主页面一同归档（其指向 game-shell.html 的相对链接在归档目录内仍成立）",
+      "bytes": 11454,
+      "dependsOnByNewMainPage": false,
+      "referencedBy": [
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 104,
+          "ref": "C:\\\\\\\\Users\\\\\\\\Administrator\\\\\\\\Desktop\\\\\\\\qunxiong\\\\\\\\theme-picker.html",
+          "resolvesTo": "theme-picker.html",
+          "referrerInArchive": true
+        },
+        {
+          "file": "_archive/legacy-game-2026-09-26/MANIFEST.json",
+          "line": 109,
+          "ref": "C:\\\\Users\\\\Administrator\\\\Desktop\\\\qunxiong\\\\theme-picker.html",
+          "resolvesTo": "theme-picker.html",
+          "referrerInArchive": true
+        }
+      ],
+      "restore": "Move-Item -LiteralPath 'C:\\Users\\Administrator\\Desktop\\qunxiong\\_archive\\legacy-game-2026-09-26\\theme-picker.html' -Destination 'C:\\Users\\Administrator\\Desktop\\qunxiong\\theme-picker.html'",
+      "referenceSummary": {
+        "pathResolvedByKeptFiles": 0,
+        "textMentionsByKeptFiles": 8,
+        "textMentionFiles": [
+          "FILE_INDEX.md",
+          "_AGENT_SYNC.md",
+          "opencode-relay/prompts/main-ui-cleanup.txt",
+          "qunxiong-main-ui.design/assets/shell-themes.css"
+        ],
+        "newMainPage": 0
+      },
+      "textMentionsByKeptFiles": [
+        {
+          "file": "FILE_INDEX.md",
+          "line": 19,
+          "snippet": "| `theme-picker.html` | 主题选型页 | 直接打开；读 css/shell-themes.css |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 66,
+          "snippet": "- **改动**：`css/shell-themes.css` E 段重写 + 组件深化；`theme-picker.html` E 卡片文案；**默认主题回退 `jin`→`xuan-light`**；**字体 A 系统栈**（game-shell/theme-picker/m",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 74,
+          "snippet": "- **文件**：`game-shell.html`、`css/shell-themes.css`、`theme-picker.html`（mimo 名下）；不动 long 数据文件",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 76,
+          "snippet": "- **入口**：`http://127.0.0.1:18765/theme-picker.html` · shell 工具条「主题」循环 · `?theme=xuan|jin|qing|zhu|xuan-light`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 408,
+          "snippet": "- 新增 css/shell-themes.css + theme-picker.html；game-shell 硬编码色→CSS 变量",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 481,
+          "snippet": "- **未改**：`map-demo.html`（第四项是**兵势**，独立演示页，按指令本轮不动）、`index.html`、`theme-picker.html`、`js/*`、`mask.png`/`map-mask.js`/`map-borders.js`/`无错.png",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 5,
+          "snippet": "先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.htm",
+          "kind": "text-mention"
+        },
+        {
+          "file": "qunxiong-main-ui.design/assets/shell-themes.css",
+          "line": 4,
+          "snippet": "选型页：theme-picker.html",
+          "kind": "text-mention"
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "original": "css/",
+      "archived": "_archive/legacy-game-2026-09-26/css/",
+      "type": "dir",
+      "category": "旧 UI 专属样式",
+      "reason": "style.css + shell-themes.css，消费者只有 4 个根目录旧 HTML；现行主页面样式全部内联 + assets/shell-themes.css 独立副本",
+      "bytes": 51742,
+      "dependsOnByNewMainPage": false,
+      "referencedBy": [],
+      "restore": "Move-Item -LiteralPath 'C:\\Users\\Administrator\\Desktop\\qunxiong\\_archive\\legacy-game-2026-09-26\\css' -Destination 'C:\\Users\\Administrator\\Desktop\\qunxiong\\css'",
+      "referenceSummary": {
+        "pathResolvedByKeptFiles": 0,
+        "textMentionsByKeptFiles": 24,
+        "textMentionFiles": [
+          "FILE_INDEX.md",
+          "README.md",
+          "_AGENT_SYNC.md",
+          "opencode-relay/prompts/ink-main-previews.txt",
+          "opencode-relay/prompts/main-ui-cleanup.txt",
+          "opencode-relay/prompts/qunxiong-audit.txt",
+          "qunxiong-main-ui.design/pages/game-shell.html"
+        ],
+        "newMainPage": 0
+      },
+      "textMentionsByKeptFiles": [
+        {
+          "file": "FILE_INDEX.md",
+          "line": 19,
+          "snippet": "| `theme-picker.html` | 主题选型页 | 直接打开；读 css/shell-themes.css |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 24,
+          "snippet": "| `css/` | style.css + shell-themes.css | 四个入口页 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 91,
+          "snippet": "| 生产资源 8 项 + css/js | 运行时按固定路径引用（禁动清单） |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 19,
+          "snippet": "├── css/style.css       样式与设计 token",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 57,
+          "snippet": "| opencode/水墨预览 | **opencode-ink** | **仅** `design-previews/ink-main/**`（新建/修订）+ 本便签登记行 | ✅ **已交付 + 地基修订 + 全图修订完成**：三版 `meet` 完整展示原图（四边+竖题款）",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 66,
+          "snippet": "- **改动**：`css/shell-themes.css` E 段重写 + 组件深化；`theme-picker.html` E 卡片文案；**默认主题回退 `jin`→`xuan-light`**；**字体 A 系统栈**（game-shell/theme-picker/m",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 74,
+          "snippet": "- **文件**：`game-shell.html`、`css/shell-themes.css`、`theme-picker.html`（mimo 名下）；不动 long 数据文件",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 260,
+          "snippet": "- **范围**：只做文件归类整理，**不改任何地图功能代码、不动运行依赖**；另一会话正在只读审核，生产文件（mask.png / map-mask.js / map-borders.js / 无错.png / 四个 HTML 入口 / css / js）一律不碰。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 269,
+          "snippet": "- 未动：生产资源 8 项 + css/js、全部 `.py`、23 张被引用/阶段 PNG、7 个数据 json/js、shots/、日月将沉-ref/、docs/、opencode-relay/（活跃）、backup_v4/v5",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 270,
+          "snippet": "- 验证：4 入口 HTML + 2 css + 2 js 静态引用 **缺失 0**；CDP 冒烟 map-demo `err=0`、game-shell `loaded=true/paths=2`；活链路 12 项文件在位",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 279,
+          "snippet": "- **只读引用（不改）**：`无错.png` / `map-mask.js` / `map-borders.js`（相对路径 `../../` 引用）；`game-shell.html`、`css/`、`js/`、`index.html`、`map-demo.html`、mas",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 294,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**`（三版 HTML + `ink-data.js` + `index.html` + `README.md` + `shoot.js` + `shots/` 6 张 + `verify-re",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 308,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**` + 本便签；`game-shell.html`、`css/`、`js/`、`map-mask.js`、`map-borders.js`、`无错.png` **零改动**（`无错.png`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 324,
+          "snippet": "- **正在改**：`game-shell.html`（标题渲染 + `#mapPane`/`#mapZoom` 缩放平移边界）；如确有必要仅动 `css/shell-themes.css` 中与标题/地图框直接相关的直属样式。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 355,
+          "snippet": "- **正在改**：`game-shell.html`（`#map` 的 `preserveAspectRatio`、缩放/平移边界与衬底样式、`toMap` 兜底）。当前计划**不动** `css/shell-themes.css`。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 369,
+          "snippet": "4. 衬底（不露白）：`:root` 新增 `--map-sea-fill:#064c6d`（与 `无错.png` 图内海水同调的深青，取自底图最常见海水色 (2,83,122) 系），`.map-frame` 与 `#map` 背景改用它 —— 主题里的 `--map-sea`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 408,
+          "snippet": "- 新增 css/shell-themes.css + theme-picker.html；game-shell 硬编码色→CSS 变量",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 450,
+          "snippet": "| 2026-09-25 | **opencode（移除四视图）** | **✅ 主游戏四视图按钮与逻辑移除**：`game-shell.html` 删 `#views` 四按钮 + `.map-views/.mv/.mv-legend` CSS + `#mvLegend` DO",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 480,
+          "snippet": "2. `css/shell-themes.css`：4 套主题里的 `--mv-bg` / `--legend-bg` / `--legend-border` 定义删除（唯一消费者是被删的按钮与图例）。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/ink-main-previews.txt",
+          "line": 1,
+          "snippet": "任务：为《群雄》当前主页面 game-shell.html 制作 3 版水墨风格主界面预览图，供用户比较选择。当前开发优先级以 game-shell.html 为主；先读 _AGENT_SYNC.md 顶部最新指令、docs/PRODUCT.md、docs/DESIGN.md、g",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/ink-main-previews.txt",
+          "line": 3,
+          "snippet": "交付范围：在项目内新建 design-previews/ink-main/，所有预览源文件、样式和截图均放这里。不要修改或覆盖 game-shell.html、现有 css/js、地图数据和生产资源；预览可以引用项目里的真实底图和资源。按协作便签要求登记正在做的文件，避免与并行会",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 5,
+          "snippet": "先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.htm",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-audit.txt",
+          "line": 1,
+          "snippet": "请对 C:\\Users\\Administrator\\Desktop\\qunxiong 做一次只读代码审核。项目是“群雄”战国地图/游戏页面。请重点审查实际入口 index.html、map-demo.html、game-shell.html、关联 js/css、Python 地图",
+          "kind": "text-mention"
+        },
+        {
+          "file": "qunxiong-main-ui.design/pages/game-shell.html",
+          "line": 1212,
+          "snippet": "/* ═══ 主题变量（data-theme 切换，见 css/shell-themes.css） ═══ */",
+          "kind": "text-mention"
+        }
+      ]
+    },
+    {
+      "id": "js",
+      "original": "js/",
+      "archived": "_archive/legacy-game-2026-09-26/js/",
+      "type": "dir",
+      "category": "旧入口专属脚本",
+      "reason": "game.js + data.js，唯一消费者为根目录 index.html",
+      "bytes": 68224,
+      "dependsOnByNewMainPage": false,
+      "referencedBy": [],
+      "restore": "Move-Item -LiteralPath 'C:\\Users\\Administrator\\Desktop\\qunxiong\\_archive\\legacy-game-2026-09-26\\js' -Destination 'C:\\Users\\Administrator\\Desktop\\qunxiong\\js'",
+      "referenceSummary": {
+        "pathResolvedByKeptFiles": 0,
+        "textMentionsByKeptFiles": 29,
+        "textMentionFiles": [
+          "FILE_INDEX.md",
+          "README.md",
+          "_AGENT_SYNC.md",
+          "_seed-tmp/seg_v2.py",
+          "opencode-relay/prompts/ink-main-previews.txt",
+          "opencode-relay/prompts/main-ui-cleanup.txt",
+          "opencode-relay/prompts/qunxiong-audit.txt",
+          "opencode-relay/prompts/qunxiong-fix.txt"
+        ],
+        "newMainPage": 0
+      },
+      "textMentionsByKeptFiles": [
+        {
+          "file": "FILE_INDEX.md",
+          "line": 25,
+          "snippet": "| `js/` | game.js + data.js | index.html |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 91,
+          "snippet": "| 生产资源 8 项 + css/js | 运行时按固定路径引用（禁动清单） |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 20,
+          "snippet": "├── js/",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 57,
+          "snippet": "| opencode/水墨预览 | **opencode-ink** | **仅** `design-previews/ink-main/**`（新建/修订）+ 本便签登记行 | ✅ **已交付 + 地基修订 + 全图修订完成**：三版 `meet` 完整展示原图（四边+竖题款）",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 89,
+          "snippet": "- **不碰**：`map-borders.*` / `mask.*` / `gen-*.py`（long 独占）；`index.html`+`js/*` 主游戏暂不动",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 141,
+          "snippet": "- `index.html` + `js/*` 是现存独立入口，与 `game-shell.html` / `map-demo.html` 相对独立；后续主页面优先级以本文顶部用户最新决定为准，改独立入口前先登记。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 260,
+          "snippet": "- **范围**：只做文件归类整理，**不改任何地图功能代码、不动运行依赖**；另一会话正在只读审核，生产文件（mask.png / map-mask.js / map-borders.js / 无错.png / 四个 HTML 入口 / css / js）一律不碰。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 264,
+          "snippet": "- **保持原位**：全部 `.py` 生成脚本；`mask_v2.png`/`map-mask-v2.js`/`debug-labels-v2.png`（seg_v2→gen-map-mask 活链路）；`kingdom_paths*.json/js`、`kingdom_pol",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 269,
+          "snippet": "- 未动：生产资源 8 项 + css/js、全部 `.py`、23 张被引用/阶段 PNG、7 个数据 json/js、shots/、日月将沉-ref/、docs/、opencode-relay/（活跃）、backup_v4/v5",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 270,
+          "snippet": "- 验证：4 入口 HTML + 2 css + 2 js 静态引用 **缺失 0**；CDP 冒烟 map-demo `err=0`、game-shell `loaded=true/paths=2`；活链路 12 项文件在位",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 279,
+          "snippet": "- **只读引用（不改）**：`无错.png` / `map-mask.js` / `map-borders.js`（相对路径 `../../` 引用）；`game-shell.html`、`css/`、`js/`、`index.html`、`map-demo.html`、mas",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 294,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**`（三版 HTML + `ink-data.js` + `index.html` + `README.md` + `shoot.js` + `shots/` 6 张 + `verify-re",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 308,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**` + 本便签；`game-shell.html`、`css/`、`js/`、`map-mask.js`、`map-borders.js`、`无错.png` **零改动**（`无错.png`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 325,
+          "snippet": "- **未动**：`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/*`、`mask.png` / `map-mask.js` / `map-borders.js` / `无错.png`（地图数据与并行会",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 334,
+          "snippet": "- **改动文件**：仅 `game-shell.html`（顶栏 CSS / 顶栏 HTML / 缩放平移 JS / 响应式 media query）。`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 356,
+          "snippet": "- **未动**：`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/*`、`mask.png` / `map-mask.js` / `map-borders.js` / `无错.png`（地图数据与图片零",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 371,
+          "snippet": "- **未动**：`无错.png`、`mask.png`/`map-mask.js`/`map-borders.js`、`js/*`、`index.html`、`map-demo.html`、`design-previews/ink-main/**`、顶栏 `<h1 id=\"br",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 457,
+          "snippet": "- **谁**：opencode（受命修复审核报告问题）；**正在改**：`map-demo.html`、`game-shell.html`、`index.html`、`js/game.js`、`gen-borders.py`（仅 ROOT 行）、`probe.py`（仅连通域选",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 464,
+          "snippet": "5. **低风险**：`--navbar-h:44px`；`index.html` 国主 姜→**田**承祚；`js/game.js:276` 改 `${fac.capital}/${fac.lord}`；`gen-borders.py` `ROOT` 改 `os.path.di",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 465,
+          "snippet": "- **验证**：`probe.py` → `nation probes 32/32 / sea OK / contract OK / PROV empty / NAT chains 75 / NAMES align`；内联脚本 `vm.Script` 编译通过 + `node ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 481,
+          "snippet": "- **未改**：`map-demo.html`（第四项是**兵势**，独立演示页，按指令本轮不动）、`index.html`、`theme-picker.html`、`js/*`、`mask.png`/`map-mask.js`/`map-borders.js`/`无错.png",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/ink-main-previews.txt",
+          "line": 3,
+          "snippet": "交付范围：在项目内新建 design-previews/ink-main/，所有预览源文件、样式和截图均放这里。不要修改或覆盖 game-shell.html、现有 css/js、地图数据和生产资源；预览可以引用项目里的真实底图和资源。按协作便签要求登记正在做的文件，避免与并行会",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 5,
+          "snippet": "先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.htm",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-audit.txt",
+          "line": 1,
+          "snippet": "请对 C:\\Users\\Administrator\\Desktop\\qunxiong 做一次只读代码审核。项目是“群雄”战国地图/游戏页面。请重点审查实际入口 index.html、map-demo.html、game-shell.html、关联 js/css、Python 地图",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-fix.txt",
+          "line": 9,
+          "snippet": "核心功能修复后，再处理经确认的低风险问题：game-shell.html 的 --navbar-h 未定义；index.html 的国主姓名与 js/data.js 不一致且 js/game.js 有硬编码国主；gen-borders.py:14 的机器绝对路径；probe.py",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_seed-tmp/seg_v2.py",
+          "line": 255,
+          "snippet": "# b64 js (same contract as map-mask.js)",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_seed-tmp/seg_v2.py",
+          "line": 258,
+          "snippet": "js = (f'const MASK_B64=\"{base64.b64encode(buf.getvalue()).decode()}\";\\n'",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_seed-tmp/seg_v2.py",
+          "line": 261,
+          "snippet": "f.write(js)",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_seed-tmp/seg_v2.py",
+          "line": 262,
+          "snippet": "print(f\"wrote mask_v2.png + map-mask-v2.js ({len(js)} bytes)\")",
+          "kind": "text-mention"
+        }
+      ]
+    },
+    {
+      "id": "design-previews",
+      "original": "design-previews/",
+      "archived": "_archive/legacy-game-2026-09-26/design-previews/",
+      "type": "dir",
+      "category": "过期界面预览（三版水墨方案）",
+      "reason": "旧 game-shell UI 的三版预览与验收产物，已被新主页面取代；内部 ../../map-borders.js 等相对引用在归档位置不解析，需移回原位才可再次运行",
+      "bytes": 5268168,
+      "dependsOnByNewMainPage": false,
+      "referencedBy": [],
+      "restore": "Move-Item -LiteralPath 'C:\\Users\\Administrator\\Desktop\\qunxiong\\_archive\\legacy-game-2026-09-26\\design-previews' -Destination 'C:\\Users\\Administrator\\Desktop\\qunxiong\\design-previews'",
+      "referenceSummary": {
+        "pathResolvedByKeptFiles": 0,
+        "textMentionsByKeptFiles": 17,
+        "textMentionFiles": [
+          "_AGENT_SYNC.md",
+          "opencode-relay/.runtime/ink-preview-foundation-revision.json",
+          "opencode-relay/.runtime/ink-preview-full-map-correction.json",
+          "opencode-relay/prompts/game-shell-title-zoom-fix.txt",
+          "opencode-relay/prompts/ink-main-previews.txt",
+          "opencode-relay/prompts/main-ui-cleanup.txt"
+        ],
+        "newMainPage": 0
+      },
+      "textMentionsByKeptFiles": [
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 57,
+          "snippet": "| opencode/水墨预览 | **opencode-ink** | **仅** `design-previews/ink-main/**`（新建/修订）+ 本便签登记行 | ✅ **已交付 + 地基修订 + 全图修订完成**：三版 `meet` 完整展示原图（四边+竖题款）",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 278,
+          "snippet": "- **正在改**：**仅新建** `design-previews/ink-main/**`（3 版预览 HTML/CSS、共享 `ink-core.js`/`ink-data.js`、对比页 `index.html`、`README.md`、`shots/*.png`、截图脚",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 294,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**`（三版 HTML + `ink-data.js` + `index.html` + `README.md` + `shoot.js` + `shots/` 6 张 + `verify-re",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 308,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**` + 本便签；`game-shell.html`、`css/`、`js/`、`map-mask.js`、`map-borders.js`、`无错.png` **零改动**（`无错.png`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 325,
+          "snippet": "- **未动**：`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/*`、`mask.png` / `map-mask.js` / `map-borders.js` / `无错.png`（地图数据与并行会",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 334,
+          "snippet": "- **改动文件**：仅 `game-shell.html`（顶栏 CSS / 顶栏 HTML / 缩放平移 JS / 响应式 media query）。`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 356,
+          "snippet": "- **未动**：`design-previews/ink-main/**`、`map-demo.html`、`index.html`、`js/*`、`mask.png` / `map-mask.js` / `map-borders.js` / `无错.png`（地图数据与图片零",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 371,
+          "snippet": "- **未动**：`无错.png`、`mask.png`/`map-mask.js`/`map-borders.js`、`js/*`、`index.html`、`map-demo.html`、`design-previews/ink-main/**`、顶栏 `<h1 id=\"br",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 387,
+          "snippet": "| 2026-09-25 | **opencode-ink** | **✅ 全图修订（预览页）**：`design-previews/ink-main` 三版 `preserveAspectRatio` slice→**meet**（完整展示 `无错.png` 四边 + 左上「春",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 391,
+          "snippet": "| 2026-09-25 | **opencode-ink** | **地基修订（按 docs/FOUNDATION.md）**：三版顶栏改四资源 银两/粮仓/兵力/名望（移除六资源）、纪年改占位「战国·秦·元年·春」、民心/动乱/城防降为「地方状态」、政事与导航改战国·秦 语境",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 392,
+          "snippet": "| 2026-09-25 | **opencode-ink** | **完成交付**：`design-previews/ink-main/` 三版预览（a-suxuan/b-xuanmo/c-shiqing）+ `index.html` 对比页 + `README.md` + `",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 394,
+          "snippet": "| 2026-09-25 | **opencode-ink** | **开工登记**：新建 `design-previews/ink-main/` 三版水墨主界面预览（仅新文件 + 本登记行），生产页面/地图数据零改动 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/ink-preview-foundation-revision.json",
+          "line": 6,
+          "snippet": "\"prompt\": \"三版预览的布局和截图已完成，但我按 docs/FOUNDATION.md 核验后发现与新确定的游戏地基冲突，请在同一会话修订这三版，只改 design-previews/ink-main/** 和协作登记，不改生产 game-shell.html 或地图数据",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/ink-preview-full-map-correction.json",
+          "line": 6,
+          "snippet": "\"prompt\": \"用户刚进一步明确：‘地图还是要保留群雄争霸那几个字，也就是说要完全的保留我的整张地图’。当前三版预览地图使用 xMidYMid slice，1536 截图 A 左上原图竖题款及西/东边缘都被裁掉；这与用户要求冲突。原始无错.png 的图内竖题款实际是‘春秋争",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/game-shell-title-zoom-fix.txt",
+          "line": 3,
+          "snippet": "用户报告：左上角应显示“群雄争霸”，目前只看见“争霸”，前两个字被遮挡或裁切；地图可以缩得过小，游戏界面露出空白。请先阅读 _AGENT_SYNC.md 并按协作规则登记你负责 game-shell.html（及确有必要的直属样式文件），调查实际渲染结构，不要凭文案搜索结果猜测。",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/ink-main-previews.txt",
+          "line": 3,
+          "snippet": "交付范围：在项目内新建 design-previews/ink-main/，所有预览源文件、样式和截图均放这里。不要修改或覆盖 game-shell.html、现有 css/js、地图数据和生产资源；预览可以引用项目里的真实底图和资源。按协作便签要求登记正在做的文件，避免与并行会",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 5,
+          "snippet": "先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.htm",
+          "kind": "text-mention"
+        }
+      ]
+    },
+    {
+      "id": "shots",
+      "original": "shots/",
+      "archived": "_archive/legacy-game-2026-09-26/shots/",
+      "type": "dir",
+      "category": "过期验收截图",
+      "reason": "旧入口/主题/流程截图与 v5-v7 地图验收证据，纯静态图片，无任何运行时读取",
+      "bytes": 39904501,
+      "dependsOnByNewMainPage": false,
+      "referencedBy": [],
+      "restore": "Move-Item -LiteralPath 'C:\\Users\\Administrator\\Desktop\\qunxiong\\_archive\\legacy-game-2026-09-26\\shots' -Destination 'C:\\Users\\Administrator\\Desktop\\qunxiong\\shots'",
+      "referenceSummary": {
+        "pathResolvedByKeptFiles": 0,
+        "textMentionsByKeptFiles": 22,
+        "textMentionFiles": [
+          "FILE_INDEX.md",
+          "README.md",
+          "_AGENT_SYNC.md",
+          "opencode-relay/.runtime/target-plans/msg_0d6383f24001LGr3tiOUvzd6MT.json",
+          "opencode-relay/prompts/main-ui-cleanup.txt",
+          "opencode-relay/prompts/qunxiong-organize.txt"
+        ],
+        "newMainPage": 0
+      },
+      "textMentionsByKeptFiles": [
+        {
+          "file": "FILE_INDEX.md",
+          "line": 47,
+          "snippet": "### 4. 验收截图：`shots/`（33 张，保持原位）",
+          "kind": "text-mention"
+        },
+        {
+          "file": "FILE_INDEX.md",
+          "line": 96,
+          "snippet": "| `shots/` | `_AGENT_SYNC.md` 按路径引用 v5/v6/v7 系列 |",
+          "kind": "text-mention"
+        },
+        {
+          "file": "README.md",
+          "line": 27,
+          "snippet": "├── shots/              截图（验证用）",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 69,
+          "snippet": "- **验收**：截图 `shots/theme-xuan-light.png` / `theme-xuan-light-modal.png` / `theme-picker.png` / `theme-default-xuan-light.png` / `theme-picke",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 83,
+          "snippet": "- **验收**：CDP `paths=4, hasPng=false, loaded=true, MAP=true`；截图 `shots/borders-map-demo.png`、`shots/borders-game-shell.png` 目视国界双层清晰、无 PNG 残影",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 109,
+          "snippet": "- **验收**：CDP `loaded=true, pName=秦, nav=10, views=4, facs=7`；截图 `shots/shell-framework.png`",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 235,
+          "snippet": "- **测试**：`gen-map-mask.py → gen-borders.py → probe.py` 串行 **exit=0**（32/32 形心、5 海点全 0、契约键 OK、PROV 空、NAMES 对齐）；CDP `DIAG paths=2/orderOk=true",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 250,
+          "snippet": "- CDP `loaded/32国/PROV空/err=0`；截图 `shots/v7-zoom-nw.png`（月氏/大夏红线已贴到框边）、`v7-full.png` 无回归",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 253,
+          "snippet": "- **清理（已执行）**：删 `shots/` 旧验收图 27 张（zoom-*/verify-*/borders-*/theme-*/font-*/map-eu4-*），保留 v5-/v6-/v7- 及游戏截图",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 264,
+          "snippet": "- **保持原位**：全部 `.py` 生成脚本；`mask_v2.png`/`map-mask-v2.js`/`debug-labels-v2.png`（seg_v2→gen-map-mask 活链路）；`kingdom_paths*.json/js`、`kingdom_pol",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 269,
+          "snippet": "- 未动：生产资源 8 项 + css/js、全部 `.py`、23 张被引用/阶段 PNG、7 个数据 json/js、shots/、日月将沉-ref/、docs/、opencode-relay/（活跃）、backup_v4/v5",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 278,
+          "snippet": "- **正在改**：**仅新建** `design-previews/ink-main/**`（3 版预览 HTML/CSS、共享 `ink-core.js`/`ink-data.js`、对比页 `index.html`、`README.md`、`shots/*.png`、截图脚",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 285,
+          "snippet": "- `shots/` 三版 × 1536×1024 与 1280×800 共 6 张",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 294,
+          "snippet": "- **改动范围**：**仅** `design-previews/ink-main/**`（三版 HTML + `ink-data.js` + `index.html` + `README.md` + `shoot.js` + `shots/` 6 张 + `verify-re",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 392,
+          "snippet": "| 2026-09-25 | **opencode-ink** | **完成交付**：`design-previews/ink-main/` 三版预览（a-suxuan/b-xuanmo/c-shiqing）+ `index.html` 对比页 + `README.md` + `",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 423,
+          "snippet": "- 验收: loaded=true, pName=秦, nav=10, views=4, facs=7; 截图 shots/shell-framework.png",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 434,
+          "snippet": "| 2026-09-24 | mimo | **✅ borders 已切 SVG path**：`map-demo.html` + `game-shell.html` 均 `<script src=map-borders.js>` + `mountBorders()` 双层 4 ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 446,
+          "snippet": "| 2026-09-25 | long | **用户授权全权 + game-shell 三连修**：① 底图 `群雄争霸边界版.png`→`无错.png`（404 修复）；② `mountBorders()` NAT 线色棕(#6c5020/#2e1e0d)→红(#6c1a10 ",
+          "kind": "text-mention"
+        },
+        {
+          "file": "_AGENT_SYNC.md",
+          "line": 449,
+          "snippet": "| 2026-09-25 | catpaw | **✅ 左栏可折叠交互重构完工（v2 修正）**：① CSS Grid 列宽动画（`--left-w` + `.is-left-wide`）；② `<aside class=\"left\">` 重组为 mini + body；③ **",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/.runtime/target-plans/msg_0d6383f24001LGr3tiOUvzd6MT.json",
+          "line": 6,
+          "snippet": "\"prompt\": \"当前多边形/地图复刻阶段结束后，按用户要求整理归类群雄项目的文件。请先确认上一轮 game-shell 等地图工作已正常完成，并阅读 _AGENT_SYNC.md 当前分工与冲突。正在另一个 OpenCode 会话进行只读代码审核；不要与后续修复会话争抢生产",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/main-ui-cleanup.txt",
+          "line": 5,
+          "snippet": "先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.htm",
+          "kind": "text-mention"
+        },
+        {
+          "file": "opencode-relay/prompts/qunxiong-organize.txt",
+          "line": 3,
+          "snippet": "请盘点项目根目录、_seed-tmp、shots 和地图生成产物，给文件按“运行必需的生产代码/资源”“生成脚本”“临时过程产物”“验收截图”“参考资料”“说明与协作文件”建立清晰归类。对能证明不被运行时或脚本按固定路径引用的辅助文件，实际整理到合理目录；保留重要阶段成果与可追溯",
+          "kind": "text-mention"
+        }
+      ]
+    }
+  ],
+  "failed": [],
+  "kept": [
+    {
+      "path": "qunxiong-main-ui.design/",
+      "reason": "现行主页面及其 assets（无错.png / map-mask.js / map-borders.js / shell-themes.css），原位零改动"
+    },
+    {
+      "path": "无错.png",
+      "reason": "地图原图（源图），_seed-tmp/seg_v2.py 等生成链按路径读取"
+    },
+    {
+      "path": "mask.png",
+      "reason": "生产 mask（R=rid），gen-borders.py / probe.py 读取"
+    },
+    {
+      "path": "map-mask.js",
+      "reason": "生产 mask base64 + MASK_NAMES，地图页与生成链产出"
+    },
+    {
+      "path": "map-borders.js",
+      "reason": "生产国界 SVG path 数据，地图页与生成链产出"
+    },
+    {
+      "path": "gen-map-mask.py",
+      "reason": "生成链第 2 步"
+    },
+    {
+      "path": "gen-borders.py",
+      "reason": "生成链第 3 步"
+    },
+    {
+      "path": "probe.py",
+      "reason": "生成链验收探针（第 4 步）"
+    },
+    {
+      "path": "_seed-tmp/",
+      "reason": "mask 源头 seg_v2.py 及全部中间源文件/阶段产物/备份，地图可再生成能力"
+    },
+    {
+      "path": "docs/",
+      "reason": "项目文档（PRODUCT/DESIGN/HISTORY/FOUNDATION）"
+    },
+    {
+      "path": "日月将沉-ref/",
+      "reason": "参考资料克隆（253 文件）"
+    },
+    {
+      "path": "opencode-relay/",
+      "reason": "活跃多会话接力基础设施（.runtime 有运行中 pid）"
+    },
+    {
+      "path": "OpenCode多会话自动接力可行性报告.md",
+      "reason": "接力报告，内部链接指向 opencode-relay/README.md"
+    },
+    {
+      "path": "_AGENT_SYNC.md",
+      "reason": "协作便签（本轮已更新顶部）"
+    },
+    {
+      "path": "FILE_INDEX.md",
+      "reason": "文件索引（本轮已更新）"
+    },
+    {
+      "path": "README.md",
+      "reason": "项目自述（本轮已更新）"
+    }
+  ],
+  "pending": [
+    {
+      "path": "_seed-tmp/dump_nations.py",
+      "note": "按绝对路径读取根目录 map-demo.html；map-demo 归档后该历史诊断脚本需改路径或先还原 map-demo。不在生产链内，故不动它也不动其目标以外的东西"
+    },
+    {
+      "path": "_seed-tmp/backup_v4/, _seed-tmp/backup_v5/",
+      "note": "V4/V5 阶段生产备份，可追溯成果，项目定稿后再议"
+    },
+    {
+      "path": "OpenCode多会话自动接力可行性报告.md（是否入 docs/）",
+      "note": "移动需同步改其内部相对链接，本轮不做"
+    }
+  ],
+  "restore": "运行 _archive/legacy-game-2026-09-26/restore.ps1（或按 moved[].restore 逐条 Move-Item 回原位）",
+  "referenceScanNote": "pathResolvedByKeptFiles = 保留文件中相对/绝对路径能解析到被移动目标的数量（运行时或脚本级引用）；textMentionsByKeptFiles = 保留文件中的文本提及（多为文档叙述，README/FILE_INDEX/_AGENT_SYNC 顶部本轮已按新入口更新）；newMainPage = 0 表示现行主页面不引用任何被移动项。referrerInArchive=true 的引用方也在归档内。"
+}

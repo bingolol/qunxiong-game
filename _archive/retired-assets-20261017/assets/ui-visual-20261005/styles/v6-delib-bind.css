@@ -1,0 +1,496 @@
+/* ══════════════════════════════════════════════════════════════════════
+   v6-delib-bind.css — 朝议成品方框的**限定**呈现层
+   ─────────────────────────────────────────────────────────────────────
+   作用域只有一个：`html[data-v6="on"] .qx-opt[data-qx="delib"]`
+   命中条件再加一层 `data-qxpc-plate="1"` —— 该属性只有 v6-delib-bind.js
+   在**按 label 成功查到成品整图**时才写。没查到的按钮
+   （data-qxpc-plate="0"）本文件一条实质规则都不命中，保持生产原生观感，
+   **不做任何「假装成品」的兜底**。
+
+   分工（单一真相源）
+   ────────────────
+   · 素材 URL 与真实宽高比由 v6-delib-bind.js 写成 6 个自定义属性
+      （--qxpc-n / -hv / -a / -f / -d / --qxpc-ar）。素材来自**两个包**
+      （355 包与补图 25 包），逐条 base 不同，CSS 一概不感知。
+   · 本文件**不含任何硬编码素材文件名**，杜绝「CSS 一份、模块另一份」。
+   · 本文件只负责：让旧的三层背景（旧切片 / 古铜牌框 / 纸面材质）
+      在这条路径上彻底让开，再把成品图当**整图 contain** 铺进一个
+      按素材真实比例撑高的方框。
+
+   必须压掉的既有规则（都已实测存在，不是假想）
+   ────────────────────────────────
+   · v6-btnsrc.css:17-37  `html[data-v6="on"] button.qx-opt`
+         → 旧 court-card-**空白**卡图 + `aspect-ratio:2/1` + `display:flex`
+      v6-btnsrc.css:41-61  `… button.qx-opt > span.plaque-face`
+         → `display:grid` + `width:80%`
+      v6-btnsrc.css:63-75  `… > span.plaque-face > b|span`
+         → `background:none` + `grid-row` + `padding:0`
+      v6-paper-cinnabar.css:675 `… .qx-opt .plaque-face { opacity:0 }`
+      v3-scroll-tiers/preview-v3.css:98/115/120 `.qx-opt{display:grid} / b / span`
+   · 特异度实测（本文件方框规则 (0,5,2) > v6-btnsrc (0,3,3)），
+     两条都是 !important 时按特异度取胜，故必须**每条都显式覆盖**，
+     漏一条（aspect-ratio / width / opacity / background）就前功尽弃。
+
+   五态优先级的准确口径（本轮修的就是这里）
+   ──────────────────────────────────────────
+   要求：**disabled > active > focus > hover > normal**。
+   改前 hover / active / focus-visible / disabled 四条规则**特异度完全相同**
+   （同前缀同一条 `> b` 链），只靠源码先后决胜，而源码顺序是
+   hover → active → focus → disabled，于是 `:active:focus-visible`
+   同时成立时 **focus 反压 active**（错），也与需求相反。
+   修法不是调顺序（那仍然只靠源码先后，任何一次插入都会再错），而是
+   **用互斥守卫让五条规则两两不可能同时命中**：
+
+     normal    无守卫
+     hover     :not(:disabled):not(:active):not(:focus-visible):hover
+     focus     :not(:disabled):not(:active):focus-visible
+     active    :not(:disabled):active
+     disabled  :disabled
+
+   任意实际状态恰好命中其中一条，故优先级**与特异度、与源码顺序都无关**：
+     disabled ⇒ 只有 disabled 命中（其余都被 :not(:disabled) 挡掉）
+     active   ⇒ 只有 active 命中（focus 被 :not(:active) 挡掉）
+     仅 focus ⇒ 只有 focus 命中（hover 被 :not(:focus-visible) 挡掉）
+     仅 hover ⇒ 只有 hover 命中
+     其余     ⇒ 落到 normal
+   离线证据：court-complete25-20261002/qa/check-cascade.mjs 读**真实
+   index.html 里真实加载顺序的全部样式表**，按 !important / 特异度 /
+   源码顺序解 16 种伪态组合 × wrapped / direct 两条 b 链。
+
+   明确不做
+   ──────
+   · 不改 DOM 结构、不改文本、不改事件、不改 disabled / aria。
+   · 不裁切、不拼接、不绘制材质、不叠可见固定字。
+   · 不给 `:focus-visible` 设 `outline:none` —— 焦点环**保留**
+     （v6-btnsrc.css:317 的 `outline:2px solid #c44a28` 继续生效；
+     本文件只设 outline-offset，不碰 outline 本体）。
+   · 不做全站/全局隐藏；只影响已绑定的朝议选项按钮。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ══ 1. 按钮外框：旧卡片图 / 牌框 / 网格一律让开 ══════════════════ */
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] {
+  background: none !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline-offset: 3px !important;          /* 只让焦点环离图远一点，不动 outline 本身 */
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+  grid-template-columns: none !important;
+  grid-template-rows: none !important;
+  grid-template-areas: none !important;
+  align-items: normal !important;
+  justify-content: normal !important;
+  aspect-ratio: auto !important;            /* 高度交给成品方框与描述，不再被旧 2/1 锁死 */
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+  text-align: left !important;
+  filter: none !important;
+  transform: none !important;
+}
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]::before,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* v6-plaque.js 把子节点包进 <span class="plaque-face paper">；
+   这层纸面材质必须让开，且必须复位 opacity —— 旧层给它写过 opacity:0。 */
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] > .plaque-face,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] > span.plaque-face {
+  position: static !important;
+  float: none !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  opacity: 1 !important;                    /* ← 旧层 opacity:0 必须在此复位 */
+  filter: none !important;
+  transform: none !important;
+  grid-template-rows: none !important;
+  grid-template-columns: none !important;
+  grid-template-areas: none !important;
+  gap: 0 !important;
+  text-align: left !important;
+  overflow: visible !important;
+}
+
+/* ══ 2. 成品方框 = <b>：按素材真实宽高比撑高 + 整图 contain ═══════
+   <b> 的文字只做**视觉**隐藏（透明 + 0 号字），节点与文本都留在无障碍树
+   里继续充当可访问名；高度完全由 --qxpc-ar（来自素材真实 w/h）决定。
+   素材画布 1774×887 但**字只占其中一部分**：真实深墨像素高 289–434px，
+   旧注释里的「约图高 1/8」已被只读像素实测推翻，本文件不再据此推断。 */
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] > .plaque-face > b,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] > b {
+  display: block !important;
+  position: static !important;
+  float: none !important;
+  aspect-ratio: var(--qxpc-ar, 1774 / 887) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: contain !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  grid-area: auto !important;
+  grid-row: auto !important;
+  grid-column: auto !important;
+  justify-self: stretch !important;
+  align-self: auto !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  user-select: none !important;
+}
+
+/* ══ 3. 五态：normal / hover / focus-visible / active / disabled ═══
+   五条规则靠互斥守卫（见文件头推导）两两不可同时命中，
+   优先级 = disabled > active > focus > hover > normal，
+   **不依赖特异度、也不依赖源码先后**。任一实际状态只落一条。 */
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] > .plaque-face > b,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] > b {
+  background-image: var(--qxpc-n) !important;
+}
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:not(:disabled):not(:active):not(:focus-visible):hover > .plaque-face > b,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:not(:disabled):not(:active):not(:focus-visible):hover > b {
+  background-image: var(--qxpc-hv) !important;
+}
+/* focus 态图很弱（两个包的 MANIFEST.visualReview 都注明）→ 只换图，
+   焦点环交给既有规则（v6-btnsrc.css:317 / 全站 :focus-visible），此处不写 outline。
+   守卫 :not(:active) 保证「键盘按住时」显示 active 图，而不是 focus 图。 */
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:not(:disabled):not(:active):focus-visible > .plaque-face > b,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:not(:disabled):not(:active):focus-visible > b {
+  background-image: var(--qxpc-f) !important;
+}
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:not(:disabled):active > .plaque-face > b,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:not(:disabled):active > b {
+  background-image: var(--qxpc-a) !important;
+}
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:disabled > .plaque-face > b,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:disabled > b {
+  background-image: var(--qxpc-d) !important;
+}
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:disabled {
+  cursor: not-allowed !important;
+}
+
+/* ══ 4. 动态描述 <span>：保留可见可读（本轮唯一保留的动态文案）═════
+   成品图只烤了固定 label，desc 不在图里，必须继续由 DOM 呈现。
+   颜色沿用既有令牌引用，本轮**不做无目标调色**：
+   v6-tokens.css:123 `--ink-dim: var(--ink-2)`（#443a2b）、
+   v6-tokens.css:128 `--gold-hi: var(--ink)`（#211a12），
+   括号里的十六进制只是**令牌缺失时**才生效的兜底字面量，
+   本预览 index.html 已于 v6-delib-bind.css 之前加载 v6-tokens.css，
+   故实际渲染色恒为 --ink-2 / --ink。兜底值偏金与实际令牌不一致，
+   已如实登记待下一轮裁决，本轮不动。 */
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] > .plaque-face > span,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"] > span {
+  display: block !important;
+  position: static !important;
+  float: none !important;
+  grid-area: auto !important;
+  grid-row: auto !important;
+  grid-column: auto !important;
+  justify-self: stretch !important;
+  align-self: auto !important;
+  font-size: 12.5px !important;
+  line-height: 1.7 !important;
+  color: var(--ink-dim, #b89a68) !important;
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 6px 12px 0 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: anywhere !important;
+  overflow: visible !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+/* hover 时描述跟着提亮（与生产 .qx-opt:hover 的观感一致）。
+   守卫与 §3 同构，避免「鼠标悬停时描述反压 focus 态」。 */
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:not(:disabled):not(:active):not(:focus-visible):hover > .plaque-face > span,
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-qxpc-plate="1"]:not(:disabled):not(:active):not(:focus-visible):hover > span {
+  color: var(--gold-hi, #f0d890) !important;
+}
+/* UI_BUTTON_REPAIR_20261016: common row geometry; preserve the existing artwork. */
+html[data-v6="on"] #navItems button.nav-item {
+  box-sizing: border-box !important;
+  width: 80px !important; min-width: 80px !important; max-width: 80px !important;
+  height: 40px !important; min-height: 40px !important; max-height: 40px !important;
+  flex: 0 0 80px !important;
+  padding: 0 !important; margin: 0 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  align-self: center !important; vertical-align: middle !important;
+  aspect-ratio: 2 / 1 !important; line-height: 1 !important;
+  background-size: contain !important; background-position: center !important;
+  transform: none !important;
+}
+html[data-v6="on"] #navItems button.nav-item > .plaque-face {
+  position: static !important; inset: auto !important;
+  width: 100% !important; height: 100% !important; min-height: 0 !important;
+  padding: 0 !important; margin: 0 !important; transform: none !important;
+}
+html[data-v6="on"] #navItems { align-items: center !important; gap: 2px !important; }
+html[data-v6="on"] .nav-tools { display: flex !important; align-items: center !important; gap: 2px !important; }
+html[data-v6="on"] #navbar .nav-tools button.nav-tool {
+  box-sizing: border-box !important;
+  width: 64px !important; min-width: 64px !important; max-width: 64px !important;
+  height: 32px !important; min-height: 32px !important; max-height: 32px !important;
+  flex: 0 0 64px !important; padding: 0 !important; margin: 0 !important;
+  aspect-ratio: 2 / 1 !important; align-self: center !important; vertical-align: middle !important;
+  align-items: center !important; justify-content: center !important;
+  line-height: 1 !important; transform: none !important; background-size: contain !important;
+}
+html[data-v6="on"] #navbar .nav-tools button.nav-tool > .plaque-face {
+  position: static !important; inset: auto !important; width: 100% !important;
+  height: 100% !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important;
+}
+html[data-v6="on"] #mBody button.qx-btn {
+  box-sizing: border-box !important;
+  min-height: 36px !important; height: 36px !important;
+  min-width: 84px !important; margin-top: 0 !important; margin-bottom: 0 !important;
+  padding-top: 0 !important; padding-bottom: 0 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  align-self: center !important; vertical-align: middle !important; line-height: 1.2 !important;
+  transform: none !important;
+}
+html[data-v6="on"] #mBody .qx-act-foot,
+html[data-v6="on"] #mBody .qx-toolbar {
+  display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px !important;
+}
+html[data-v6="on"] #mBody td button.qx-btn[data-qx="act"] {
+  width: 48px !important; min-width: 48px !important; height: 32px !important; min-height: 32px !important;
+  padding: 0 !important;
+}
+html[data-v6="on"] #leftPanel .act-btn,
+html[data-v6="on"] #leftPanel .act-primary,
+html[data-v6="on"] #leftPanel .occ-btn,
+html[data-v6="on"] #leftPanel .foot-btn {
+  box-sizing: border-box !important; min-height: 36px !important; height: 36px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  margin-top: 0 !important; margin-bottom: 0 !important; transform: none !important;
+}
+html[data-v6="on"] #modal button#mClose { height: 32px !important; min-height: 32px !important; width: 64px !important; padding: 0 !important; }
+html[data-v6="on"] #leftPanel button#leftClose, html[data-v6="on"] #detail div#dClose {
+  width: 28px !important; height: 28px !important; min-height: 28px !important;
+  padding: 0 !important; line-height: 28px !important;
+}
+
+/* An option is a compact row: original title artwork + readable cost/effect text.
+   Do not size the artwork to the entire modal width. The title really lives on b. */
+html[data-v6="on"] #mBody .qx-delib { display: block !important; }
+html[data-v6="on"] #mBody button.qx-opt[data-qx="delib"] {
+  display: flex !important; align-items: center !important; gap: 12px !important; box-sizing: border-box !important;
+  width: 100% !important; max-width: 100% !important;
+  min-height: 72px !important; height: auto !important; max-height: none !important;
+  aspect-ratio: auto !important; padding: 0 !important; margin: 4px 0 !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  opacity: 1 !important; visibility: visible !important; overflow: visible !important;
+}
+html[data-v6="on"] #mBody button.qx-opt[data-qx="delib"] > .plaque-face {
+  position: static !important; inset: auto !important;
+  display: flex !important; align-items: center !important; justify-content: flex-start !important;
+  gap: 12px !important; width: 100% !important; max-width: 100% !important;
+  height: auto !important; min-height: 72px !important; padding: 0 !important; margin: 0 !important;
+  background: none !important; opacity: 1 !important; visibility: visible !important;
+  transform: none !important; filter: none !important;
+}
+html[data-v6="on"] #mBody button.qx-opt[data-qx="delib"][data-qxpc-plate="1"] > .plaque-face > b,
+html[data-v6="on"] #mBody button.qx-opt[data-qx="delib"][data-qxpc-plate="1"] > b {
+  display: block !important; position: static !important;
+  box-sizing: border-box !important;
+  width: 144px !important; min-width: 144px !important; max-width: 144px !important;
+  height: 72px !important; min-height: 72px !important; max-height: 72px !important;
+  flex: 0 0 144px !important; aspect-ratio: 2 / 1 !important;
+  margin: 0 !important; padding: 0 !important;
+  background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important;
+  opacity: 1 !important; visibility: visible !important; filter: none !important;
+}
+html[data-v6="on"] #mBody button.qx-opt[data-qx="delib"] > .plaque-face > span {
+  position: static !important; display: block !important; flex: 1 1 0 !important;
+  min-width: 0 !important; width: auto !important; max-width: 100% !important;
+  padding: 0 !important; margin: 0 !important;
+  font-size: 13px !important; line-height: 1.6 !important;
+  color: var(--ink, #211a12) !important; -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important; visibility: visible !important;
+  white-space: normal !important; overflow-wrap: anywhere !important;
+  background: none !important; text-shadow: none !important;
+}
+/* Binding/image failure must leave the real label readable, never an empty card. */
+html[data-v6="on"] #mBody button.qx-opt[data-qx="delib"]:not([data-qxpc-plate="1"]) b {
+  display: block !important; flex: 0 0 144px !important; width: 144px !important;
+  height: auto !important; min-height: 40px !important; padding: 8px !important;
+  font-size: 15px !important; line-height: 1.4 !important;
+  color: var(--ink, #211a12) !important; -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important; visibility: visible !important; background-image: none !important;
+  background-color: var(--paper, #f2e8d6) !important; border: 1px solid var(--seal, #b83325) !important;
+}
+/* Enact is labelled 推进 in the real UI. Do not show the unrelated 执行 bitmap. */
+html[data-v6="on"] #mBody button[data-qx="enact"] {
+  background-image: none !important; background-color: var(--paper, #f2e8d6) !important;
+  border: 1px solid var(--seal, #b83325) !important; color: var(--ink, #211a12) !important;
+}
+html[data-v6="on"] #mBody button[data-qx="enact"] .plaque-face,
+html[data-v6="on"] #mBody button[data-qx="enact"] .plaque-face * {
+  position: static !important; width: auto !important; height: auto !important;
+  color: var(--ink, #211a12) !important; -webkit-text-fill-color: currentColor !important;
+  font-size: 14px !important; line-height: 1.2 !important; text-indent: 0 !important;
+  opacity: 1 !important; visibility: visible !important; background: none !important;
+}
+@media (max-width: 560px) {
+  html[data-v6="on"] #mBody button.qx-opt[data-qx="delib"] > .plaque-face { gap: 8px !important; }
+}
+
+html[data-v6="on"] #leftPanel button[data-op="recruit"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-normal.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="recruit"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-hover.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="recruit"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-focus.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="recruit"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-active.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="recruit"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="recruit"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button[data-op="recruit"]::before, html[data-v6="on"] #leftPanel button[data-op="recruit"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="recruit"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="move"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-normal.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="move"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-hover.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="move"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-focus.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="move"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-active.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="move"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="move"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button[data-op="move"]::before, html[data-v6="on"] #leftPanel button[data-op="move"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="move"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="relief"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-normal.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="relief"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-hover.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="relief"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-focus.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="relief"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-active.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="relief"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="relief"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button[data-op="relief"]::before, html[data-v6="on"] #leftPanel button[data-op="relief"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="relief"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="rebel"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-normal.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="rebel"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-hover.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="rebel"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-focus.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="rebel"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-active.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="rebel"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="rebel"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button[data-op="rebel"]::before, html[data-v6="on"] #leftPanel button[data-op="rebel"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="rebel"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="general"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-normal.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="general"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-hover.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="general"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-focus.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="general"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-active.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="general"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="general"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button[data-op="general"]::before, html[data-v6="on"] #leftPanel button[data-op="general"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="general"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button#pOccBtn { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-normal.png") !important; }
+html[data-v6="on"] #leftPanel button#pOccBtn:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-hover.png") !important; }
+html[data-v6="on"] #leftPanel button#pOccBtn:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-focus.png") !important; }
+html[data-v6="on"] #leftPanel button#pOccBtn:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-active.png") !important; }
+html[data-v6="on"] #leftPanel button#pOccBtn:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button#pOccBtn { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button#pOccBtn::before, html[data-v6="on"] #leftPanel button#pOccBtn::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button#pOccBtn .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="edict"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-normal.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="edict"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-hover.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="edict"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-focus.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="edict"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-active.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="edict"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="edict"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button[data-op="edict"]::before, html[data-v6="on"] #leftPanel button[data-op="edict"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="edict"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="inspect"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-normal.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="inspect"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-hover.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="inspect"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-focus.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="inspect"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-active.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="inspect"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button[data-op="inspect"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button[data-op="inspect"]::before, html[data-v6="on"] #leftPanel button[data-op="inspect"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button[data-op="inspect"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button#leftExpand { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-033-normal.png") !important; }
+html[data-v6="on"] #leftPanel button#leftExpand:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-033-hover.png") !important; }
+html[data-v6="on"] #leftPanel button#leftExpand:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-033-focus.png") !important; }
+html[data-v6="on"] #leftPanel button#leftExpand:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-033-active.png") !important; }
+html[data-v6="on"] #leftPanel button#leftExpand:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-033-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button#leftExpand { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button#leftExpand::before, html[data-v6="on"] #leftPanel button#leftExpand::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button#leftExpand .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #modal button#mClose { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-034-normal.png") !important; }
+html[data-v6="on"] #modal button#mClose:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-034-hover.png") !important; }
+html[data-v6="on"] #modal button#mClose:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-034-focus.png") !important; }
+html[data-v6="on"] #modal button#mClose:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-034-active.png") !important; }
+html[data-v6="on"] #modal button#mClose:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-034-disabled.png") !important; }
+html[data-v6="on"] #modal button#mClose { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #modal button#mClose::before, html[data-v6="on"] #modal button#mClose::after { content: none !important; display: none !important; }
+html[data-v6="on"] #modal button#mClose .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #leftPanel button#leftClose { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-normal.png") !important; }
+html[data-v6="on"] #leftPanel button#leftClose:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-hover.png") !important; }
+html[data-v6="on"] #leftPanel button#leftClose:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-focus.png") !important; }
+html[data-v6="on"] #leftPanel button#leftClose:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-active.png") !important; }
+html[data-v6="on"] #leftPanel button#leftClose:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-disabled.png") !important; }
+html[data-v6="on"] #leftPanel button#leftClose { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #leftPanel button#leftClose::before, html[data-v6="on"] #leftPanel button#leftClose::after { content: none !important; display: none !important; }
+html[data-v6="on"] #leftPanel button#leftClose .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #detail div#dClose { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-normal.png") !important; }
+html[data-v6="on"] #detail div#dClose:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-hover.png") !important; }
+html[data-v6="on"] #detail div#dClose:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-focus.png") !important; }
+html[data-v6="on"] #detail div#dClose:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-active.png") !important; }
+html[data-v6="on"] #detail div#dClose:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-disabled.png") !important; }
+html[data-v6="on"] #detail div#dClose { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #detail div#dClose::before, html[data-v6="on"] #detail div#dClose::after { content: none !important; display: none !important; }
+html[data-v6="on"] #detail div#dClose .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-normal.png") !important; }
+html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-hover.png") !important; }
+html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-focus.png") !important; }
+html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-active.png") !important; }
+html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-disabled.png") !important; }
+html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"]::before, html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #mBody .qx-act-foot button[data-qx="act"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-041-normal.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-041-hover.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-041-focus.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-041-active.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-041-disabled.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"]::before, html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="envoy"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-042-normal.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"]:not(:disabled):not(:active):not(:focus-visible):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-042-hover.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"]:not(:disabled):not(:active):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-042-focus.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"]:not(:disabled):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-042-active.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-042-disabled.png") !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"] { background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important; box-shadow: none !important; clip-path: none !important; mask: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"]::before, html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"]::after { content: none !important; display: none !important; }
+html[data-v6="on"] #mBody td button[data-qx="act"][data-a="scout"] .plaque-face { background: none !important; color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 1 !important; clip-path: none !important; mask: none !important; box-shadow: none !important; }

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群雄 · 春秋争霸地图 Demo</title>
+<style>
+  html,body{margin:0;height:100%;background:#1a120a;
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;}
+  /* 标题位：宋体 */
+  #tip h4,#detail h3{font-family:"Songti SC","STSong","SimSun",serif;}
+  #stage{height:100%;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at 50% 40%,#2a1e12 0%,#1a120a 70%);}
+  .frame{position:relative;width:min(97vw,150vh);
+    box-shadow:0 0 60px rgba(0,0,0,.75),0 0 0 6px #3a2a18,0 0 0 9px #1c1208,
+      inset 0 0 0 1px rgba(210,175,110,.25);}
+  .frame svg{display:block;width:100%;height:auto;background:#0e2a34;}
+  /* 绢帛暗角：压四周、聚中心，pointer-events 穿透 */
+  .frame::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+    background:radial-gradient(ellipse 78% 82% at 50% 48%,
+      rgba(0,0,0,0) 52%,rgba(24,12,5,.18) 78%,rgba(16,8,3,.5) 100%);
+    box-shadow:inset 0 0 90px rgba(30,16,6,.55);
+  }
+  #views{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;z-index:5;}
+  #views button{
+    font-family:inherit;font-size:15px;letter-spacing:3px;padding:7px 14px 6px 16px;cursor:pointer;
+    color:#e8d8b0;background:linear-gradient(180deg,#4a3018,#3b2618);border:1px solid #8a6a3a;
+    border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,235,190,.15);
+  }
+  #views button.on{background:linear-gradient(180deg,#b04828,#a03a1f);border-color:#d89060;color:#ffeccc;}
+  #views button:hover{filter:brightness(1.12);}
+  #tip{
+    position:absolute;pointer-events:none;z-index:9;min-width:178px;max-width:250px;display:none;
+    background:linear-gradient(180deg,rgba(46,30,15,.96),rgba(34,22,11,.96));
+    border:1px solid #9a7444;border-radius:4px;padding:9px 12px;color:#ecdcb4;
+    box-shadow:0 6px 18px rgba(0,0,0,.6);font-size:13px;line-height:1.65;
+  }
+  #tip h4{margin:0 0 3px;font-size:18px;letter-spacing:4px;color:#f5e6bd;font-weight:bold;}
+  #tip .tag{font-size:11px;color:#c9a86a;letter-spacing:2px;margin-left:6px;}
+  #tip .row{color:#d8c294;}
+  #tip .row b{color:#f0dfa8;font-weight:normal;}
+  #tip .bl{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(200,168,106,.35);color:#b89a68;font-size:12px;}
+  /* ── 点击疆域 → 悬浮详情窗（贴点击处，可拖动） ── */
+  #detail{
+    position:absolute;z-index:12;display:none;
+    pointer-events:none;
+  }
+  #detail.on{display:block;}
+  #detail .card{
+    position:relative;width:340px;max-height:min(420px,70vh);overflow:auto;
+    pointer-events:auto;cursor:default;
+    background:
+      linear-gradient(180deg,rgba(58,38,18,.97),rgba(42,26,12,.97)),
+      repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.03) 3px,rgba(0,0,0,.03) 4px);
+    border:1px solid #a87c44;border-radius:4px;
+    box-shadow:0 14px 40px rgba(0,0,0,.7),0 0 0 3px #2a1a0c,0 0 0 5px #6a4a24,
+      inset 0 0 0 1px rgba(230,195,130,.22);
+    padding:16px 18px 14px;color:#ecdcb4;font-size:14px;line-height:1.65;
+    animation:detailIn .12s ease-out;
+  }
+  @keyframes detailIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  #detail .card::before{
+    content:"";position:absolute;inset:5px;pointer-events:none;border:1px solid rgba(200,160,90,.28);
+    border-radius:2px;
+  }
+  #detail .handle{
+    cursor:grab;user-select:none;margin:-4px -4px 8px;padding:4px 28px 6px 4px;
+    border-bottom:1px dashed rgba(200,160,90,.35);
+    display:flex;align-items:baseline;gap:8px;
+  }
+  #detail .handle:active{cursor:grabbing;}
+  #detail h3{
+    margin:0;font-size:22px;letter-spacing:6px;color:#f7e8c0;font-weight:bold;
+    text-shadow:0 2px 4px rgba(0,0,0,.5);
+  }
+  #detail .sub{
+    color:#c9a86a;font-size:11px;letter-spacing:2px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  #detail .grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin:8px 0 10px;
+    padding:8px 10px;background:rgba(20,12,6,.35);border:1px solid rgba(160,120,60,.35);border-radius:3px;
+  }
+  #detail .cell{font-size:13px;color:#d8c294;}
+  #detail .cell i{font-style:normal;color:#a88c58;font-size:11px;letter-spacing:2px;display:block;}
+  #detail .cell b{color:#f0dfa8;font-weight:normal;font-size:15px;letter-spacing:1px;}
+  #detail .bar{
+    height:5px;margin-top:2px;background:rgba(0,0,0,.45);border-radius:3px;overflow:hidden;
+    border:1px solid rgba(140,100,50,.4);
+  }
+  #detail .bar span{display:block;height:100%;border-radius:2px;}
+  #detail .blurb{
+    margin:0 0 10px;padding:8px 10px;color:#c4a878;font-size:12px;line-height:1.7;
+    background:rgba(28,16,8,.4);border-left:3px solid #8a6434;
+  }
+  #detail .meta{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-size:11px;color:#a88c58;letter-spacing:1px;margin-bottom:10px;
+  }
+  #detail .meta .rid{color:#8a6c40;text-align:right;}
+  #detail .acts{display:flex;gap:8px;justify-content:center;}
+  #detail .acts button{
+    font-family:inherit;font-size:13px;letter-spacing:2px;padding:6px 14px 5px 16px;cursor:pointer;
+    color:#e8d8b0;background:linear-gradient(180deg,#4a3018,#3b2618);border:1px solid #8a6a3a;
+    border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,235,190,.15);
+  }
+  #detail .acts button:hover{filter:brightness(1.12);}
+  #detail .acts button.dom1{background:linear-gradient(180deg,#b04828,#a03a1f);border-color:#d89060;color:#ffeccc;}
+  #detail .acts button.dom2{background:linear-gradient(180deg,#9a7838,#7a5c28);border-color:#d0b060;color:#fff0c8;}
+  #detail .close{
+    position:absolute;top:8px;right:8px;width:24px;height:24px;line-height:22px;text-align:center;
+    cursor:pointer;color:#c9a86a;border:1px solid rgba(160,120,60,.5);border-radius:50%;
+    background:rgba(20,12,6,.5);font-size:14px;z-index:2;
+  }
+  #detail .close:hover{color:#ffeccc;border-color:#d89060;}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="frame">
+    <svg id="map" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet">
+      <image id="mapBg" x="0" y="0" width="1536" height="1024" href="群雄争霸边界版.png"/>
+      <g id="borderLayer" fill="none" pointer-events="none"></g>
+      <image id="dominionTint" x="0" y="0" width="1536" height="1024" opacity="0.82"/>
+      <image id="hitHighlight" x="0" y="0" width="1536" height="1024" opacity="1"/>
+    </svg>
+    <div id="views">
+      <button data-v="std" class="on">标准</button>
+      <button data-v="morale">民心</button>
+      <button data-v="unrest">灾氛</button>
+      <button data-v="mil">兵势</button>
+    </div>
+    <div id="tip"></div>
+    <div id="detail" aria-hidden="true">
+      <div class="card" role="dialog" aria-labelledby="dName">
+        <div class="close" id="dClose" title="关闭">×</div>
+        <div class="handle" id="dHandle">
+          <h3 id="dName">—</h3>
+          <span class="sub" id="dSub"></span>
+        </div>
+        <div class="grid" id="dGrid"></div>
+        <div class="blurb" id="dBlurb"></div>
+        <div class="meta" id="dMeta"></div>
+        <div class="acts">
+          <button type="button" id="dDom">占领：无</button>
+          <button type="button" id="dCloseBtn">收起</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="map-mask.js"></script>
+<script src="map-borders.js"></script>
+<script>
+"use strict";
+const W=1536,H=1024;
+const $=s=>document.querySelector(s);
+function el(n,attrs,parent){const e=document.createElementNS("http://www.w3.org/2000/svg",n);
+  for(const k in attrs)e.setAttribute(k,attrs[k]); if(parent)parent.appendChild(e); return e;}
+
+/* ── long: SVG 双层国界（替代 map-borders.png） ── */
+(function mountBorders(){
+  const g=document.getElementById("borderLayer");
+  if(!g||typeof MAP_BORDERS==="undefined")return;
+  const layers=[
+    {d:MAP_BORDERS.PROV_BORDER_D,stroke:"#6c5020","stroke-width":3.2},
+    {d:MAP_BORDERS.PROV_BORDER_D,stroke:"#2e1e0d","stroke-width":1.1},
+    {d:MAP_BORDERS.NAT_BORDER_D, stroke:"#6c5020","stroke-width":3.6},
+    {d:MAP_BORDERS.NAT_BORDER_D, stroke:"#2e1e0d","stroke-width":1.3},
+  ];
+  layers.forEach(a=>{
+    if(!a.d)return;
+    el("path",{d:a.d,stroke:a.stroke,"stroke-width":a["stroke-width"],
+      fill:"none","stroke-linejoin":"round","stroke-linecap":"round",
+      "pointer-events":"none"},g);
+  });
+})();
+function mkCanvas(w=W,h=H){const c=document.createElement("canvas");c.width=w;c.height=h;return c;}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mixHex(h1,h2,t){
+  const a=parseInt(h1.slice(1),16),b=parseInt(h2.slice(1),16);
+  const r=Math.round(((a>>16)&255)+(((b>>16)&255)-((a>>16)&255))*t);
+  const g=Math.round(((a>>8)&255)+(((b>>8)&255)-((a>>8)&255))*t);
+  const bl=Math.round((a&255)+((b&255)-(a&255))*t);
+  return `rgb(${r},${g},${bl})`;
+}
+
+/* ── 29 国元数据（对齐手工烘焙 mask.png 的 rid 1..29） ──
+   info 中的 men/morale/unrest 为后续合并城池/疆域留接口（数值暂示意）。 */
+const NATIONS=[
+ {name:"北狄",kind:"tribe",men:9,morale:55,unrest:40,state:"漠北诸部",stat:"游牧",
+   blurb:"阴山以北雪原诸部，逐水草而居，骑射往来大漠。"},
+ {name:"匈奴",kind:"tribe",men:22,morale:68,unrest:32,state:"单于庭",stat:"游牧强国",
+   blurb:"控弦之士数十万，南至阴山与诸夏相望，时时南下牧马。"},
+ {name:"东胡",kind:"tribe",men:8,morale:58,unrest:36,state:"辽东诸部",stat:"游牧",
+   blurb:"燕北之东，畜养驰马，与扶余、匈奴相接。"},
+ {name:"高丽",kind:"tribe",men:5,morale:60,unrest:26,state:"海东侯国",stat:"城邦",
+   blurb:"滨海之土，城栅自守，渔猎并兴，声教罕通中土。"},
+ {name:"日本",kind:"tribe",men:7,morale:62,unrest:22,state:"瀛洲岛夷",stat:"岛夷",
+   blurb:"东海之外，洲岛连珠，岁时或有舟来献。"},
+ {name:"月氏",kind:"tribe",men:7,morale:60,unrest:30,state:"河西诸部",stat:"游牧",
+   blurb:"祁连雪岭之下，与匈奴、西戎分牧争草。"},
+ {name:"大夏",kind:"tribe",men:5,morale:57,unrest:34,state:"西域城郭",stat:"城郭诸国",
+   blurb:"大漠西缘绿洲城居，商贾所凑多奇货。"},
+ {name:"西戎",kind:"tribe",men:10,morale:52,unrest:46,state:"陇右诸戎",stat:"部族联盟",
+   blurb:"陇山以西诸戎杂居，与秦人世代相攻，亦通婚盟。"},
+ {name:"燕",kind:"prov",men:11,morale:60,unrest:30,state:"北方侯国",stat:"侯国",
+   blurb:"北倚燕山、东临碣石，地远而兵悍。"},
+ {name:"晋",kind:"prov",men:18,morale:62,unrest:38,state:"中原旧霸",stat:"侯国",
+   blurb:"表里山河，旧日霸业虽分（赵魏韩未分），余威犹在河东。"},
+ {name:"齐",kind:"prov",men:16,morale:70,unrest:26,state:"东方大国",stat:"侯国",
+   blurb:"负海擅鱼盐之利，临淄之途车毂击、人肩摩。"},
+ {name:"卫",kind:"prov",men:4,morale:58,unrest:32,state:"朝歌旧邦",stat:"侯国",
+   blurb:"殷墟故地，介于齐晋之间，犹存礼乐之风。"},
+ {name:"曹",kind:"prov",men:3,morale:54,unrest:38,state:"漕运之郊",stat:"伯国",
+   blurb:"陶丘之域，通货殖财，介乎宋鲁。"},
+ {name:"秦",kind:"prov",men:17,morale:66,unrest:28,state:"西陲强国",stat:"伯国",
+   blurb:"据崤函之固、拥雍州之地，东向以争天下。"},
+ {name:"周",kind:"prov",men:3,morale:48,unrest:50,state:"王畿",stat:"天子甸服",
+   blurb:"洛邑王城，共主之名犹在，政令不出畿内。"},
+ {name:"郑",kind:"prov",men:4,morale:52,unrest:40,state:"四战之地",stat:"伯国",
+   blurb:"天下之中，诸侯辐辏，恃外交以自立。"},
+ {name:"鲁",kind:"prov",men:6,morale:66,unrest:24,state:"礼乐之邦",stat:"侯国",
+   blurb:"周公之封，礼乐衣冠所萃，国小而望重。"},
+ {name:"宋",kind:"prov",men:5,morale:56,unrest:36,state:"殷商之后",stat:"公国",
+   blurb:"商丘之封，殷人余绪，介于齐楚晋之争。"},
+ {name:"吴",kind:"prov",men:12,morale:68,unrest:26,state:"江东新兴",stat:"侯国",
+   blurb:"三江五湖之利，舟师步卒并精，方兴于东南。"},
+ {name:"越",kind:"prov",men:10,morale:66,unrest:28,state:"于越之国",stat:"侯国",
+   blurb:"会稽之地断发文身，习水善舟、隐忍多谋。"},
+ {name:"闽",kind:"tribe",men:6,morale:58,unrest:30,state:"闽越之地",stat:"部族",
+   blurb:"岭表之越，依山阻海，渔猎并兴。"},
+ {name:"楚",kind:"prov",men:20,morale:64,unrest:32,state:"南方大国",stat:"子国",
+   blurb:"带甲百万、地方五千里，江汉之间莫之敢撄。"},
+ {name:"蜀",kind:"prov",men:9,morale:60,unrest:30,state:"天府之国",stat:"古国",
+   blurb:"剑门之险、成都之饶，蚕丛鱼凫开国何茫然。"},
+ {name:"巴",kind:"prov",men:5,morale:56,unrest:34,state:"江州之邦",stat:"子国",
+   blurb:"据大江之险，板楯之勇闻于诸侯。"},
+ {name:"吐蕃",kind:"tribe",men:6,morale:64,unrest:22,state:"雪域诸部",stat:"高原部族",
+   blurb:"雪域高原，宫堡耸立群峰之巅，中原使节罕至。"},
+ {name:"天竺",kind:"tribe",men:12,morale:58,unrest:28,state:"身毒诸国",stat:"远方大国",
+   blurb:"西海沙碛与恒水之间，浮屠之教所自出。"},
+ {name:"百濮",kind:"tribe",men:8,morale:52,unrest:40,state:"濮人诸部",stat:"部族",
+   blurb:"云岭以南，濮人散处林薄，无君长各以邑落自聚。"},
+ {name:"南越",kind:"tribe",men:9,morale:56,unrest:32,state:"岭表越人",stat:"部族",
+   blurb:"五岭之南滨海湿暑，犀象珠玑之所聚。"},
+ {name:"琉球",kind:"tribe",men:3,morale:62,unrest:16,state:"流求群岛",stat:"岛夷",
+   blurb:"东南海中，星罗渔岛，波外自成一界。"},
+];
+
+/* ── 读入烘焙 mask（R 通道 = rid；rid 1..29 = 国，0=海/无） ──
+   file:// 下 <img src="mask.png"> 会污染 canvas，getImageData 抛
+   SecurityError；改用 map-mask.js 的 base64 data URL，不污染。 */
+const maskCanvas=mkCanvas(),mctx=maskCanvas.getContext("2d");
+const maskImg=new Image();
+maskImg.src=(typeof MASK_B64!=="undefined")?"data:image/png;base64,"+MASK_B64:"mask.png";
+let maskData=null, terrById={}, SNAP={}, loaded=false;
+
+function buildIndex(){
+  maskData=mctx.getImageData(0,0,W,H).data;
+  NATIONS.forEach((t,i)=>{const rid=i+1; t.rid=rid; terrById[rid]=t;
+    SNAP[rid]=(t.men<=4||/^(郑|曹|鲁|宋|周|巴|琉球)$/.test(t.name))?28:18;});
+  loaded=true; paintTint(); paintHighlight(0);
+}
+
+maskImg.onload=()=>{mctx.drawImage(maskImg,0,0); buildIndex();};
+if(maskImg.complete){mctx.drawImage(maskImg,0,0); buildIndex();}
+
+function idAt(x,y){x|=0;y|=0;if(!maskData)return 0;if(x<0||y<0||x>=W||y>=H)return 0;return maskData[(y*W+x)*4]|0;}
+
+/* ── 状态：视图 / 占领 ── */
+let view="std";
+const dominion={};   /* rid -> 0 无 / 1 直辖 / 2 藩属 */
+/* 绢帛风占领色：直辖=朱砂印，藩属=赭金 */
+const annexedColor=[188,72,44,215], vassalColor=[196,158,96,145];
+function heat3(v,c1,c2,c3){
+  v=Math.max(0,Math.min(100,v));
+  const t=v<50?v/50:(v-50)/50;
+  return mixHex(v<50?c1:c2,v<50?c2:c3,t);
+}
+function hexRgba(rgbStr,a){const m=rgbStr.match(/\d+/g);return[+m[0],+m[1],+m[2],a];}
+const tint=mkCanvas(),tctx=tint.getContext("2d");
+
+/* 四视图统一绢帛色谱：低→中→高，皆压饱和、偏黄褐，底图可透读 */
+const VIEW_PAL={
+  morale:{c1:"#9a8a6a",c2:"#c4a56e",c3:"#6e9270",a:168},   /* 枯黄→麦金→青碧 */
+  unrest:{c1:"#c2b494",c2:"#b07a48",c3:"#8a3228",a:162},   /* 安绢→昏黄→赤烬 */
+  mil:   {c1:"#a0947c",c2:"#96704a",c3:"#7a2c22",a:170},   /* 灰麻→铜褐→铁赤 */
+};
+function paintTint(){
+  if(!maskData)return;
+  const img=tctx.createImageData(W,H),d=img.data;
+  const pal=VIEW_PAL[view];
+  for(let i=0,p=0;i<maskData.length;i+=4,p+=4){
+    const id=maskData[i];const t=terrById[id];if(!t)continue;
+    let col=null;
+    if(dominion[id]===1)col=annexedColor;
+    else if(dominion[id]===2)col=vassalColor;
+    else if(view==="morale")col=hexRgba(heat3(t.morale,pal.c1,pal.c2,pal.c3),pal.a);
+    else if(view==="unrest")col=hexRgba(heat3(t.unrest,pal.c1,pal.c2,pal.c3),pal.a);
+    else if(view==="mil")col=hexRgba(heat3(Math.min(100,t.men*4),pal.c1,pal.c2,pal.c3),pal.a);
+    if(col){d[p]=col[0];d[p+1]=col[1];d[p+2]=col[2];d[p+3]=col[3];}
+  }
+  tctx.putImageData(img,0,0);
+  $("#dominionTint").setAttribute("href",tint.toDataURL("image/png"));
+}
+
+/* ── 悬停聚光罩影：
+   1) 全图绢帛暗色径向压暗（四周更重，兼作氛围暗角）
+   2) 目标国挖空 → 底图原亮聚出
+   3) 国境内心形光：暖金径向提亮，中心在区域形心
+   4) 1px 锐利描边：绢帛金勾勒疆界，不羽化 */
+const hlCache={};
+function buildHighlight(id){
+  if(hlCache[id])return hlCache[id];
+  /* pass1: 区域 alpha + 形心 */
+  const rc=mkCanvas(),rx=rc.getContext("2d");
+  const rimg=rx.createImageData(W,H),rd=rimg.data;
+  let sx=0,sy=0,n=0;
+  const inReg=new Uint8Array(W*H);
+  for(let y=0;y<H;y++){
+    for(let x=0;x<W;x++){
+      const pi=(y*W+x)*4;
+      if((maskData[pi]|0)===id){
+        rd[pi+3]=255; inReg[y*W+x]=1; sx+=x; sy+=y; n++;
+      }
+    }
+  }
+  rx.putImageData(rimg,0,0);
+
+  /* pass2: 压暗全图（径向，中心稍透、四缘更沉） */
+  const c=mkCanvas(),x=c.getContext("2d");
+  const dim=x.createRadialGradient(W/2,H/2,H*0.18,W/2,H/2,H*0.92);
+  dim.addColorStop(0,"rgba(18,10,5,0.50)");
+  dim.addColorStop(0.65,"rgba(14,8,4,0.60)");
+  dim.addColorStop(1,"rgba(8,5,2,0.72)");
+  x.fillStyle=dim; x.fillRect(0,0,W,H);
+
+  /* 挖空目标国 → 聚光露出底图 */
+  x.globalCompositeOperation="destination-out";
+  x.drawImage(rc,0,0);
+  x.globalCompositeOperation="source-over";
+
+  /* 形心暖金提亮（region 内 source-atop 不可用，先建光层再叠） */
+  if(n>0){
+    const cx=sx/n,cy=sy/n;
+    const lc=mkCanvas(),lx=lc.getContext("2d");
+    lx.drawImage(rc,0,0);
+    lx.globalCompositeOperation="source-in";
+    const rad=Math.max(W,H)*0.55;
+    const glow=lx.createRadialGradient(cx,cy,0,cx,cy,rad);
+    glow.addColorStop(0,"rgba(255,236,190,0.30)");
+    glow.addColorStop(0.45,"rgba(255,224,168,0.16)");
+    glow.addColorStop(1,"rgba(255,210,140,0.06)");
+    lx.fillStyle=glow; lx.fillRect(0,0,W,H);
+    x.drawImage(lc,0,0);
+  }
+
+  /* pass3: 境外 1px 暗托 + 境内 1px 金线，皆硬像素不羽化 */
+  const dc=mkCanvas(),dx=dc.getContext("2d");
+  const dimg=dx.createImageData(W,H),dd=dimg.data;
+  const ec=mkCanvas(),ex=ec.getContext("2d");
+  const eimg=ex.createImageData(W,H),ed=eimg.data;
+  for(let y=1;y<H-1;y++){
+    const row=y*W;
+    for(let px=1;px<W-1;px++){
+      const idx=row+px,pi=idx*4;
+      const inHere=inReg[idx]===1;
+      const nOut=!inReg[idx-1]||!inReg[idx+1]||!inReg[idx-W]||!inReg[idx+W];
+      if(inHere&&nOut){
+        /* 境内界线：绢帛金 */
+        ed[pi]=242;ed[pi+1]=216;ed[pi+2]=158;ed[pi+3]=255;
+      }else if(!inHere&&(inReg[idx-1]||inReg[idx+1]||inReg[idx-W]||inReg[idx+W])){
+        /* 紧贴境外一线：暗托，托出金线 */
+        dd[pi]=8;dd[pi+1]=5;dd[pi+2]=2;dd[pi+3]=220;
+      }
+    }
+  }
+  ex.putImageData(eimg,0,0);
+  dx.putImageData(dimg,0,0);
+  x.drawImage(dc,0,0);
+  x.drawImage(ec,0,0);
+
+  hlCache[id]=c.toDataURL("image/png");
+  return hlCache[id];
+}
+function paintHighlight(id){
+  if(!id||!maskData){$("#hitHighlight").removeAttribute("href");return;}
+  $("#hitHighlight").setAttribute("href",buildHighlight(id));
+}
+
+/* ── 交互 ── */
+const svg=$("#map"),tip=$("#tip"),frame=document.querySelector(".frame");
+const detail=$("#detail");
+let hoverRid=0, detailRid=0;
+function toMap(cx,cy){
+  const r=svg.getBoundingClientRect();
+  const k=Math.min(r.width/W,r.height/H);
+  return[(cx-r.left-(r.width-W*k)/2)/k,(cy-r.top-(r.height-H*k)/2)/k];
+}
+function regionAt(x,y){
+  const rid=idAt(x,y);
+  if(rid)return terrById[rid];
+  /* 小邦漏斗吸附 */
+  for(let rad=4;rad<=40;rad+=4){
+    const steps=Math.max(10,rad*2);
+    for(let s=0;s<steps;s++){
+      const a=(s/steps)*Math.PI*2;
+      const rr=idAt(x+Math.cos(a)*rad,y+Math.sin(a)*rad);
+      if(rr&&SNAP[rr]>=rad)return terrById[rr];
+    }
+  }
+  return null;
+}
+function kindTag(t){return t.kind==="prov"?"[諸侯國]":"[部落/勢力]";}
+function kindFull(t){return t.kind==="prov"?"诸侯国":"部落 / 势力";}
+function domLabel(rid){
+  const d=dominion[rid]||0;
+  return d===1?"直辖":d===2?"藩属":"无";
+}
+function domTag(rid){
+  return dominion[rid]===1?'<span class="tag">〔直轄〕</span>':
+         dominion[rid]===2?'<span class="tag">〔藩屬〕</span>':"";
+}
+function barColor(kind,v){
+  if(kind==="morale")return v>=65?"linear-gradient(90deg,#6e9270,#8fb890)":v>=50?"linear-gradient(90deg,#9a8a6a,#c4a56e)":"linear-gradient(90deg,#8a5a40,#b07a48)";
+  if(kind==="unrest")return v>=45?"linear-gradient(90deg,#8a3228,#b84838)":v>=30?"linear-gradient(90deg,#9a7a48,#c4a56e)":"linear-gradient(90deg,#8a9a70,#a8b888)";
+  return v>=60?"linear-gradient(90deg,#7a2c22,#a84838)":v>=30?"linear-gradient(90deg,#96704a,#b89060)":"linear-gradient(90deg,#a0947c,#c0b49c)";
+}
+function placeDetail(cx,cy){
+  /* cx/cy = 相对 frame 的客户坐标（点击处） */
+  const fr=frame.getBoundingClientRect();
+  const card=detail.querySelector(".card");
+  detail.classList.add("on");
+  detail.style.left="0px";detail.style.top="0px";
+  const cw=card.offsetWidth||340,ch=card.offsetHeight||280;
+  let lx=cx-fr.left+18,ly=cy-fr.top+16;
+  if(lx+cw>fr.width-10)lx=cx-fr.left-cw-14;
+  if(ly+ch>fr.height-10)ly=cy-fr.top-ch-12;
+  if(lx<8)lx=8;
+  if(ly<8)ly=8;
+  detail.style.left=lx+"px";detail.style.top=ly+"px";
+}
+function openDetail(t,cx,cy){
+  detailRid=t.rid;
+  $("#dName").textContent=t.name;
+  $("#dSub").textContent=`${kindFull(t)} · ${t.state} · ${t.stat}${domTag(t.rid).replace(/<[^>]+>/g,"")}`;
+  $("#dGrid").innerHTML=`
+    <div class="cell"><i>兵员</i><b>${t.men} 万</b>
+      <div class="bar"><span style="width:${Math.min(100,t.men*4)}%;background:${barColor("mil",t.men*4)}"></span></div></div>
+    <div class="cell"><i>民心</i><b>${t.morale}</b>
+      <div class="bar"><span style="width:${t.morale}%;background:${barColor("morale",t.morale)}"></span></div></div>
+    <div class="cell"><i>动乱</i><b>${t.unrest}</b>
+      <div class="bar"><span style="width:${t.unrest}%;background:${barColor("unrest",t.unrest)}"></span></div></div>
+    <div class="cell"><i>形勢</i><b style="font-size:14px">${t.state}</b></div>`;
+  $("#dBlurb").textContent=t.blurb;
+  const nPx=(function(){
+    if(!maskData)return 0;
+    let n=0;const d=maskData;
+    for(let i=0;i<d.length;i+=4) if((d[i]|0)===t.rid)n++;
+    return n;
+  })();
+  $("#dMeta").innerHTML=`<span>${kindTag(t)} · ${domLabel(t.rid)==="无"?"未占领":domLabel(t.rid)}</span>
+    <span class="rid">rid ${t.rid} · ${nPx.toLocaleString()} px²</span>`;
+  const dBtn=$("#dDom");
+  const d=dominion[t.rid]||0;
+  dBtn.textContent="占领："+domLabel(t.rid);
+  dBtn.className=d===1?"dom1":d===2?"dom2":"";
+  detail.setAttribute("aria-hidden","false");
+  tip.style.display="none";
+  /* 有点击坐标 → 贴点击处；已打开且无坐标 → 保持原位；否则靠右 */
+  const fr=frame.getBoundingClientRect();
+  if(typeof cx==="number"){
+    placeDetail(cx,cy);
+  }else if(!detail.classList.contains("on")){
+    detail.classList.add("on");
+    detail.style.left=Math.max(12,fr.width-360)+"px";
+    detail.style.top="16px";
+  }else{
+    detail.classList.add("on");
+  }
+}
+function closeDetail(){
+  detailRid=0;
+  detail.classList.remove("on");
+  detail.setAttribute("aria-hidden","true");
+}
+function showTip(t,cx,cy){
+  tip.innerHTML=`<h4>${t.name}${domTag(t.rid)}<span class="tag">${kindTag(t)}</span></h4>
+    <div class="row">形勢：<b>${t.state} · ${t.stat}</b></div>
+    <div class="row">兵員 <b>${t.men}萬</b> · 民心 <b>${t.morale}</b> · 動亂 <b>${t.unrest}</b></div>
+    <div class="bl">${t.blurb}</div>
+    <div class="bl">点击疆域查看详情</div>`;
+  tip.style.display="block";
+  const fr=frame.getBoundingClientRect();
+  let lx=cx-fr.left+16,ly=cy-fr.top+14;
+  if(lx+tip.offsetWidth>fr.width-8)lx=cx-fr.left-tip.offsetWidth-14;
+  if(ly+tip.offsetHeight>fr.height-8)ly=cy-fr.top-tip.offsetHeight-12;
+  tip.style.left=lx+"px";tip.style.top=ly+"px";
+}
+svg.addEventListener("mousemove",e=>{
+  if(!loaded||detailRid)return;
+  const[x,y]=toMap(e.clientX,e.clientY);
+  const t=regionAt(x,y);
+  const rid=t?t.rid:0;
+  if(rid!==hoverRid){hoverRid=rid;paintHighlight(rid);}
+  if(t)showTip(t,e.clientX,e.clientY);else tip.style.display="none";
+});
+svg.addEventListener("mouseleave",()=>{
+  if(detailRid)return;
+  hoverRid=0;paintHighlight(0);tip.style.display="none";
+});
+svg.addEventListener("click",e=>{
+  if(!loaded)return;
+  const[x,y]=toMap(e.clientX,e.clientY);
+  const t=regionAt(x,y);
+  if(!t){closeDetail();return;}
+  paintHighlight(t.rid);
+  openDetail(t,e.clientX,e.clientY);
+});
+$("#dClose").addEventListener("click",closeDetail);
+$("#dCloseBtn").addEventListener("click",closeDetail);
+$("#dDom").addEventListener("click",()=>{
+  if(!detailRid)return;
+  dominion[detailRid]=((dominion[detailRid]||0)+1)%3;
+  paintTint();
+  const t=terrById[detailRid];
+  if(t)openDetail(t); /* 无坐标 → 保持原位刷新 */
+});
+/* ── 悬浮窗拖动（按标题栏） ── */
+(function(){
+  const handle=$("#dHandle");
+  let dragging=false,ox=0,oy=0;
+  handle.addEventListener("pointerdown",e=>{
+    if(e.button!==0)return;
+    dragging=true;
+    const fr=frame.getBoundingClientRect();
+    ox=e.clientX-fr.left-parseFloat(detail.style.left||0);
+    oy=e.clientY-fr.top-parseFloat(detail.style.top||0);
+    handle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  handle.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+    const fr=frame.getBoundingClientRect();
+    const card=detail.querySelector(".card");
+    const cw=card.offsetWidth,ch=card.offsetHeight;
+    let lx=e.clientX-fr.left-ox, ly=e.clientY-fr.top-oy;
+    lx=Math.max(4,Math.min(fr.width-cw-4,lx));
+    ly=Math.max(4,Math.min(fr.height-ch-4,ly));
+    detail.style.left=lx+"px";detail.style.top=ly+"px";
+  });
+  handle.addEventListener("pointerup",e=>{dragging=false;try{handle.releasePointerCapture(e.pointerId)}catch(_){}});
+  handle.addEventListener("pointercancel",()=>{dragging=false});
+})();
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&detailRid)closeDetail();
+});
+document.querySelectorAll("#views button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("#views button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");view=b.dataset.v;paintTint();
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>日月将沉 · 布阵推演</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{width:100%;min-height:100%;overflow-x:hidden;overflow-y:auto}body{font-family:"Kaiti SC","STKaiti","KaiTi","FangSong",serif;background:#1a1410;color:#2b2118}#wrap{width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:6px;margin:0 auto;background:radial-gradient(ellipse at 30% 20%,#f5ead0 0%,#efe2c2 40%,#e6d5ae 100%)}.btop{width:100%;max-width:980px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#6b3a1a,#4a2510);color:#f5e6c8;border:1px solid #2b1608;border-radius:6px;padding:7px 12px;box-shadow:0 3px 8px rgba(0,0,0,.3)}.btop .tt{font-size:17px;letter-spacing:.12em;font-weight:bold}.btop .sub{font-size:11px;opacity:.85}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{font-size:11px;padding:2px 8px;border:1px solid #c8a85a;border-radius:10px;background:rgba(0,0,0,.25);white-space:nowrap}.chip.low{border-color:#d4664a;color:#f0b9a0}.chip.mus{cursor:pointer}.chip.wind{border-color:#6aa8c0}.bars{width:100%;max-width:980px;display:flex;gap:8px;margin-top:5px}.bbar{flex:1;background:rgba(0,0,0,.18);border:1px solid #b09a6a;border-radius:5px;padding:4px 8px;font-size:12px}.bbar .track{height:7px;border-radius:4px;background:rgba(0,0,0,.25);margin-top:3px;overflow:hidden}.bbar .fill{height:100%;transition:width .5s}.bbar.me .fill{background:linear-gradient(90deg,#3a6a3a,#6aa84f)}.bbar.foe .fill{background:linear-gradient(90deg,#7a2a2a,#c05040)}#field{flex:1;width:100%;max-width:980px;margin:6px 0;display:flex;flex-direction:column;gap:4px;min-height:0}.zone{border-radius:6px;padding:5px;display:flex;flex-direction:column;min-height:0}.zone.foe{background:linear-gradient(180deg,rgba(90,40,40,.28),rgba(90,40,40,.14));border:1px dashed #8a4a3a}.zone.seafoe{background:linear-gradient(180deg,rgba(40,60,90,.30),rgba(40,60,90,.15));border:1px dashed #4a6a8a}.zone.me{background:linear-gradient(180deg,rgba(60,80,50,.16),rgba(60,80,50,.30));border:1px solid #6a7a4a}.zone.seame{background:linear-gradient(180deg,rgba(40,80,90,.16),rgba(40,80,90,.30));border:1px solid #4a7a7a}.zlab{font-size:11px;letter-spacing:.25em;color:#5a3a1a;margin-bottom:3px;display:flex;justify-content:space-between;flex-wrap:wrap;min-width:0}.zlab .intent{color:#8a2a1a;font-weight:bold;letter-spacing:.08em}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;flex:1;min-height:0;min-width:0}.cell{border:1px solid rgba(107,74,42,.5);border-radius:5px;background:repeating-linear-gradient(45deg,#e9dab4 0 6px,#e2d0a6 6px 12px);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;min-height:clamp(42px,7.5vh,64px);min-width:0}.cell.sea{background:repeating-linear-gradient(45deg,#c8d8d0 0 6px,#bccfc6 6px 12px)}.cell .pos{position:absolute;top:1px;left:4px;font-size:9px;color:rgba(90,60,30,.55)}.cell:hover{outline:2px solid #8a5a20}.cell.foe{cursor:default}.cell.hit{animation:shake .3s}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.pc{width:92%;max-width:118px;padding:4px 3px;border-radius:5px;text-align:center;cursor:pointer;user-select:none;overflow:hidden;background:linear-gradient(180deg,#6b3a1a,#4a2510);color:#f5e6c8;border:1px solid #2b1608;box-shadow:0 2px 5px rgba(0,0,0,.35);font-size:12px;line-height:1.2}.pc small{display:block;font-size:9px;opacity:.8}.pc .mm{display:flex;justify-content:space-between;font-size:9px;margin-top:2px;opacity:.95;min-width:0}.pc .mm span{white-space:nowrap;overflow:hidden}.pc .mbar{height:3px;background:rgba(0,0,0,.35);border-radius:2px;margin-top:2px;overflow:hidden}.pc .mbar i{display:block;height:100%;background:#d4a017}.pc.ws{background:linear-gradient(180deg,#6a6a5a,#4a4a3a)}.pc.bj{background:linear-gradient(180deg,#6b3a1a,#4a2510)}.pc.jd{background:linear-gradient(180deg,#8a6a10,#5a4308)}.pc.qi{background:linear-gradient(180deg,#2c4a6b,#1a3050)}.pc.hu{background:linear-gradient(180deg,#7a2a1a,#521508)}.pc.che{background:linear-gradient(180deg,#5a5a3a,#3a3a20)}.pc.sc{background:linear-gradient(180deg,#6a7a6a,#4a5a4a)}.pc.fj{background:linear-gradient(180deg,#3a5a6b,#203a50)}.pc.hc{background:linear-gradient(180deg,#9a4a10,#6a2a08)}.pc.pj{background:linear-gradient(180deg,#6a3a5a,#452038)}.pc.foe{background:linear-gradient(180deg,#5a2a3a,#3a1525);cursor:default}.pc.foe.mg{background:linear-gradient(180deg,#6a5a2a,#4a3a15)}.pc.foe.hj{background:linear-gradient(180deg,#3a3a4a,#201f30)}.pc.foe.hd{background:linear-gradient(180deg,#4a4a2a,#2e2e15)}.pc.foe.kd{background:linear-gradient(180deg,#2a4a5a,#152a3a)}.pc.fogged{background:repeating-linear-gradient(45deg,#453522 0 8px,#38291a 8px 16px);border:1px dashed #a8842a;color:#e8d5a8;cursor:default}.pc.fogged small{color:#c9a86a}.pc.rout{opacity:.35;filter:grayscale(.8)}.pc.sel{outline:3px solid #d4a017;transform:scale(1.05)}#bench{width:100%;max-width:980px;background:rgba(255,248,230,.6);border:1px solid #b09a6a;border-radius:6px;padding:5px}#benchRow{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}#benchRow .pc{width:104px}#ops{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:5px}.btn{padding:10px 16px;background:linear-gradient(180deg,#6b3a1a,#4a2510);color:#f5e6c8;border:1px solid #2b1608;border-radius:4px;font-size:14px;cursor:pointer;font-family:inherit;letter-spacing:.12em;box-shadow:0 3px 8px rgba(0,0,0,.3);touch-action:manipulation}.btn:active{transform:scale(.97)}.btn.gold{background:linear-gradient(180deg,#a8842a,#7a5a10);font-size:15px}.btn.ghost{background:transparent;color:#5a3a1a;border:1px solid #8a6a3a;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}.opTip{width:100%;text-align:center;font-size:11px;color:#7a5f3a;margin-bottom:2px}#log{width:100%;max-width:980px;height:118px;overflow-y:auto;background:#241a10;color:#e8d5a8;border-radius:6px;font-size:12.5px;line-height:1.65;padding:6px 10px;border:1px solid #4a3520;margin-bottom:5px;display:none}#log .r{color:#e0b03a}#log .g{color:#8fc07a}#log .rd{color:#e07a5a}#log .p{color:#9ab0d4}#ov{position:fixed;inset:0;background:rgba(20,12,6,.72);display:none;align-items:center;justify-content:center;z-index:9}#ov.show{display:flex}.ovbox{width:92%;max-width:460px;max-height:86vh;overflow-y:auto;background:radial-gradient(ellipse at 30% 20%,#f5ead0,#e6d5ae);border:2px solid #6b3a1a;border-radius:8px;padding:14px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.6)}.ovbox h3{color:#6b1a10;letter-spacing:.3em;margin-bottom:8px}.ovbox p{font-size:13.5px;line-height:1.7;margin-bottom:10px;text-align:left}.ovbox .btn{display:block;margin:7px auto;min-width:250px;font-size:14px}.gcard{border:1px solid #8a6a3a;border-radius:6px;padding:8px;margin:6px 0;cursor:pointer;text-align:left;background:rgba(255,252,240,.5)}.gcard:hover{outline:2px solid #a8842a}.gcard b{font-size:15px}.gcard .gt{font-size:11px;color:#7a5f3a}.hint{font-size:10.5px;color:#7a5f3a;text-align:center;margin-top:3px}@media (max-height:620px){#log{height:60px}.cell{min-height:34px}.btn{padding:7px 10px;font-size:12px}.btn.gold{font-size:13px}.btop .tt{font-size:14px}.bbar{font-size:11px}#benchRow .pc{width:86px}.pc{font-size:11px}}@media (max-width:400px){.ovbox .btn{min-width:0;width:100%;padding:9px 6px}#benchRow .pc{width:80px}}body.port .btop .tt{font-size:15px}body.port .cell{min-height:46px}body.port #benchRow .pc{width:31%;min-width:96px}body.port #log{height:84px}body.port .btn{padding:9px 12px;font-size:13px}body.port #field{flex:none}body.port #wrap{min-height:0}</style>
+</head>
+<body>
+<div id="wrap">
+<div class="btop">
+<div>
+<div class="tt" id="btName">广宁之战</div>
+<div class="sub" id="phaseTxt">战前 · 点将布阵</div>
+</div>
+<div class="chips">
+<span class="chip" id="diffChip">—</span>
+<span class="chip wind" id="windChip" style="display:none">风—</span>
+<span class="chip" id="roundChip">第 0 合</span>
+<span class="chip mus" id="musicChip">♪ 出征乐·关</span>
+</div>
+</div>
+<div class="bars">
+<div class="bbar me">我军 <b id="myMenTxt">—</b>　士气 <b id="myMorTxt">—</b><div class="track"><div class="fill" id="myFill" style="width:100%"></div></div></div>
+<div class="bbar foe"><span id="foeNameTxt">后金</span> <b id="foeMenTxt">—</b>　士气 <b id="foeMorTxt">—</b><div class="track"><div class="fill" id="foeFill" style="width:100%"></div></div></div>
+</div>
+<div id="field">
+<div class="zone foe" id="foeZone">
+<div class="zlab"><span id="foeZlab">后 金 阵</span><span class="intent" id="intentTxt"></span></div>
+<div class="grid" id="foeGrid"></div>
+</div>
+<div class="zone me" id="meZone">
+<div class="zlab"><span>我 军 阵</span><span id="meLab">点兵符，再点格落子</span></div>
+<div class="grid" id="myGrid"></div>
+</div>
+</div>
+<div id="log"></div>
+<div id="bench">
+<div id="benchRow"></div>
+<div id="ops"></div>
+<div class="hint" id="ruleHint">兵种贵贱有别：卫所卒羸弱易溃 · 边军尚可一战 · 家丁/铁骑/神机为精锐</div>
+</div>
+</div>
+<div id="ov"><div class="ovbox" id="ovBox"></div></div>
+<audio id="bgm" src="assets/audio/chuzheng.mp3?v=223" loop></audio>
+<script>const TIERS={ws:{name:'卫所卒',atk:.6,def:.5,mor:42,routAt:52,sub:'羸弱·易溃'},bj:{name:'边军步卒',atk:1.0,def:1.0,mor:60,routAt:34,sub:'百战·堪用'},jd:{name:'将领家丁',atk:1.6,def:1.4,mor:82,routAt:18,sub:'精锐·死战'},qi:{name:'关宁铁骑',atk:1.5,def:1.0,mor:72,routAt:24,sub:'驰突·克步'},hu:{name:'神机营',atk:1.9,def:.6,mor:66,routAt:30,sub:'火器·齐射'},xj:{name:'新军',atk:1.7,def:1.1,mor:74,routAt:24,sub:'燧发枪·新法严训'},che:{name:'车营',atk:.7,def:1.7,mor:66,routAt:30,sub:'偏厢车·善守'},baqi:{name:'八旗骑',atk:1.5,def:1.2,mor:82,routAt:22,sub:'满洲劲旅'},bazu:{name:'八旗步甲',atk:1.2,def:1.2,mor:76,routAt:26,sub:'披甲死士'},mg:{name:'蒙古仆从',atk:.9,def:.8,mor:52,routAt:40,sub:'驱策·易溃'},hj:{name:'汉军炮队',atk:1.6,def:.7,mor:60,routAt:32,sub:'乌真超哈'},sc:{name:'沙船',atk:.7,def:.7,mor:50,routAt:42,sub:'众多·易溃'},fj:{name:'福船',atk:1.2,def:1.1,mor:65,routAt:30,sub:'楼船主力'},hc:{name:'火船',atk:1.0,def:.4,mor:70,routAt:15,sub:'敢死·火攻'},pj:{name:'炮舰',atk:1.7,def:.6,mor:66,routAt:30,sub:'红夷火炮'},jb:{name:'夹板船',atk:1.6,def:1.4,mor:80,routAt:22,sub:'红夷巨舰'},hd:{name:'海盗船',atk:.9,def:.8,mor:55,routAt:40,sub:'刘香贼伙'},kd:{name:'快艇',atk:1.1,def:.7,mor:60,routAt:32,sub:'纵火快艇'}
+};const GENS_LAND=[{id:'luxs',name:'卢象升',trait:'善战',desc:'天雄军主帅，我军杀伤+15%，身先士卒。'},{id:'zds',name:'祖大寿',trait:'善守',desc:'辽东宿将，我军伤亡-18%，善保全实力。'},{id:'wsg',name:'吴三桂',trait:'骁锐',desc:'少年骁将，骑兵杀伤+30%，然败则易躁。'}
+];const GENS_SEA=[{id:'zzl',name:'郑芝龙',trait:'海枭',desc:'纵横海上半生，火船突击与跳帮杀伤+25%。'},{id:'yzg',name:'俞咨皋',trait:'持重',desc:'水师宿将，我军伤亡-15%，舰队不乱。'},{id:'zyh',name:'周一鹤',trait:'敢战',desc:'料罗湾参将，全军杀伤+10%。'}
+];const FOE_SKINS={steppe:{baqi:['大部精骑','汗廷锐卒'],bazu:['草原甲士','披坚持锐'],mg:['草原散骑','驱策·易溃'],hj:['掳来炮手','胁从操炮']},korea:{baqi:['朝鲜精骑','国族宿卫'],bazu:['朝鲜步卒','戍卒堪战'],mg:['朝鲜散卒','征发·易溃'],hj:['朝鲜炮手','火铳队']},annam:{baqi:['象队','巨象踏阵'],bazu:['交趾甲兵','藤甲善战'],mg:['土司獠兵','驱策·易溃'],hj:['交趾炮手','火器队']},mian:{baqi:['象队','巨象踏阵'],bazu:['缅甲兵','东吁锐卒'],mg:['土司兵','驱策·易溃'],hj:['缅炮手','火器队']},yeer:{baqi:['回回精骑','汗国宿卫'],bazu:['回回甲士','披坚持锐'],mg:['回回骑卒','征发·易溃'],hj:['西域炮手','火器队']},tibet:{baqi:['蕃骑','高原驰突'],bazu:['藏兵','坚甲耐劳'],mg:['吐蕃散骑','征发·易溃'],hj:['藏地炮手','火器队']},russia:{baqi:['哥萨克精骑','顿河悍卒'],bazu:['罗刹火枪兵','火器精良'],mg:['哥萨克骑卒','劫掠成性'],hj:['罗刹炮队','火炮犀利']},westasia:{baqi:['具装精骑','甲光曜日'],bazu:['火枪甲士','火器精良'],mg:['征发骑卒','驱策·易溃'],hj:['铸炮队','火炮犀利']},mughal:{baqi:['象队','巨象踏阵'],bazu:['身毒甲兵','其众数十万'],mg:['拉杰普特骑','剽悍善战'],hj:['身毒炮手','火器队']},nihon:{hd:['倭寇船','亡命海贼'],kd:['关船','轻快善走'],jb:['安宅船','倭之大舰']},kuye:{hd:['苦夷舟','猎貂之民'],kd:['桦皮舟','轻快善走'],jb:['番船','绝海大舟']},sea_fan:{hd:['番舶','海贼伙'],kd:['番快艇','轻快善走'],jb:['夹板船','红夷巨舰']},liuqiu:{hd:['琉球船','守礼之邦'],kd:['琉球快艇','轻快善走'],jb:['琉球大船','贡舶改制']},kou:{mg:['流贼饥民','胁从·易溃'],bazu:['老营精贼','骁悍亡命'],baqi:['老营马队','驰突剽悍'],hj:['掳来炮手','胁从操炮']}
+};const FF2SKIN={chahar:'steppe',khalkhaw:'steppe',yeerqiangw:'yeer',annamw:'annam',miandianw:'mian',korea:'korea',nihon:'nihon',kuye:'kuye',rebel_kou:'kou','punish_土默特部':'steppe','punish_和硕特汗国':'steppe','punish_卫拉特蒙古':'steppe','punish_哈萨克':'steppe','punish_俄罗斯沙皇国':'russia','punish_波斯':'westasia','punish_奥斯曼':'westasia','punish_阿富汗':'westasia','punish_莫卧儿':'mughal','punish_乌思藏':'tibet','punish_朝鲜':'korea','punish_琉球':'liuqiu','punish_吕宋':'sea_fan','punish_苏门答腊':'sea_fan','punish_爪哇':'sea_fan','punish_渤泥':'sea_fan','punish_丹老':'sea_fan','punish_满剌加':'sea_fan','punish_暹罗':'sea_fan'
+};function foeUnitName(t){const sk=G&&G.foeSkin&&G.foeSkin[t];return sk?sk[0]:(TIERS[t]?TIERS[t].name:t);}
+const DIFFS={easy:{label:'简单',foeMen:.75,foeMor:-10,fog:.2,fear:1,aggro:1.5,late:.06,deceit:0,routFoe:6},normal:{label:'普通',foeMen:1,foeMor:0,fog:.4,fear:2,aggro:1,late:.09,deceit:.18,routFoe:0},hard:{label:'困难',foeMen:1.3,foeMor:8,fog:.55,fear:4,aggro:.65,late:.14,deceit:.35,routFoe:-8}
+};const POS_LAND=['左翼','前军·左','中军','前军·右','右翼','左卫','后军·左','后军','后军·右','右卫'];const POS_SEA =['左翼','前锋·左','中坚','前锋·右','右翼','左卫','后队·左','后队','后队·右','右卫'];const FRONT=[0,1,2,3,4];const INTENTS={land:[{id:'smash',txt:'敌中军鼓噪，似将猛攻我中军',w:3},{id:'flank',txt:'敌骑向两翼移动，恐行包抄',w:3},{id:'feint',txt:'敌前队骚动后缩，似有诈',w:2},{id:'bomb',txt:'敌汉军炮队正在装填',w:2},{id:'allin',txt:'敌全军蠢蠢欲动，恐有总攻',w:1}
+],sea:[{id:'broad',txt:'敌舰正横过船身，舷炮将发',w:3},{id:'ram',txt:'敌舰加速逼近，欲行撞舷',w:3},{id:'encir',txt:'敌分兵两路，欲行合围',w:2},{id:'board',txt:'敌舰抛出钩索，欲跳帮夺船',w:2},{id:'stand',txt:'敌正转舵拉开距离',w:2}
+]
+};let G=null,sel=null,bsel=null,bench=[],cells=new Array(10).fill(null),foeCells=new Array(10).fill(null);const $=id=>document.getElementById(id);const rnd=(a,b)=>a+Math.random()*(b-a);const pick=a=>a[Math.floor(Math.random()*a.length)];function u(t,men){const d=TIERS[t];return {t,men,men0:men,mor:d.mor,rout:false};}
+function urlDiff(){const m=((typeof location!=='undefined'&&location.search)||'').match(/diff=(easy|normal|hard)/);return m?m[1]:'normal';}
+function getQ(k){const m=((typeof location!=='undefined'&&location.search)||'').match(new RegExp('[?&]'+k+'=([^&]*)'));return m?decodeURIComponent(m[1]):'';}
+const EMBED =getQ('embed')==='1';function parseUnits(q,sea){if(!q) return null;const k =sea ?1 :1000;return q.split(',').map(s=>{const p=s.split('.');return u(p[0],Math.max(1,Math.round((+p[1]||1)*k)));}).filter(x=>x&&TIERS[x.t]);}
+function pickMode(){ov(`<h3>沙 场</h3><p>何处用兵？（战阵难度随开局所选，预览可在网址后加 <b>?diff=hard</b> 试困难）</p>
+    <div class="gcard" onclick="pickGen('land')"><b>广宁之战 · 陆战</b><div class="gt">辽东原野，八旗铁骑压境——步骑车火器之阵</div></div>
+    <div class="gcard" onclick="pickGen('sea')"><b>料罗湾海战 · 水战</b><div class="gt">红夷夹板船勾结刘香犯我海疆，福船火船迎之</div></div>`);}
+function pickGen(mode){G={mode,diff:urlDiff(),over:false,round:0,cool:{volley:0,charge:0,broad:0},intent:null,upwind:false,myStart:0,foeStart:0,moved:false,lastCmd:null,countered:null,advised:false};const gens=mode==='land'?GENS_LAND:GENS_SEA;ov(`<h3>点 将</h3><p>主帅特质贯彻始终，败则可能阵亡，慎之。</p>
+    ${gens.map((g,i)=>`<div class="gcard" onclick="startDeploy(${i})"><b>${g.name}</b>　<span class="gt">特质·${g.trait}</span><div class="gt">${g.desc}</div></div>`).join('')}`);}
+function startDeploy(gi){G.gen=(G.mode==='land'?GENS_LAND:GENS_SEA)[gi];hideOv();initArmies();}
+function initArmies(){const sea=G.mode==='sea',d=DIFFS[G.diff];const myQ =EMBED &&parseUnits(getQ('my'),sea),foeQ =EMBED &&parseUnits(getQ('foe'),sea);bench =myQ ||(sea
+?[u('sc',6),u('sc',5),u('fj',6),u('fj',5),u('fj',5),u('hc',3),u('hc',3),u('pj',4),u('pj',3)]
+:[u('ws',9000),u('ws',8000),u('bj',8000),u('bj',7000),u('jd',3000),u('qi',4000),u('hu',5000),u('che',4000)]);if(EMBED){const eq=parseFloat(getQ('eq'));if(!isNaN(eq)) bench.forEach(x=>{x.mor=Math.max(20,Math.min(95,x.mor+Math.round((eq-0.7)*40)));});const ab=parseFloat(getQ('ab'));if(!isNaN(ab)) bench.forEach(x=>{x.mor=Math.max(20,Math.min(95,x.mor+Math.round((ab-70)/5)));});const mr=parseFloat(getQ('mr'));if(!isNaN(mr)) bench.forEach(x=>{x.mor=Math.max(20,Math.min(95,x.mor+Math.round((mr-50)*0.14)));});}
+const foeRaw =sea
+?[['jb',7],['jb',6],['jb',8],['hd',5],['jb',6],['hd',5],['kd',4],['jb',5],['hd',5]]
+:[['baqi',7000],['baqi',6000],['bazu',8000],['baqi',6000],['baqi',7000],['mg',5000],['bazu',6000],['hj',4000],['baqi',5000],['mg',5000]];foeCells =foeQ ||foeRaw.map(([t,m])=>{const x=u(t,Math.round(m*d.foeMen));x.mor+=d.foeMor;return x;});if(foeQ){foeCells.forEach(x=>{x.men=Math.max(1,Math.round(x.men*d.foeMen));x.men0=x.men;x.mor+=d.foeMor;});}
+foeCells.forEach(x=>{if(x) x.fog=Math.random()<d.fog;});G.ff=getQ('ff');G.foeSkin=FOE_SKINS[FF2SKIN[G.ff]||'']||null;cells=new Array(10).fill(null);$('btName').textContent=(EMBED?(getQ('bn')||(sea?'海疆会战':'边关会战')):(sea?'料罗湾海战':'广宁之战'));const foeNm=(EMBED?(getQ('fn')||(sea?'番寇':'敌骑')):(sea?'红夷':'后金'));$('foeNameTxt').textContent=foeNm;$('foeZlab').textContent=sea?(foeNm+' 舰队').split('').join(' '):(foeNm+' 阵').split('').join(' ');$('foeZone').className='zone foe'+(sea?' seafoe':'');$('meZone').className='zone me'+(sea?' seame':'');$('ruleHint').textContent=sea?'舟师有制：沙船众多易溃 · 福船为主力 · 火船敢死 · 炮舰携红夷火炮　|　风向不定，抢占上风者得利':'兵种贵贱有别：卫所卒羸弱易溃 · 边军尚可一战 · 家丁/铁骑/神机为精锐　|　寡不敌众者，军心逐合而泄';$('diffChip').textContent='难度·'+d.label;if(sea){$('windChip').style.display='';rollWind();}
+$('phaseTxt').textContent='战前 · 布阵（主帅：'+G.gen.name+'·'+G.gen.trait+'　难度·'+d.label+'）';$('meLab').textContent='①点下方兵符 ②点阵中空格落子 ③鸣鼓开战';const myTot=bench.reduce((s,x)=>s+(x?x.men:0),0),foeTot=foeCells.reduce((s,x)=>s+(x?x.men:0),0);if(foeTot>=myTot*2){$('ruleHint').innerHTML='<span style="color:#a03a2a;font-weight:bold">⚠ 敌倍于我——'+G.gen.name+'，此局宜固守减伤、俟隙反击，浪战必覆。</span><br>'+$('ruleHint').textContent;}
+else if(myTot>=foeTot*1.6){$('ruleHint').innerHTML='<span style="color:#3a6a3a;font-weight:bold">✦ 我众敌寡——众势在我，可期小损而胜；然骄兵必败，浪战亦足覆军。</span><br>'+$('ruleHint').textContent;}
+else if(foeTot>=myTot*1.35){$('ruleHint').innerHTML='<span style="color:#8a5a20">⚠ 敌众我寡——谨慎应之。</span><br>'+$('ruleHint').textContent;}
+else if(myTot>=foeTot*1.6){$('ruleHint').innerHTML='<span style="color:#4a6a3a">✦ 我众敌寡——可一鼓荡平，勿纵敌溃走。</span><br>'+$('ruleHint').textContent;}
+if(foeCells.some(x=>x&&x.fog)){$('ruleHint').innerHTML='<span style="color:#7a5f3a">「？」为未探明之敌——敌情有蔽，鸣鼓开战后自现形。</span><br>'+$('ruleHint').textContent;}
+renderAll();renderOps('deploy');}
+function posName(i){return (G.mode==='sea'?POS_SEA:POS_LAND)[i];}
+function pcHtml(x,side,i){const d=TIERS[x.t];if(x.fog &&side==='foe' &&G &&!G.over &&G.round===0) return `<div class="pc foe fogged">？<small>未探明</small>
+    <span class="mm"><span>?千</span><span>士气?</span></span>
+    <span class="mbar"><i style="width:0%"></i></span></div>`;const sk=(side==='foe'&&G&&G.foeSkin)?G.foeSkin[x.t]:null;const nm=sk?sk[0]:d.name,sb=sk?sk[1]:d.sub;const cls=side==='foe'?('foe '+(['mg','hj','hd','kd'].includes(x.t)?x.t:'')):x.t;const menTxt=G.mode==='sea'?Math.round(x.men*10)/10+'百':Math.round(x.men/100)/10+'千';return `<div class="pc ${cls} ${x.rout?'rout':''} ${side==='me'&&i===bsel?'sel':''}" ${side==='me'&&G&&!G.over?'onclick="event.stopPropagation();pickCell('+i+')"':''}>
+    ${nm}<small>${sb}</small>
+    <span class="mm"><span>${menTxt}</span><span>士气${Math.round(x.mor)}</span></span>
+    <span class="mbar"><i style="width:${Math.max(0,x.mor)}%"></i></span></div>`;}
+function renderAll(){const sea=G.mode==='sea';$('foeGrid').innerHTML=foeCells.map((x,i)=>`<div class="cell foe ${sea?'sea':''}" id="fc${i}">${x?pcHtml(x,'foe',i):''}</div>`).join('');$('myGrid').innerHTML=cells.map((x,i)=>`<div class="cell ${sea?'sea':''}" onclick="pickCell(${i})" id="mc${i}"><span class="pos">${posName(i)}</span>${x?pcHtml(x,'me',i):''}</div>`).join('');$('benchRow').innerHTML=G.round===0?bench.map((x,i)=>x?`<div class="pc ${x.t} ${sel===i?'sel':''}" onclick="pickBench(${i})">${TIERS[x.t].name}<small>${TIERS[x.t].sub}</small>
+     <span class="mm"><span>${G.mode==='sea'?x.men+'百':Math.round(x.men/100)/10+'千'}</span></span></div>`:'').join(''):'';updateBars();if(typeof queueFit==='function') queueFit();}
+function updateBars(){const my=aliveMe(),foe=aliveFoe();const myMen=my.reduce((s,x)=>s+x.men,0),foeMen=foe.reduce((s,x)=>s+x.men,0);if(!G.myStart){G.myStart=myMen;G.foeStart=foeMen;}
+$('myMenTxt').textContent=G.mode==='sea'?myMen+'百':(myMen/10000).toFixed(1)+'万';$('foeMenTxt').textContent=G.mode==='sea'?foeMen+'百':(foeMen/10000).toFixed(1)+'万';$('myMorTxt').textContent=Math.round(armyMor(my));$('foeMorTxt').textContent=Math.round(armyMor(foe));$('myFill').style.width=Math.max(0,myMen/G.myStart*100)+'%';$('foeFill').style.width=Math.max(0,foeMen/G.foeStart*100)+'%';$('roundChip').textContent='第 '+G.round+' 合';let itxt='';if(G.shown){itxt=G.shown.txt;if(G.shown.id==='bomb'&&G.foeSkin) itxt='敌'+foeUnitName('hj')+'正在装填';}
+$('intentTxt').textContent=G.shown?((DIFFS[G.diff].deceit>0?'敌营侦报（真伪难辨）：':'敌军动向：')+itxt):'';}
+function armyMor(arr){if(!arr.length) return 0;return arr.reduce((s,x)=>s+x.mor*x.men,0)/arr.reduce((s,x)=>s+x.men,0);}
+function aliveMe(){return cells.filter(x=>x&&!x.rout);}
+function aliveFoe(){return foeCells.filter(x=>x&&!x.rout);}
+function pickBench(i){if(!G||G.round>0) return;sel=(sel===i?null:i);renderAll();}
+function pickCell(i){if(!G ||G.over) return;if(G.round===0){if(cells[i]){bench.push(cells[i]);cells[i]=null;}
+else if(sel!==null &&bench[sel]){cells[i]=bench[sel];bench[sel]=null;sel=null;}
+renderAll();return;}
+if(G.moved) return;if(bsel===null){if(cells[i]&&!cells[i].rout){bsel=i;renderAll();} return;}
+if(bsel===i){bsel=null;renderAll();return;}
+const ok=[bsel-1,bsel+1,bsel-5,bsel+5].filter(j=>j>=0&&j<10&&!((bsel%5===0&&j===bsel-1)||(bsel%5===4&&j===bsel+1)));if(!ok.includes(i)){bsel=null;renderAll();return;}
+const t=cells[bsel];cells[bsel]=cells[i];cells[i]=t;G.moved=true;bsel=null;log('【变阵】'+TIERS[cells[i].t].name+'移驻'+posName(i)+(cells[bsel]?'，'+TIERS[cells[bsel].t].name+'换位。':'。'),'p');renderAll();}
+function preset(name){if(!G ||G.round>0) return;cells.forEach(x=>{if(x) bench.push(x);});cells=new Array(10).fill(null);const take=t=>{const i=bench.findIndex(x=>x&&x.t===t);if(i<0) return null;const x=bench[i];bench[i]=null;return x;};if(G.mode==='sea'){if(name==='fengshi'){cells[2]=take('pj');cells[7]=take('fj');cells[1]=take('fj');cells[3]=take('fj');cells[0]=take('hc');cells[4]=take('hc');cells[6]=take('sc');cells[8]=take('sc');}
+else if(name==='fangyuan'){cells[1]=take('fj');cells[3]=take('fj');cells[0]=take('sc');cells[4]=take('sc');cells[2]=take('pj');cells[7]=take('fj');cells[6]=take('hc');cells[8]=take('hc');}
+else {cells[6]=take('sc');cells[7]=take('sc');cells[8]=take('fj');cells[1]=take('pj');cells[3]=take('fj');cells[2]=take('fj');cells[0]=take('hc');cells[4]=take('hc');}
+}else{if(name==='fengshi'){cells[2]=take('hu');cells[7]=take('bj');cells[1]=take('qi');cells[3]=take('jd');cells[0]=take('bj');cells[4]=take('ws');cells[6]=take('che');cells[8]=take('ws');}
+else if(name==='fangyuan'){cells[1]=take('bj');cells[3]=take('bj');cells[0]=take('qi');cells[4]=take('qi');cells[2]=take('hu');cells[7]=take('che');cells[6]=take('ws');cells[8]=take('jd');}
+else {cells[6]=take('che');cells[7]=take('che');cells[8]=take('bj');cells[1]=take('hu');cells[3]=take('bj');cells[2]=take('jd');cells[0]=take('ws');cells[4]=take('ws');}
+}
+renderAll();}
+function renderOps(mode){const o=$('ops');if(mode==='deploy'){const sea=G.mode==='sea';o.innerHTML=`<button class="btn ghost" onclick="preset('fengshi')">${sea?'锋矢突进':'锋矢阵'}</button>
+      <button class="btn ghost" onclick="preset('fangyuan')">${sea?'雁行阵列':'方圆阵'}</button>
+      <button class="btn ghost" onclick="preset('cheying')">${sea?'坚壁守势':'车营固守'}</button>
+      <button class="btn gold" onclick="startBattle()">${sea?'升 帆 开 战':'鸣 鼓 开 战'}</button>
+      <button class="btn ghost" onclick="deployWithdraw()">收兵回营</button>`;}else if(mode==='battle'){let b='<div class="opTip">每合可先变阵一次（点己方子→点相邻格），再下军令'+(G.moved?'　·　本合已变阵':'')+'</div>';if(G.mode==='sea'){const pj=cells.find(x=>x&&x.t==='pj'&&!x.rout),hc=cells.find(x=>x&&x.t==='hc'&&!x.rout);b+=`<button class="btn" ${pj&&G.cool.broad<=0?'':'disabled'} onclick="cmd('broad')">火炮齐射<small>${pj?(G.cool.broad>0?'（装填'+G.cool.broad+'合）':''):'（阵中无炮舰）'}</small></button>
+        <button class="btn" ${hc?'':'disabled'} onclick="cmd('fire')">火船突击<small>${hc?'（火船损一）':'（阵中无火船）'}</small></button>
+        <button class="btn" onclick="cmd('wind')">抢占上风<small>${G.upwind?'（已占上风）':''}</small></button>
+        <button class="btn" onclick="cmd('board')">接舷跳帮<small>（死伤相易）</small></button>
+        <button class="btn" onclick="cmd('evade')">转舵避炮<small>（本合减伤·舷炮难发·连用渐薄）</small></button>
+        <button class="btn ghost" onclick="cmd('retreat')">收兵退泊</button>`;}else{const hu=cells.find(x=>x&&(x.t==='hu'||x.t==='xj')&&!x.rout),qi=cells.find(x=>x&&(x.t==='qi'||x.t==='jd')&&!x.rout);b+=`<button class="btn" onclick="cmd('drum')">擂鼓稳军<small>（士气+）</small></button>
+        <button class="btn" ${hu&&G.cool.volley<=0?'':'disabled'} onclick="cmd('volley')">神机齐射<small>${hu?(G.cool.volley>0?'（装填'+G.cool.volley+'合）':''):'（阵中无火器——神机营、燧发新军皆可齐射；武库火器满二万则步军亦配鸟铳；行红夷新政后，步军两成自配铳炮）'}</small></button>
+        <button class="btn" ${qi&&G.cool.charge<=0?'':'disabled'} onclick="cmd('charge')">铁骑侧击<small>${qi?(G.cool.charge>0?'（喘息'+G.cool.charge+'合）':''):'（阵中无铁骑家丁）'}</small></button>
+        <button class="btn" onclick="cmd('hold')">车营固守<small>（本合减伤·杀敌亦寡·连用渐薄）</small></button>
+        <button class="btn ghost" onclick="cmd('retreat')">鸣金收兵</button>`;}
+o.innerHTML=b;}else o.innerHTML='';if(typeof queueFit==='function') queueFit();}
+function log(html,cls){const l=$('log');l.style.display='block';l.insertAdjacentHTML('beforeend',`<div class="${cls||''}">${html}</div>`);l.scrollTop=1e6;if(typeof queueFit==='function') queueFit();}
+function ov(html){$('ovBox').innerHTML=html;$('ov').classList.add('show');if(typeof queueFit==='function') queueFit();}
+function hideOv(){$('ov').classList.remove('show');}
+function rollWind(){G.wind=pick(['东风','西风','南风','北风']);$('windChip').textContent='风·'+G.wind+(G.upwind?'·我占上风':'');}
+function hit(x,dmg){if(!x||x.rout||dmg<=0) return;const d=TIERS[x.t];const real=dmg/d.def;x.men=Math.max(0,x.men-real);x.mor-=real/x.men0*rnd(110,190);const routAt=Math.max(8,d.routAt + (isFoe(x)?(DIFFS[G.diff].routFoe||0):0));if(x.men<=x.men0*.15 ||x.mor<routAt){x.rout=true;x.mor=0;log('【溃】'+(isFoe(x)?'敌':'我')+d.name+(G.mode==='sea'?'烟火冲天，倾覆而逃！':'阵脚大乱，弃械溃走！'),isFoe(x)?'g':'rd');const arr=isFoe(x)?foeCells:cells;const idx=arr.indexOf(x);[idx-1,idx+1,idx-5,idx+5].forEach(j=>{const n=arr[j];if(n&&!n.rout) n.mor-=6;});}
+}
+function isFoe(x){return foeCells.includes(x);}
+function flash(id){const e=$(id);if(e){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit');} }
+function deployWithdraw(){if(EMBED){try{parent.postMessage({type:'ryjcBattle',how:'retreat',myLossPct:0,foeLossPct:0,rounds:0},'*');}catch(e){} return;}
+pickMode();}
+function rollIntent(){const pool=INTENTS[G.mode];const d=DIFFS[G.diff];const hard=G.diff==='hard';const bag=[];pool.forEach(it=>{let w=it.w;if(it.id==='allin'||it.id==='smash'||it.id==='ram') w=Math.max(1,Math.round(w/d.aggro));if(it.id==='feint'||it.id==='stand') w=Math.round(w*d.aggro);if(hard &&G.lastCmd==='charge' &&it.id==='feint') w*=3;if(hard &&G.countered===it.id) w=Math.max(1,Math.round(w/3));for(let i=0;i<w;i++) bag.push(it);});G.intent=pick(bag);G.shown=G.intent;if(Math.random()<d.deceit){const others=pool.filter(x=>x.id!==G.intent.id);G.shown=pick(others);G.deceived=true;}else G.deceived=false;}
+function startBattle(force){const n=cells.filter(x=>x).length;if(n<1){ov(`<h3>监军谏</h3><p>阵中空空，无兵可战——先把兵符落入阵中。</p><button class="btn" onclick="hideOv()">回去布阵</button><button class="btn ghost" onclick="deployWithdraw()">收兵回营</button>`);return;}
+if(!force &&!G.advised &&n<3){G.advised=true;ov(`<h3>监军谏</h3><p>落子不满三，前后无继——兵单则险，折损必重。然兵机贵速，将军若执意出战，末将不敢复谏。</p><button class="btn gold" onclick="hideOv();startBattle(true)">执意开战</button><button class="btn" onclick="hideOv()">回去布阵</button><button class="btn ghost" onclick="deployWithdraw()">收兵回营</button>`);return;}
+if(!force &&!G.advised &&n<5){G.advised=true;ov(`<h3>监军谏</h3><p>落子仅 ${n} 部，阵势单薄——能战，然无后备可填线，一部溃则全线动。将军执意出战否？</p><button class="btn gold" onclick="hideOv();startBattle(true)">执意开战</button><button class="btn" onclick="hideOv()">再布一阵</button><button class="btn ghost" onclick="deployWithdraw()">收兵回营</button>`);return;}
+if(force) cells.forEach(x=>{if(x) x.mor=Math.max(20,x.mor-6);});G.round=1;G.myStart=0;G.foeStart=0;bsel=null;foeCells.forEach(x=>{if(x) x.fog=false;});$('phaseTxt').textContent='交战中 · 主帅：'+G.gen.name;const sea=G.mode==='sea';log(sea?('【战起】'+G.gen.name+'旗舰升帅旗，我舟师'+Math.round(cells.reduce((s,x)=>s+(x?x.men:0),0))+'百，'+((EMBED&&getQ('fn'))||'番寇')+'舰队压海而来。'):('【战起】'+G.gen.name+'登将台，三通鼓罢，两阵对圆。'),'r');rollIntent();renderAll();renderOps('battle');}
+function cmd(c){if(!G ||G.over) return;const _my0=aliveMe().reduce((s,x)=>s+x.men,0),_foe0=aliveFoe().reduce((s,x)=>s+x.men,0);Object.keys(G.cool).forEach(k=>{if(G.cool[k]>0) G.cool[k]--;});const sea=G.mode==='sea',it=G.intent;let takeMul=1,dealMul=1;G.defending=false;G.countered=null;if(c!=='hold') G.holdStreak=0;if(c!=='evade') G.evadeStreak=0;if(c==='drum'){cells.forEach(x=>{if(x&&!x.rout) x.mor=Math.min(95,x.mor+rnd(4,9));});log('【圣裁】擂鼓助威，角声动地——诸军士气一振。','r');}
+if(c==='volley'){G.cool.volley=3;let m=1;if(it&&(it.id==='smash'||it.id==='allin')){m=1.75;G.countered=it.id;log('【得机】敌军密集拥来，正入铳口——此之谓自投罗网！','g');}
+G.vuse=(G.vuse||0);m*=Math.pow(.87,G.vuse);G.vuse++;if(G.foeSpread) m*=.7;const _myM=aliveMe().reduce((s,x)=>s+x.men,0),_foeM=aliveFoe().reduce((s,x)=>s+x.men,0);if(_myM<_foeM*0.5){m*=0.55;if(!G.volleyWeak){G.volleyWeak=true;log('【众寡】敌骑漫山蔽野，我火器虽利，寡不覆众——齐射之威，十不存六。','p');} }
+if(G.vuse===2) log('【药竭】铳管灼热，火药渐竭——齐射之利，用一回少一回。','p');if(G.countered&&G.diff!=='easy'&&!G.foeSpread){G.foeSpread=true;log('【敌变】敌吃过齐射大亏，骑队散作满天星——再难有聚歼之机。','rd');}
+aliveFoe().forEach(x=>{const pierce=['baqi','bazu','mg','hj'].includes(x.t)?1.18:1;hit(x,rnd(82,132)*m*pierce*10/aliveFoe().length*2.5);});log('【圣裁】'+(cells.some(x=>x&&x.t==='hu'&&!x.rout)?'神机营万铳齐发':'新军燧发铳排枪齐放')+'，铅子如雨——敌阵烟尘蔽天。','r');}
+if(c==='charge'){G.cool.charge=3;if(it&&it.id==='feint'){const mine=cells.filter(x=>x&&(x.t==='qi'||x.t==='jd')&&!x.rout);mine.forEach(x=>hit(x,x.men*rnd(.08,.16)));log('【中伏】敌之退却是诈！我骑追入，两侧伏兵尽起——铁骑折损甚重！','rd');}
+else if(it&&it.id==='bomb'){const hj=foeCells.find(x=>x&&x.t==='hj'&&!x.rout);if(hj){hit(hj,hj.men*rnd(.5,.9));G.countered='bomb';log('【得机】我骑直贯敌炮队——'+foeUnitName('hj')+'弃炮而走！','g');} }
+else {const wing=foeCells[Math.random()<.5?0:4];const mine=cells.filter(x=>x&&(x.t==='qi'||x.t==='jd')&&!x.rout);const pw=mine.reduce((s,x)=>s+x.men*TIERS[x.t].atk,0)*(G.gen.id==='wsg'?1.3:1)*rnd(.8,1.3)/1000;if(wing&&!wing.rout){hit(wing,pw*42);log('【圣裁】铁骑自两翼卷出，直冲敌之侧背！','r');}
+mine.forEach(x=>{if(Math.random()<.3) hit(x,x.men*rnd(.02,.05));});} }
+if(c==='hold'){G.defending=true;G.holdStreak=(G.holdStreak||0)+1;takeMul=Math.min(.85,.55+.07*(G.holdStreak-1));dealMul*=.55;const _hd=Math.min(4,1+G.holdStreak);aliveMe().forEach(x=>{if(!x.rout) x.mor=Math.max(5,x.mor-_hd);});if(G.holdStreak===2) log('【久守】连合固守不出，军中渐有怯色——敌已识破我意，减伤渐薄，士气渐消。','p');if(it&&(it.id==='stand'||it.id==='feint')){aliveFoe().forEach(x=>{if(!x.rout){x.mor=Math.min(95,x.mor+5);x.men=Math.min(x.men0,x.men*1.03);} });log('【敌逸】我固守不出，敌得以从容休整——彼士气复振，人马稍补。','rd');}
+if(it&&it.id==='flank'){dealMul=1.3;G.countered='flank';log('【得机】敌骑包抄，正撞上偏厢车阵——矛林铳列，骑不得进，反折锋芒！','g');}
+else log('【圣裁】车营环列，长矛如林——全军固守，以待敌毙。','r');}
+if(c==='broad'){G.cool.broad=2;let m=1;if(it&&it.id==='stand'){m=1.4;G.countered='stand';log('【得机】敌舰转向，正露出船身——舷炮趁势齐轰！','g');}
+aliveFoe().forEach(x=>hit(x,rnd(.5,1.1)*m));log('【圣裁】炮舰舷炮齐鸣，海面上水柱林立。','r');}
+if(c==='fire'){const hc=cells.find(x=>x&&x.t==='hc'&&!x.rout);if(hc){let m=G.gen.id==='zzl'?1.25:1;if(it&&it.id==='encir'){m*=1.5;G.countered='encir';log('【得机】敌欲合围，舰集一处——正是火攻天赐之机！','g');}
+aliveFoe().sort(()=>Math.random()-.5).slice(0,2).forEach(x=>hit(x,x.men*rnd(.5,.95)*m));hc.rout=true;log('【火攻】火船顺风水突入敌阵，烈焰吞舰——敢死之士，壮哉！','r');} }
+if(c==='wind'){const my=armyMor(aliveMe()),foeM=armyMor(aliveFoe());if(Math.random()<.45+(my-foeM)/200){G.upwind=true;log('【风利】我舰队抢得上风船头——下合炮火得利！','g');}
+else log('【风失】番寇老于海者，先我一步占了风位。','rd');}
+if(c==='board'){const t=aliveFoe().sort((a,b)=>b.men-a.men)[0];if(t){let m=G.gen.id==='zzl'?1.25:1;if(it&&it.id==='board'){m=1.2;G.countered='board';log('【对跳】敌亦跳帮而来——狭路相逢，勇者胜！','g');}
+hit(t,t.men*rnd(.25,.5)*m);const mine=aliveMe().sort((a,b)=>b.men-a.men)[0];if(mine) hit(mine,mine.men*rnd(.1,.25));log('【接舷】钩索抛定，跳帮肉搏——甲板之上白刃相交！','r');} }
+if(c==='evade'){G.evadeStreak=(G.evadeStreak||0)+1;takeMul=Math.min(.8,.45+.07*(G.evadeStreak-1));dealMul*=.5;if(G.evadeStreak===2) log('【避久】连合转舵避战，敌舰从容占位——规避之利渐薄。','p');if(it&&it.id==='stand'){aliveFoe().forEach(x=>{if(!x.rout) x.mor=Math.min(95,x.mor+6);});log('【敌逸】我避而不战，敌得以重整队形——彼士气大振。','rd');}
+if(it&&(it.id==='broad'||it.id==='ram')){G.countered=it.id;log('【得机】我舰转舵规避，敌炮尽数落空，徒耗火药。','g');}
+else log('【圣裁】各舰转舵收帆，避其锋锐。','r');}
+if(c==='retreat'){return endBattle('retreat');}
+if(it){if(it.id==='flank'&&c!=='hold'&&c!=='charge'&&c!=='retreat'){[0,4,5,9].forEach(i=>{const x=cells[i];if(x&&!x.rout){hit(x,x.men*rnd(.08,.18));flash('mc'+i);} });log('【敌动】敌骑两翼包抄，我侧背受敌，折损不轻！','rd');}
+if(it.id==='smash'&&c!=='volley'&&c!=='hold'){takeMul*=1.35;}
+if(it.id==='allin'){takeMul*=1.3;dealMul*=1.15;}
+if(it.id==='feint'&&c!=='charge'){aliveFoe().forEach(x=>x.mor=Math.min(95,x.mor+3));log('【敌动】敌佯退诱我，我未轻进——彼徒劳一场，士气复振。','p');}
+if(it.id==='bomb'&&c!=='charge'){const x=pick(aliveMe());if(x){hit(x,x.men*rnd(.1,.25));log('【炮轰】敌炮队发铳，我军一阵人马糜烂。','rd');} }
+if(it.id==='broad'&&c!=='evade'&&c!=='wind'){takeMul*=1.22;}
+if(it.id==='ram'&&c!=='evade'&&c!=='board'){const x=pick(aliveMe());if(x){hit(x,x.men*rnd(.08,.2));log('【撞舷】敌巨舰横撞而来，我一舰几为之碎！','rd');} }
+if(it.id==='encir'&&c!=='fire'&&c!=='evade'){[0,4].forEach(i=>{const x=cells[i];if(x&&!x.rout){hit(x,x.men*rnd(.05,.12));} });log('【合围】敌舰分进合击，我两翼受敌。','rd');}
+if(it.id==='board'&&c!=='board'){const x=aliveMe().sort((a,b)=>a.men-b.men)[0];if(x){hit(x,x.men*rnd(.1,.2));log('【夺船】番寇跳帮夺我最弱之船，水手死战不退！','rd');} }
+if(it.id==='stand'){aliveFoe().forEach(x=>x.mor=Math.min(95,x.mor+4));log('【敌动】敌拉开距离重整队形，士气复振。','p');}
+if(G.moved&&['smash','allin','ram','broad'].includes(it.id)){takeMul*=1.12;log('【隙】我军变阵未定，敌乘隙而入！','rd');}
+}
+if(G.deceived&&it) log('【反间】细作所报竟是敌之诈术——'+it.txt.replace(/^(敌|敌舰|敌骑|敌前队|敌中军|敌汉军|敌全军)/,'其')+'，我军应对已迟！','rd');const lateMul =G.round>=7 ?1+DIFFS[G.diff].late*(G.round-6) :1;if(G.round===7) log(sea?'【敌炽】炮战迁延，番寇旗舰直逼而来——敌势愈急。':'【敌炽】战事迁延，敌酋亲至阵前督战——'+((EMBED&&getQ('fn'))||'敌军')+'攻势愈急。','rd');const myMen=aliveMe().reduce((s,x)=>s+x.men,0),foeMen=aliveFoe().reduce((s,x)=>s+x.men,0);const myRatio=Math.min(1.3,Math.sqrt(Math.max(.1,myMen/Math.max(1,foeMen))));const foeRatio=Math.min(1.3,Math.sqrt(Math.max(.1,foeMen/Math.max(1,myMen))))*lateMul;FRONT.forEach(i=>{const me=cells[i],foe=foeCells[9-i];if(me&&!me.rout&&foe&&!foe.rout){let a=me.men*TIERS[me.t].atk*rnd(.72,1.28)/1000*14*dealMul*myRatio;let b=foe.men*TIERS[foe.t].atk*rnd(.72,1.28)/1000*14*takeMul*foeRatio;if(sea) b*=.88;if(G.gen.id==='luxs'||G.gen.id==='zyh') a*=G.gen.id==='luxs'?1.15:1.1;if(G.gen.id==='zds'||G.gen.id==='yzg') b*=(G.gen.id==='zds'?.82:.85);if(G.upwind&&sea) a*=1.3;if(Math.random()<.12){a*=1.7;log('【会心】我'+TIERS[me.t].name+'杀得性起——一阵倍杀！','g');}
+if(G.diff==='hard'&&Math.random()<.09){b*=1.6;log('【敌锐】敌'+TIERS[foe.t].name+'凶性大发，我'+TIERS[me.t].name+'伤亡骤重！','rd');}
+hit(foe,a);hit(me,b);flash('fc'+(9-i));flash('mc'+i);}else if(me&&!me.rout&&(!foe||foe.rout)){const t=aliveFoe()[0];if(t) hit(t,me.men*TIERS[me.t].atk*rnd(.3,.8)/1000*10*dealMul*myRatio);}
+});if(G.upwind) G.upwind=false;const dM=_my0-aliveMe().reduce((s,x)=>s+x.men,0),dF=_foe0-aliveFoe().reduce((s,x)=>s+x.men,0);const fmt=v=>sea?(Math.round(v*10)/10+'百'):(v>=1000?(v/10000).toFixed(1)+'万':Math.round(v)+'人');if(dF>dM*1.5) log(`【第${G.round}合】战况大利——敌折 ${fmt(dF)}，我折 ${fmt(dM)}。`,'g');else if(dM>dF*1.5) log(`【第${G.round}合】此合吃亏——我折 ${fmt(dM)}，敌折 ${fmt(dF)}。`,'rd');else log(`【第${G.round}合】两军胶着——敌折 ${fmt(dF)}，我折 ${fmt(dM)}。`,'p');if(dF>dM*1.35) aliveFoe().forEach(x=>x.mor-=Math.min(5,(dF/Math.max(1,dM)-1)*3));else if(dM>dF*1.35){aliveMe().forEach(x=>x.mor-=Math.min(5,(dM/Math.max(1,dF)-1)*3));aliveFoe().forEach(x=>x.mor=Math.min(95,x.mor+2));}
+cells.forEach(x=>{if(x&&!x.rout&&(x.t==='ws'||x.t==='sc')&&x.mor<32&&Math.random()<.4){x.rout=true;log('【溃】'+TIERS[x.t].name+'不战自乱——老弱赢兵，终难恃也。','rd');} });if(foeMen>myMen*1.2){const f=DIFFS[G.diff].fear;aliveMe().forEach(x=>x.mor-=f);log('【惧敌】敌众我寡，军中渐有声色——众寡之势，日削军心。','rd');}
+if(G.round>=8){const w=G.round>=11?2:1;aliveMe().forEach(x=>x.mor-=w);aliveFoe().forEach(x=>x.mor-=w);if(G.round===8) log('【师老】战事久拖，两军皆疲——老兵倚仗而叹，士气渐消。','p');}
+if(Math.random()<.35) battleEvent();G.lastCmd=c;G.moved=false;G.round++;renderAll();if(G.over) return;const foe=aliveFoe(),me=aliveMe();if(!foe.length ||armyMor(foe)<25) return endBattle('win');if(!me.length ||armyMor(me)<25) return endBattle('lose');if(G.round>14) return endBattle(judgeBattle());rollIntent();renderOps('battle');if(sea) rollWind();}
+function judgeBattle(){const my=aliveMe().reduce((s,x)=>s+x.men,0)/Math.max(1,G.myStart);const foe=aliveFoe().reduce((s,x)=>s+x.men,0)/Math.max(1,G.foeStart);if(foe<my-.08) return 'foeRetreat';if(my<foe-.08) return 'myRetreat';return 'draw';}
+function battleEvent(){const sea=G.mode==='sea';const evs=sea?[()=>{aliveFoe().forEach(x=>x.mor-=rnd(3,8));log('【天助】海上骤起浓雾，敌旗舰旗号难辨，诸舰各自迟疑。','g');},()=>{const x=pick(aliveMe());if(x) hit(x,x.men*rnd(.03,.08));log('【变起】我一舰火药舱走火，自伤甚重。','rd');},()=>{const r=u('hd',4);foeCells[5]=r;log('【警】'+foeUnitName('hd')+'一股，自外海赶到助敌！','rd');},()=>{cells.forEach(x=>{if(x&&!x.rout)x.mor=Math.min(95,x.mor+5);});log('【励】'+G.gen.name+'旗舰直突阵前——将士见帅旗如此，皆愿死战。','g');},()=>{G.upwind=true;log('【风转】风向忽转，正利我军——天以风助！','g');},()=>{const x=pick(aliveFoe());if(x) hit(x,x.men*rnd(.06,.14));log('【天助】敌一舰忽燃——想是火油自误，海面黑烟如柱。','g');},()=>{aliveMe().forEach(x=>x.mor-=rnd(3,6));log('【哗】军中讹言「'+((EMBED&&getQ('fn'))||'红夷')+'援舰至」，一时人心浮动。','rd');}
+]:[()=>{aliveFoe().forEach(x=>{if(x.t!=='hj')x.mor-=rnd(3,8);});log('【天助】忽然大风西来，尘沙扑面——敌骑逆风，睁不开眼。','g');},()=>{const x=pick(aliveMe());if(x) hit(x,x.men*rnd(.03,.08));log('【变起】我军一阵马惊，自相撞踏，折了些人马。','rd');},()=>{const r=u('mg',4000);foeCells[5]=r;log('【警】敌'+foeUnitName('mg')+'援军四千，自侧翼赶到！','rd');},()=>{cells.forEach(x=>{if(x&&!x.rout)x.mor=Math.min(95,x.mor+5);});log('【励】'+G.gen.name+'亲持桴鼓立于阵前——将士皆愿死战。','g');},()=>{const x=pick(aliveFoe());if(x) x.mor-=rnd(8,15);log('【间】我夜不收纵火敌后，敌一军疑有伏兵，阵脚浮动。','g');},()=>{aliveMe().forEach(x=>x.mor-=rnd(3,7));log('【哗】军中讹言「辽饷不至」，士卒窃窃，一时骚动。','rd');},()=>{const x=pick(aliveFoe());if(x){x.mor-=rnd(10,18);} log('【义】敌中'+foeUnitName('mg')+'一阵内讧，不肯向前——驱策之众，终非一心。','g');}
+];pick(evs)();}
+function endBattle(how){G.over=true;G.result=how;const sea=G.mode==='sea';const myMen=cells.reduce((s,x)=>s+(x?(x.rout?x.men*0.65:x.men):0),0);const foeMen=foeCells.reduce((s,x)=>s+(x?(x.rout?x.men*0.45:x.men):0),0);const k=sea?1:1000,un=sea?'百':'千';const myLoss=Math.round((G.myStart-myMen)/k*10)/10,foeLoss=Math.round((G.foeStart-foeMen)/k*10)/10;let title,body;if(sea){const _bnq =getQ('bn'),_fnq =getQ('fn');const bns =EMBED ?(_bnq||'海疆') :'料罗湾';const fns =EMBED ?(_fnq||'番寇') :'红夷';const shipWord =/红毛|红夷|和兰|荷/.test(fns) ?'夹板巨舰'
+:/日本|倭/.test(fns) ?'倭船'
+:/刘香|寇|盗/.test(fns) ?'寇船' :'敌舰';if(how==='win'){title=bns+'大捷';body=fns+shipWord+'或焚或遁，竖白旗乞和。我折船卒约'+myLoss+un+'，焚沉'+shipWord+'折'+foeLoss+un+'——海疆自此粗安。';}
+else if(how==='foeRetreat'){title='番寇遁走';body='鏖战竟日，'+fns+shipWord+'折损过半，终撑不住，扯帆远遁外洋。我折'+myLoss+un+'，敌折'+foeLoss+un+'——虽非全功，海上一时清晏。';}
+else if(how==='myRetreat'){title='且战且却';body='炮战迁延，我舰伤残渐重，'+G.gen.name+'令各舰收队入港。我折'+myLoss+un+'，敌折'+foeLoss+un+'。海氛未靖，当缮舰养锐，徐图再战。';}
+else if(how==='draw'){title='海上相持';body='炮战竟日，各自收队。我折'+myLoss+un+'，敌折'+foeLoss+un+'。海氛未靖。';}
+else if(how==='retreat'){title='收兵退泊';body='我舰队且战且退，驶入内港锚泊。实力犹存，徐图后举。';}
+else {title=bns+'之败';body='我舟师大溃，折损约'+myLoss+un+'。'+fns+'纵掠沿海，海防骚然——水军之溃，举国震怖。';} }else{const bn=(EMBED&&getQ('bn'))||'广宁',fn2=(EMBED&&getQ('fn'))||'八旗';if(how==='win'){title=bn+'大捷';body=fn2+'溃走，遗尸蔽野。此役我军折损约'+myLoss+un+'，毙敌约'+foeLoss+un+'——捷报传京，人心为之一振。';}
+else if(how==='foeRetreat'){title='挫敌而退';body='血战十余合，敌折损过半，锐气尽丧，终卷旗退去。我折'+myLoss+un+'，敌折'+foeLoss+un+'——'+bn+'城头，王旗不倒。';}
+else if(how==='myRetreat'){title='敛军入城';body='久战力竭，我军伤亡渐重，'+G.gen.name+'鸣金敛军，入城固守。我折'+myLoss+un+'，敌折'+foeLoss+un+'。城虽幸全，元气已伤。';}
+else if(how==='draw'){title='两军相持';body='鏖战竟日不分胜负，各自收兵。我折'+myLoss+un+'，敌折'+foeLoss+un+'。'+bn+'仍在，然敌锋未钝。';}
+else if(how==='retreat'){title='鸣金收兵';body='将军传令收兵，全军且战且退，保全实力——留得青山，徐图再举。';}
+else {title=bn+'之败';body='我军溃散，折损约'+myLoss+un+'。败报至京，举朝震动——萨尔浒之辙，复见于今日。';}
+}
+$('phaseTxt').textContent='战罢 · '+title;if(EMBED){G.resData={how,myLossPct:Math.round((1-myMen/Math.max(1,G.myStart))*100),foeLossPct:Math.round((1-foeMen/Math.max(1,G.foeStart))*100),rounds:G.round};setTimeout(()=>ov(`<h3>${title}</h3><p>${body}</p>
+      <button class="btn" onclick="embedDone()">军 报 还 朝</button>`),600);renderAll();renderOps('none');return;}
+setTimeout(()=>ov(`<h3>${title}</h3><p>${body}</p>
+    <p style="font-size:12px;color:#7a5f3a">（正式版：胜负实数落账——国库、人心、主帅存亡皆有后果；出阵兵力、甲仗火器皆取自行省驻兵与兵仗局积蓄，敌亦随年月坐大。）</p>
+    <button class="btn" onclick="location.reload()">再 战 一 局</button>`),600);renderAll();renderOps('none');}
+function embedDone(){try{parent.postMessage({type:'ryjcBattle',...G.resData},'*');}catch(e){}
+}
+let playing=false;$('musicChip').onclick=()=>{const a=$('bgm');if(playing){a.pause();$('musicChip').textContent='♪ 出征乐·关';}
+else{a.play().catch(()=>{});$('musicChip').textContent='♪ 出征乐·闻鼓';}
+playing=!playing;};try{const _raf=window.requestAnimationFrame||(f=>setTimeout(f,16));let _fitPend=false;function fitBattle(){const w=$('wrap');if(!w) return;const vw=window.innerWidth,vh=window.innerHeight;if(vw<=0||vh<=0) return;w.style.transform='';w.style.width='';w.style.marginBottom='';if(vw<=vh){document.body.classList.add('port');return;} 
+ document.body.classList.remove('port');const DW=960;w.style.width=DW+'px';const needH=Math.max(1,w.scrollHeight);let k=Math.min(1,vw/DW,vh/needH);if(k<0.55) k=Math.min(1,vw/DW);if(k<0.999){w.style.transformOrigin='top center';w.style.transform='scale('+k+')';w.style.marginBottom=Math.round(needH*(k-1))+'px';} 
+}
+function queueFit(){if(_fitPend) return;_fitPend=true;_raf(()=>{_fitPend=false;fitBattle();});}
+window.addEventListener('resize',queueFit);window.addEventListener('orientationchange',()=>setTimeout(fitBattle,300));if(typeof ResizeObserver!=='undefined'){try{new ResizeObserver(()=>queueFit()).observe($('wrap'));}catch(e){} }
+setTimeout(fitBattle,60);setInterval(fitBattle,1500);if(getQ('dbg')){setInterval(()=>{const w=$('wrap'),b=$('bench'),r=$('benchRow');let d=$('dbgbox');if(!d){d=document.createElement('div');d.id='dbgbox';d.style.cssText='position:fixed;left:0;top:0;background:#000;color:#0f0;font:10px monospace;z-index:99;white-space:pre';document.body.appendChild(d);}
+d.textContent='vw='+innerWidth+' vh='+innerHeight+' port='+document.body.classList.contains('port')
++'\nwrapW='+w.offsetWidth+' benchW='+(b&&b.offsetWidth)+' rowW='+(r&&r.offsetWidth)+' rowScrollW='+(r&&r.scrollWidth)
++'\ndocScrollW='+document.documentElement.scrollWidth;},400);}
+if(EMBED){G={mode:getQ('mode')==='sea'?'sea':'land',diff:urlDiff(),over:false,round:0,cool:{volley:0,charge:0,broad:0},intent:null,upwind:false,myStart:0,foeStart:0,moved:false,lastCmd:null,countered:null,advised:false};const gens=G.mode==='land'?GENS_LAND:GENS_SEA;const gi=Math.max(0,Math.min(2,+getQ('gi')||0));G.gen={...gens[gi]};const gn=getQ('gname');if(gn) G.gen.name=gn;initArmies();} else pickMode();try{parent.postMessage({type:'ryjcBattleReady'},'*');}catch(e){}
+}catch(bootErr){try{parent.postMessage({type:'ryjcBattleFail',msg:String(bootErr&&bootErr.message||bootErr)},'*');}catch(e){}
+document.body.innerHTML='<div style="padding:40px;text-align:center;color:#e8d5a8;font-size:15px;line-height:2">战阵未能展开——回报朝廷，改以军报推演。</div>';}
+</script>
+</body>
+</html>

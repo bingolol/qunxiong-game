@@ -1,0 +1,122 @@
+/* qx · 模块化拆分 · styles/shell-global-theme-layout.css
+ * 职责：全局重置 + 尺寸/地图留白 token + focus-visible + 宋体/等宽排版 + 主题变量（data-theme 切换）+ #app 三栏网格与展开态
+ * 逐字来源：preview/ui-map-nav-parity-20261004/index.html L1378–L1493（原内联 <style> 的内容区；该元素在原位替换为 <link>）
+ * 除本说明注释外内容逐字未改：原始缩进、原始行尾、原始规则顺序全部保留。
+ * 本页保留 <base href=".../pages/">，相对 URL 会解析到 pages/，故 href 必须写绝对 file:///。
+ */
+/* ═══ 全局 ═══ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg,#120c06);
+  font-family:var(--font-sans);color:var(--body-fg,#e8d8b0)}
+/* 尺寸与布局 tokens（主题无关） */
+:root{
+  --bar-h:44px;
+  --topbar-h:42px;
+  --navbar-h:44px;
+  --util-h:32px;
+  --left-w:280px;
+  --right-w:240px;
+  /* 字：A 系统栈 — 标题宋体 / 正文数据黑体（DESIGN.md） */
+  --font-serif:"Songti SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  /* 整图（meet）四周留白衬底：与 无错.png 图内海水同调的深青。
+     主题里的 --map-sea 在浅色主题下偏浅、易被读成空白，故单独给一个不随主题变浅的值 */
+  --map-sea-fill:#f6e5c7; /* 任务A：四周留白衬底与新海洋同色。原 #064c6d（深青）；--map-pane-bg 仍是框外 6px 环，未改 */
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:disabled{cursor:not-allowed}
+/* 键盘焦点必须可见（此前全站 0 条 focus 样式） */
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+button:focus:not(:focus-visible){outline:none}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;font-weight:normal;font-family:var(--font-serif)}
+/* 标题位：宋体承载古意 */
+.era,.prov-name,.sec,.msg-head,
+#tip h4,#detail h3,.modal-card h2,.act-primary{
+  font-family:var(--font-serif);
+}
+/* 资源/属性数字：等宽防跳动 */
+.res-item b,.kv .v,.fac-head .v,.force .fv{
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+}
+
+/* ═══ 主题变量（data-theme 切换，见 css/shell-themes.css） ═══ */
+:root,html[data-theme="jin"]{
+  --bg:#120c06;
+  --bar:#2a1c10;
+  --bar2:#1e140a;
+  --panel:#1a120a;
+  --panel2:#241a10;
+  --top-a:#322012;--top-b:#241808;
+  --util-a:#2a1c10;--util-b:#1e140a;--util-line:#3a2814;
+  --side-a:#1c140c;--side-b:#161008;--side-rgb:28,20,12;
+  --foot-a:#1e140a;--foot-b:#181008;
+  --line:#6a4a24;
+  --line2:#8a6a3a;
+  --gold:#d4a85a;
+  --gold-hi:#f0d890;
+  --title:#f7e8c0;
+  --ink:#e8d8b0;
+  --ink-dim:#b89a68;
+  --ink-faint:#a89068;
+  --note:#a89060;
+  --red:#a03a28;
+  --red-hi:#c84830;
+  --btn:#3b2618;
+  --btn-a:#4a3018;--btn-b:#3b2618;--btn-border:#8a6a3a;
+  --on-a:#b04828;--on-b:#a03a1f;--on-border:#d89060;--on-text:#ffeccc;
+  --emph-a:#9a7838;--emph-b:#7a5c28;--emph-border:#d0b060;--emph-text:#fff0c8;
+  --prim-a:#8a6a30;--prim-b:#6a4e20;--prim-border:#c0a050;--prim-text:#fff0d0;
+  --danger-a:#b84830;--danger-b:#9a3420;--danger-border:#e07050;--danger-text:#ffe8e0;
+  --expand-a:#c8a040;--expand-b:#a07828;--expand-border:#e0c070;--expand-fg:#1a120a;
+  --util-on-bg:rgba(160,58,40,.35);--util-on-border:#c84830;
+  --map-sea:#0e2a34;
+  --frame-1:#3a2a18;--frame-2:#1c1208;--frame-in:rgba(210,175,110,.25);
+  --vign-a:rgba(24,12,5,.16);--vign-b:rgba(16,8,3,.42);--vign-box:rgba(30,16,6,.5);
+  --scroll-thumb:#5a3a1c;--scroll-track:#1a120a;
+  --tip-a:rgba(46,30,15,.96);--tip-b:rgba(34,22,11,.96);--tip-border:#9a7444;
+  --tip-ink:#ecdcb4;--tip-h:#f5e6bd;--tip-tag:#c9a86a;--tip-row:#d8c294;--tip-hi:#f0dfa8;--tip-bl:#b89a68;
+  --detail-a:rgba(58,38,18,.97);--detail-b:rgba(42,26,12,.97);--detail-border:#a87c44;
+  --detail-ring:#2a1a0c;--detail-ink:#ecdcb4;--detail-sub:#c9a86a;
+  --modal-a:#2e1e10;--modal-b:#221608;--modal-ring1:#1a1008;--modal-ring2:#5a3a1c;
+  --modal-mask:rgba(8,4,2,.72);--modal-inner:rgba(200,160,90,.25);
+  --toast-bg:rgba(40,24,12,.94);
+  --body-fg:#e8d8b0;
+  --res-hover:rgba(255,220,140,.08);
+  --sec-blink:rgba(200,70,40,.5);
+  --rtitle-blink:rgba(200,70,40,.55);
+  --meter-track:rgba(0,0,0,.5);
+  --meter-border:rgba(140,100,50,.45);
+  --meter-a:#9a8a6a;--meter-b:#c4a56e;
+  --force-bg:rgba(0,0,0,.28);--force-border:rgba(140,100,50,.3);
+  --kv-dash:rgba(140,100,50,.35);
+  --fac-track:rgba(0,0,0,.45);--fac-border:rgba(140,100,50,.4);
+  --fac-a:#8a6028;--fac-b:#d4a85a;
+  --log-edge:rgba(160,100,50,.45);--log-tag:rgba(200,80,50,.5);
+  --note-bg:rgba(20,12,6,.45);
+  --safe:rgba(232,200,120,.55);
+  --ph-border:rgba(160,120,60,.4);
+  --detail-act-hover-border:#d89060;
+  --map-pane-bg:#0e2a34;
+  --scroll-thumb-r:#5a3a1c;--scroll-track-r:#1a120a;
+}
+html{color-scheme:dark}
+
+#app{
+  display:grid;height:100vh;width:100vw;
+  grid-template-rows:var(--topbar-h) 1fr var(--navbar-h);
+  grid-template-columns:var(--left-w) 1fr var(--right-w);
+  grid-template-areas:
+    "top top top"
+    "left map right"
+    "nav nav nav";
+  gap:0;background:var(--bg);
+  transition:grid-template-columns .25s ease;
+  --left-w:80px; /* 默认窄态 */
+}
+/* 展开态：宽栏 320px */
+#app.is-left-wide{
+  --left-w:320px;
+}
+

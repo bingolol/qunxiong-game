@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群雄 · 事件工坊（草稿工具）</title>
+<meta name="description" content="给《群雄》作者用的事件草稿工具：填表 → 预览 → 保存草稿 → 导出给 Codex 润色验收。">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="page-head">
+  <div class="head-row">
+    <span class="seal" aria-hidden="true">稿</span>
+    <div class="head-text">
+      <h1>群雄 · 事件工坊</h1>
+      <p class="tagline">保存为草稿，交 Codex 润色验收后加入游戏</p>
+    </div>
+  </div>
+  <p class="head-note">本工具只在你自己的电脑上保存草稿（浏览器本地存储），<strong>不联网、不改动游戏、不读取游戏存档</strong>。</p>
+</header>
+
+<main id="main" class="layout">
+
+  <!-- ══════════ 左：填写表单 ══════════ -->
+  <div class="col-form">
+
+    <!-- 草稿管理 -->
+    <section class="card" aria-labelledby="h-drafts">
+      <h2 id="h-drafts">草稿管理</h2>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btnNew">新建草稿</button>
+        <button type="button" class="btn" id="btnSave">保存草稿</button>
+        <button type="button" class="btn btn-ghost" id="btnSample">载入示例事件</button>
+      </div>
+
+      <div class="field">
+        <label for="draftSelect">打开已有草稿</label>
+        <div class="row-inline">
+          <select id="draftSelect"></select>
+          <button type="button" class="btn btn-sm" id="btnOpen">打开</button>
+          <button type="button" class="btn btn-sm" id="btnDup">复制一份</button>
+          <button type="button" class="btn btn-sm btn-danger" id="btnDel">删除</button>
+        </div>
+        <div class="confirm-bar" id="delConfirm" hidden>
+          <span id="delConfirmText">确定删除这份草稿吗？删除后无法恢复。</span>
+          <button type="button" class="btn btn-sm btn-danger" id="btnDelYes">确认删除</button>
+          <button type="button" class="btn btn-sm" id="btnDelNo">取消</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="importFile">导入以前导出的 JSON 文件</label>
+        <input type="file" id="importFile" accept=".json,application/json">
+        <p class="hint">选择以前导出的 JSON，工具会校验内容后再加入草稿列表。也可以用下面的粘贴方式。</p>
+        <details class="paste-box">
+          <summary>改为粘贴 JSON 文本导入</summary>
+          <label class="sr-only" for="importPaste">粘贴 JSON 文本</label>
+          <textarea id="importPaste" rows="4" spellcheck="false" placeholder='{"schemaVersion":"qx-event-draft/1", ...}'></textarea>
+          <button type="button" class="btn btn-sm" id="btnImportPaste">导入粘贴的内容</button>
+        </details>
+      </div>
+      <p class="status" id="draftStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 第一步 -->
+    <section class="card" aria-labelledby="h-step1">
+      <h2 id="h-step1"><span class="step-no">一</span> 事件标题与背景</h2>
+      <div class="field">
+        <label for="fTitle">事件标题 <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label>
+        <input type="text" id="fTitle" maxlength="120" autocomplete="off"
+               placeholder="例：西市商贾请免市税" aria-describedby="fTitleHint">
+        <p class="hint" id="fTitleHint">一句话即可，会显示在朝议卡片的标题上。</p>
+      </div>
+      <div class="field">
+        <label for="fText">背景描述 <span class="req" aria-hidden="true">*</span><span class="sr-only">（必填）</span></label>
+        <textarea id="fText" rows="4" maxlength="1200"
+                  placeholder="两三句话交代起因：谁上奏、发生了什么、请大王裁决什么。"></textarea>
+        <p class="hint">这是玩家在朝议卡片上读到的事件正文。</p>
+      </div>
+    </section>
+
+    <!-- 第二步 -->
+    <section class="card" aria-labelledby="h-step2">
+      <h2 id="h-step2"><span class="step-no">二</span> 选项（2—4 个）</h2>
+      <p class="hint">每个选项包含：选项文字、给玩家看的后果说明，以及银两 / 粮仓 / 兵力 / 名望 / 人口 / 豪绅关系（还有外国关系）的增减。全部留空也可以——那就是纯叙事选项，不会改变任何资源。</p>
+      <div id="optionsWrap" class="options-wrap" tabindex="-1" aria-label="选项列表"></div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btnAddOpt">＋ 添加选项</button>
+        <span class="hint" id="optCountHint"></span>
+      </div>
+    </section>
+
+    <!-- 第三步 -->
+    <section class="card" aria-labelledby="h-step3">
+      <h2 id="h-step3"><span class="step-no">三</span> 补充设想（可选）</h2>
+      <div class="field">
+        <label for="fExtra">还没实现的想法，随便写</label>
+        <textarea id="fExtra" rows="4" maxlength="3000"
+                  placeholder="例：发生时间（冬季发生则效果减半）；触发条件（与齐国关系 +10 以上才出现）；后续事件（选了 A，两季后触发「商贾再请」）；相关人物（卫鞅对此有看法）……"></textarea>
+        <p class="hint">这里写的内容<strong>只作为草稿说明</strong>，游戏目前并不支持条件、连锁、人物倾向这些机制；Codex 会读到你的设想再决定怎么处理。</p>
+      </div>
+    </section>
+
+    <!-- 手写模板 -->
+    <section class="card" aria-labelledby="h-tpl">
+      <h2 id="h-tpl">不想填表？手写事件模板</h2>
+      <p class="hint">把下面这段复制下来、随手写几行，直接发给 Codex，一样能走人工润色路径。</p>
+      <label class="sr-only" for="tplBox">手写事件模板（可复制）</label>
+      <textarea id="tplBox" class="tpl-box" rows="12" readonly spellcheck="false"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btnCopyTpl">复制模板</button>
+        <span class="status" id="tplStatus" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════ 右：预览 / 检查 / 导出 ══════════ -->
+  <div class="col-side">
+
+    <!-- 实时预览 -->
+    <section class="card" aria-labelledby="h-preview">
+      <h2 id="h-preview">朝议卡片预览</h2>
+      <p class="hint">随填写实时更新，样式呼应游戏里的朝议卡片（仅供查看，点击选项不会有任何作用）。</p>
+      <div id="preview" class="preview"></div>
+    </section>
+
+    <!-- 检查 -->
+    <section class="card" aria-labelledby="h-check">
+      <h2 id="h-check">检查</h2>
+      <div class="btn-row">
+        <button type="button" class="btn" id="btnCheck">检查草稿</button>
+        <span class="hint">点下面的提示可以跳到对应位置</span>
+      </div>
+      <ul class="issues" id="issues" aria-live="polite"></ul>
+      <p class="ok-note" id="okNote" hidden>✓ 没发现问题，可以保存并导出。</p>
+    </section>
+
+    <!-- 导出 -->
+    <section class="card" aria-labelledby="h-export">
+      <h2 id="h-export">导出给 Codex</h2>
+      <p class="hint">两步任选：<strong>①</strong> 点「复制为可读文本」，把复制到的文字直接发给 Codex；<strong>②</strong> 或点「下载 JSON 文件」，把下载好的文件路径发给 Codex。导出的都是<strong>草稿</strong>，需 Codex 润色、数值与规则验收后才会加入游戏。</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btnExportText">复制为可读文本</button>
+        <button type="button" class="btn" id="btnExportJson">下载 JSON 文件</button>
+      </div>
+      <label class="sr-only" for="exportBox">导出的可读文本</label>
+      <textarea id="exportBox" class="export-box" rows="10" readonly spellcheck="false" placeholder="点上面的按钮后，这里会显示可复制的文本。"></textarea>
+      <p class="status" id="exportStatus" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<footer class="page-foot">
+  <p>《群雄》事件工坊 · 单文件离线工具 · 草稿保存在本浏览器的本地存储中，刷新不丢；换电脑或清空浏览器数据会丢失，重要草稿请及时导出。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

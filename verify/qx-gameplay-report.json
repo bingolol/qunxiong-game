@@ -1,0 +1,422 @@
+{
+  "time": "2026-09-30T20:11:26.832Z",
+  "url": "file:///C:/Users/Administrator/Desktop/qunxiong/qunxiong-main-ui.design/pages/game-shell.html",
+  "viewport": "1600x1000 → 900x700",
+  "fatal": null,
+  "pass": 63,
+  "fail": 0,
+  "checks": [
+    {
+      "id": "B1",
+      "name": "加载后 QXUI 新局就绪",
+      "pass": true,
+      "detail": "turn=1 phase=season"
+    },
+    {
+      "id": "B2",
+      "name": "开屏自动打开「大朝会」且待决朝议 ≥1",
+      "pass": true,
+      "detail": "modal=true title=大朝会 待决=2"
+    },
+    {
+      "id": "B3",
+      "name": "顶栏时代=战国·秦 · 孝公元年 · 春",
+      "pass": true,
+      "detail": "战国 · 秦 孝公元年 春"
+    },
+    {
+      "id": "B4",
+      "name": "顶栏 6 资源键 silver/grain/troops/prestige/ap/pop",
+      "pass": true,
+      "detail": "silver,grain,troops,prestige,ap,pop"
+    },
+    {
+      "id": "B5",
+      "name": "顶栏数值=状态真实值",
+      "pass": true,
+      "detail": "银480 粮400 兵24 望60 AP3/3"
+    },
+    {
+      "id": "B6",
+      "name": "季初自动存档已写入",
+      "pass": true,
+      "detail": "qx-save-auto=true"
+    },
+    {
+      "id": "B7",
+      "name": "导航 10 项战国面板且无明代旧项",
+      "pass": true,
+      "detail": "▣大朝会2/◇官员/◈国政/◉探报/✉邦交/⚔军备/⚒军务/☗关市/⚙新政/▤季末结算"
+    },
+    {
+      "id": "G1",
+      "name": "朝议未决 → 结算按钮禁用",
+      "pass": true,
+      "detail": "disabled=true reasons=尚有 2 项必须回应的朝议未处理"
+    },
+    {
+      "id": "G2",
+      "name": "闸门文案给出「不能结算」与去向",
+      "pass": true,
+      "detail": "不能结算：尚有 2 项必须回应的朝议未处理去「大朝会」处理朝议"
+    },
+    {
+      "id": "M1",
+      "name": "mask 数据与索引就绪（32 国）",
+      "pass": true,
+      "detail": "regions=32 maskData=true"
+    },
+    {
+      "id": "M2",
+      "name": "动态归属地图可见：QXMAP 就位 + 地形层与归属层均为 1536×1024 且整图落在地图框内",
+      "pass": true,
+      "detail": "ready=true failed=false err=\"null\" href=../assets/qx-map-terrain.png | 地形=1536x1024 归属层=1536x1024 | bbox=true inFrame=true"
+    },
+    {
+      "id": "M2b",
+      "name": "归属层真的画了内容（字形数 > 0，归属色板已应用）",
+      "pass": true,
+      "detail": "字形=65 归属层字节=520326"
+    },
+    {
+      "id": "M3",
+      "name": "命中采样多国且找到秦",
+      "pass": true,
+      "detail": "采样命中=9093 样本=北狄/东胡/琉球/扶余/月氏/匈奴"
+    },
+    {
+      "id": "M4",
+      "name": "红色陆上国界可见：动态地图接管时由 qx-map 画异 owner 红线，静态国界层让位隐藏",
+      "pass": true,
+      "detail": "动态接管：静态层隐藏=true 遗留路径(衬1/面1) 归属层红线=true"
+    },
+    {
+      "id": "M5",
+      "name": "题款随整图完整可见（meet 整图在框内 + 图 bbox=1536×1024）",
+      "pass": true,
+      "detail": "bboxOk=true"
+    },
+    {
+      "id": "M5b",
+      "name": "原图资产仍完好可解码（回退路径依赖它，1536×1024）",
+      "pass": true,
+      "detail": "probe=1536x1024"
+    },
+    {
+      "id": "M5c",
+      "name": "原图可逆回退：触发 fallback 后静态原图回来 + 国界层恢复 + 错误条提示；再初始化可复原",
+      "pass": true,
+      "detail": "回退时 href=../assets/无错.png 边界层=null tint已清=true 错误条=true | 复原=true href=../assets/qx-map-terrain.png 字形=65"
+    },
+    {
+      "id": "M6",
+      "name": "无横向溢出（宽屏）",
+      "pass": true,
+      "detail": "1600 <= 1600"
+    },
+    {
+      "id": "M7",
+      "name": "点击秦 → 左栏选中且情报=本国准确值",
+      "pass": true,
+      "detail": "name=秦 intel=本国 · 准确值"
+    },
+    {
+      "id": "M8",
+      "name": "占领按钮保持停用（首版无占领机制）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "I1",
+      "name": "导航点击打开「探报」且含 32 国表",
+      "pass": true,
+      "detail": "title=探报 rows=33"
+    },
+    {
+      "id": "I2",
+      "name": "情报面板声明不泄露他国精确值",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "D1",
+      "name": "朝议全部处理（点击 N 次）",
+      "pass": true,
+      "detail": "点击=2 待决=0"
+    },
+    {
+      "id": "D2",
+      "name": "处理后闸门放行且显示「本季已决」",
+      "pass": true,
+      "detail": "done=2"
+    },
+    {
+      "id": "A1",
+      "name": "募兵执行：AP −1 且顶栏同步",
+      "pass": true,
+      "detail": "AP 3→2 顶栏=2"
+    },
+    {
+      "id": "A2",
+      "name": "兵力较执行前上升",
+      "pass": true,
+      "detail": "26→29"
+    },
+    {
+      "id": "PX1",
+      "name": "赈济后总人口 +1 且左栏 #pPop 与顶栏 #res-pop 一致（当前状态非静态）",
+      "pass": true,
+      "detail": "人口 481→482 #pPop=482万 #res-pop=482"
+    },
+    {
+      "id": "PX2",
+      "name": "左栏分郡明细显示当前值（含当前内史、无过期静态值）",
+      "pass": true,
+      "detail": "note 含当前内史=true 含过期静态值=false"
+    },
+    {
+      "id": "P1",
+      "name": "政策 提出→表态→推进（确认入待生效队列、费用含反对溢价已扣）",
+      "pass": true,
+      "detail": "提出「奖励耕战」支持2/反2 → pending=1 active=0 银462→423（含反对溢价）"
+    },
+    {
+      "id": "P3",
+      "name": "重复推进被拒绝（ok=false、状态不变、UI 不再显示推进按钮）",
+      "pass": true,
+      "detail": "err=「奖励耕战」已确认推行（待下一季生效），不可重复推进 unchanged=true pending=1 uiEnact=true"
+    },
+    {
+      "id": "S1",
+      "name": "结算预估显示本季（春 ×1.0）且按钮可用",
+      "pass": true,
+      "detail": "朝议已全部处理，可以进入季末结算。结算预估本季（春 ×1）银 +15.5 · 粮 +19.3期末大致银 438.5 · "
+    },
+    {
+      "id": "S2",
+      "name": "季报呈现（4 项资源+收支明细+下一季按钮）",
+      "pass": true,
+      "detail": "label=第1季 · 孝公元年 春"
+    },
+    {
+      "id": "S9",
+      "name": "季报工具栏含「读取季初自动档」且无「邦交关系影响」入账行",
+      "pass": true,
+      "detail": "loadauto=true noRelLine=true"
+    },
+    {
+      "id": "FG1",
+      "name": "白盒：report.nationActions 仍为完整 32 国真实行动标签",
+      "pass": true,
+      "detail": "len=32 real=true"
+    },
+    {
+      "id": "FG2",
+      "name": "UI 季报无 32 国全表：仅本国行＋风闻汇总行，风闻国精确行动行不可见",
+      "pass": true,
+      "detail": "rows=3 self=true agg=true lvl0=31 leak=[] wind=5 leakW=0 known=0 rowTexts=[国本季行动情报 || 秦 本国玩家已决（国政）准确 || 其余 31 国据风闻有异动（详情未详，不列行动标签）风闻] wind1=据风闻，楚似有异动，兵势可观（详情未详，不列行动标签）。 // 据风闻，蜀似有异动，兵势平常（详情未详，不列行动标签）。 // 据风闻，吴似有异动，兵势平常（详情未详，不列行动标签）。"
+    },
+    {
+      "id": "FG3",
+      "name": "estimate 粗粒度：无小数±、无裸精确值、无原始字段、三层可分",
+      "pass": true,
+      "detail": "风闻=兵势可观 使者=约 20–30 万 探报=约 20–25 万 bad=[]"
+    },
+    {
+      "id": "FG4",
+      "name": "军务：仅涉秦冲突给确切损耗，他国行无精确数字，明示不涉疆界",
+      "pass": true,
+      "detail": "qin=true other=2 leak=0 note=true"
+    },
+    {
+      "id": "S3",
+      "name": "进入第 2 季 · 夏（新朝议随季初呈上）",
+      "pass": true,
+      "detail": "turn=2 夏 待决=1"
+    },
+    {
+      "id": "P2",
+      "name": "政策于下一季初转入已施行（效果下一季生效）",
+      "pass": true,
+      "detail": "pending=0 active=1 施行=[奖励耕战]"
+    },
+    {
+      "id": "S4",
+      "name": "第 2 季闭环完成 → 第 3 季 · 秋（含使者行动 AP−1）",
+      "pass": true,
+      "detail": "turn=3 秋 AP重置=3 使者AP−1=true（3→2）"
+    },
+    {
+      "id": "S5",
+      "name": "第 2 季结算前闸门放行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S6",
+      "name": "秋季结算预估显示 ×1.5（谷季）",
+      "pass": true,
+      "detail": "season=秋 mul=1.5"
+    },
+    {
+      "id": "S7",
+      "name": "季报粮仓行含「季节倍率（秋 ×1.5）」",
+      "pass": true,
+      "detail": "田赋入库（基数＋人口） / 季节倍率（秋 ×1.5） / 地方豪绅关系影响 / 政策影响 / 常备军粮（20.6万） / 官府仓廪"
+    },
+    {
+      "id": "S8",
+      "name": "满 3 季闭环 → 第 4 季 · 冬（第 1 年）",
+      "pass": true,
+      "detail": "turn=4 冬 孝公元年"
+    },
+    {
+      "id": "DT1",
+      "name": "同 seed 同决策两次运行完全一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "DT2",
+      "name": "不同 seed 结果不同（随机源生效）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "AI1",
+      "name": "复现修复：西戎银0粮1不选增戍、不凭空增兵、资源不为负、危机不即死",
+      "pass": true,
+      "detail": "label=苟安自保 noFree=true alive=true"
+    },
+    {
+      "id": "AI2",
+      "name": "两阶段：选择读同一快照（快照穷不选增戍）+ 执行期再验全成本（现役穷不截断得兵）",
+      "pass": true,
+      "detail": "快照穷→苟安自保 现役穷→苟安自保"
+    },
+    {
+      "id": "AI3",
+      "name": "足额可执行：增戍全成本入账（银95 粮96 兵11.5）",
+      "pass": true,
+      "detail": "增戍边地 95/96/11.5"
+    },
+    {
+      "id": "SV1",
+      "name": "手动存档写入 qx-save-manual",
+      "pass": true,
+      "detail": "turn=4"
+    },
+    {
+      "id": "SV2",
+      "name": "刷新后从自动档恢复第 4 季（断点续玩）",
+      "pass": true,
+      "detail": "turn=4 冬 phase=season"
+    },
+    {
+      "id": "SV3",
+      "name": "刷新后无控制台/页面错误",
+      "pass": true,
+      "detail": "console=0 page=0"
+    },
+    {
+      "id": "NR1",
+      "name": "窄屏 900px 无横向溢出",
+      "pass": true,
+      "detail": "900 <= 900"
+    },
+    {
+      "id": "NR2",
+      "name": "窄屏地图仍可见（右栏收起）",
+      "pass": true,
+      "detail": "frame=808x566 rightHidden=true"
+    },
+    {
+      "id": "NR3",
+      "name": "窄屏资源项可见 ≥4",
+      "pass": true,
+      "detail": "visible=6"
+    },
+    {
+      "id": "LO1",
+      "name": "「读取本季季初自动档」恢复状态+刷新面板，且不覆盖自动档",
+      "pass": true,
+      "detail": "btn=true stateIsAuto=true mutated=true auto未覆盖=true title=大朝会"
+    },
+    {
+      "id": "LO2",
+      "name": "损坏自动档读取失败：报错且当前状态与存储均不被改动",
+      "pass": true,
+      "detail": "状态不变=true 存储未改=true"
+    },
+    {
+      "id": "GO1",
+      "name": "终局面板展示（秦灭亡 + 资源标红）",
+      "pass": true,
+      "detail": "秦 灭 亡名望归零（0），秦国覆亡 —— 四项国家存续资源任一归零立即结束游戏。银两450.1终值粮仓506.3终值兵力20.6终值名望0终"
+    },
+    {
+      "id": "LO3",
+      "name": "秦覆亡后「读取季初自动档」恢复可玩（状态回到季初、面板刷新、自动档不被覆盖）",
+      "pass": true,
+      "detail": "btn=true gameOver=null turn=4 stateIsAuto=true title=大朝会"
+    },
+    {
+      "id": "E1",
+      "name": "无页面脚本错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "E2",
+      "name": "无控制台报错",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "E3",
+      "name": "无本地资源加载失败",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "E4",
+      "name": "无 4xx/5xx 响应",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "localFails": [],
+  "extFails": [],
+  "badStatus": [],
+  "warnings": [
+    "Tracking Prevention blocked access to storage for https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js.",
+    "Tracking Prevention blocked access to storage for https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js.",
+    "Tracking Prevention blocked access to storage for https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js.",
+    "Tracking Prevention blocked access to storage for https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js.",
+    "Tracking Prevention blocked access to storage for https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js.",
+    "Tracking Prevention blocked access to storage for https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js.",
+    "Tracking Prevention blocked access to storage for https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js.",
+    "Tracking Prevention blocked access to storage for https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js.",
+    "Tracking Prevention blocked access to storage for https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js.",
+    "Tracking Prevention blocked access to storage for https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js."
+  ],
+  "shots": [
+    "01-boot-court.png",
+    "02-settle-blocked.png",
+    "03-map-qin-selected.png",
+    "04-court-resolved.png",
+    "05-state-recruited.png",
+    "06-reform-policy.png",
+    "07-settle-preview-s1.png",
+    "08-report-s1.png",
+    "08b-fog-report.png",
+    "09-report-autumn.png",
+    "10-resumed-after-reload.png",
+    "11-narrow-state-panel.png",
+    "12-gameover.png",
+    "13-loadauto.png",
+    "14-gameover-recovered.png"
+  ]
+}

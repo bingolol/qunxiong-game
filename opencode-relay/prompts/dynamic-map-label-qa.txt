@@ -1,0 +1,9 @@
+【群雄动态地图 · 文字资产独立校对】
+
+你是与“设计审美探讨”并行工作的第二个 OpenCode 会话。项目目录是 C:\Users\Administrator\Desktop\qunxiong。用户授权 Codex 拆分任务、居中调度。先读 docs/DESIGN.md、docs/GAMEPLAY_DECISIONS.md、_AGENT_SYNC.md，以及现有 qunxiong-main-ui.design/preview/dynamic-map/ 的 labels.json、labels.candidate.json、QA-STAGE1.md。现有会话正在修改地形、国色和边界渲染；它的输出只能作为只读参考。
+
+你的独占写入范围：qunxiong-main-ui.design/preview/dynamic-map-labels/**，以及 _AGENT_SYNC.md 中你自己的协作登记。不得写 qunxiong-main-ui.design/preview/dynamic-map/**、_seed-tmp/**、生产 game-shell.html、qx-core.js、qx-ui.js、地图源图/掩膜/边界数据或既有舆图图片。若需要生成脚本，放在你的独占目录。不要直接修改另一个会话的文件。
+
+任务：独立制作一套可靠、可移交的文字资产清单。逐项人工目视校对 32 个国家（rid 1..32，北狄和琉球都不可漏）、都城/关隘等地名和东海/南海/印度洋等海域名；每项记录类别、rid（如适用）、原图坐标 bbox、原始文字、可用字形资产路径、字形提取是否完整、与地图邻国及海岸是否重叠。原图黑字压浅色与海域白字压深色要使用不同提取方法；不得靠一个阈值套全部文字。琉球虽写在海上，仍是会易主的动态国家名。城名保留地理实体，‘都’等政治身份应作为独立动态标记或文字变体；不要把身份称谓永久烙入中性底图。国名贴片若无法无残影提取，可提供统一书法风格字体的稳健替代，但须给出可视化对比。
+
+交付：独立目录内的 labels-reviewed.json、可审阅的 32 国及其余标注总览图、难点放大图、逐项验收记录与可复现生成脚本。请对 32 国逐条给出人工 QA 结果，不能只报告脚本 PASS；有遗漏/破碎/颜色鬼影就标 FAIL。使用原图 1536×1024 坐标系并检查标签与 rid 对齐。只提交独立资产，不接入游戏。完成时输出 DYNAMIC_MAP_LABELS_READY，列出文件与尚未通过项，等待 Codex 合并验收。

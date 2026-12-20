@@ -1,0 +1,1325 @@
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body {
+  width:100%; height:100%;
+  width:100dvw; height:100dvh;
+  overflow:hidden;
+}
+body {
+  font-family:"Kaiti SC","STKaiti","KaiTi","FangSong",serif;
+  background:#1a1410; color:#2b2118; overflow:hidden;
+  /* 刘海/圆角屏安全区，避免顶栏与按钮贴边裁切 */
+  padding: env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);
+}
+#app {
+  width:100%; height:100%;
+  max-width:100%; max-height:100%;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+
+/* 卷轴底 */
+.scroll-bg {
+  width:100%; height:100%; position:relative;
+  background:
+    radial-gradient(ellipse at 30% 20%, #f5ead0 0%, #efe2c2 40%, #e6d5ae 100%);
+  overflow:hidden;
+}
+.scroll-bg::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle at 82% 12%, rgba(139,94,32,.10) 0 60px, transparent 120px),
+    radial-gradient(circle at 12% 78%, rgba(139,94,32,.09) 0 50px, transparent 110px),
+    radial-gradient(circle at 60% 90%, rgba(90,60,20,.07) 0 40px, transparent 90px),
+    repeating-linear-gradient(35deg, transparent 0 7px, rgba(120,90,40,.028) 7px 8px),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(120,90,40,.03) 3px 4px);
+}
+.scroll-bg::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  box-shadow: inset 0 0 120px rgba(60,40,10,.35);
+}
+
+/* 通用 */
+.screen { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; z-index:2; }
+/* v187b：新政屏专类——内容可整体滚动、顶端对齐，常效清单再长也不把卡片挤出屏外 */
+.screen.tech-screen { justify-content:flex-start; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; }
+.screen.tech-screen > * { flex:0 0 auto; }
+/* v188：新政页单滚动——树盒不再内设滚动（嵌套滚动在移动端/旋转屏回弹、滑不到底），整页一滚到底 */
+.screen.tech-screen .tree-box { max-height:none; overflow:visible; padding-right:0; }
+.screen.tech-screen { padding-bottom:40px; }
+/* 头部紧凑化：标题、引语、法度折条、寻枝钮一行行省出来，把屏幕还给科技树 */
+.tech-title { font-size:24px !important; margin:2px 0 4px; letter-spacing:.14em; }
+.tech-sub { color:#6b4f2a; margin:2px 0 4px; font-size:13.5px; }
+.tech-fold { margin-bottom:3px; }
+.tech-fold > summary { font-size:12.5px; }
+.tech-jumps { display:flex; flex-wrap:wrap; gap:5px; justify-content:center; margin-bottom:5px; }
+.tech-jumps .btn.small { padding:3px 10px; font-size:13px; }
+/* v188⑤ 分页签：选中一枝，底线上卷、墨色加深 */
+.tech-tabs .tech-tab.on { background:#3a2410; color:#e8d9b8; border-color:#3a2410; }
+/* 矮屏（横握手机）：再压一头——标题缩、行距紧，寻枝钮变小 */
+@media (max-height:640px){
+  .screen.tech-screen { padding:8px 12px 40px; }
+  .tech-title { font-size:18px !important; margin:0 0 2px; }
+  .tech-sub { font-size:12px; margin:0 0 2px; }
+  .tech-fold > summary { font-size:11.5px; }
+  .tech-jumps .btn.small { padding:2px 8px; font-size:12px; }
+  .tb-head { font-size:16px; margin-bottom:4px; }
+  .tnode { padding:8px 6px; }
+  .tn-desc { font-size:12px; line-height:1.55; margin:4px 0; }
+}
+/* 触屏大按钮：节点即按钮，行高撑足 44px 点按区，指尖不再点空 */
+@media (max-width:720px){
+  .tb-lvlrow .tnode { min-height:52px; padding:12px 10px; }
+  .tech-jumps .btn.small { padding:6px 12px; font-size:14px; }
+}
+details.buff-fold > .fold-body { max-height:24vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+h1.title {
+  font-size:clamp(42px,9vw,90px); letter-spacing:.18em; color:#3a2410;
+  text-shadow:0 2px 0 rgba(255,255,255,.4), 0 4px 12px rgba(60,40,10,.3);
+  writing-mode:horizontal-tb;
+}
+.subtitle { margin-top:14px; font-size:clamp(15px,3vw,22px); color:#6b4f2a; letter-spacing:.4em; }
+.btn {
+  display:block; margin:12px auto; padding:12px 34px; min-width:220px;
+  background:linear-gradient(180deg,#6b3a1a,#4a2510); color:#f5e6c8;
+  border:1px solid #2b1608; border-radius:4px; font-size:18px; cursor:pointer;
+  font-family:inherit; letter-spacing:.2em; box-shadow:0 3px 8px rgba(0,0,0,.3);
+  transition:transform .1s;
+}
+.btn:active { transform:scale(.97); }
+.btn.ghost { background:transparent; color:#5a3a1a; border:1px solid #8a6a3a; box-shadow:none; }
+.btn.small { min-width:0; padding:8px 18px; font-size:15px; display:inline-block; margin:6px; }
+
+.story-box {
+  max-width:640px; width:92%; max-height:70vh; overflow-y:auto;
+  background:#faf3e1; border:1px solid #b09468; border-radius:6px;   /* 实底：半透明叠渐变，滚动时每帧重混——弱机必卡 */
+  padding:26px 30px; font-size:18px; line-height:2; box-shadow:0 6px 24px rgba(50,30,5,.25);
+}
+.story-box p { margin-bottom:14px; text-indent:2em; }
+.story-box .red { color:#8a1f1f; font-weight:bold; }
+
+/* 天赋卡 */
+.talent-row { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:18px 0; }
+.talent-card {
+  width:170px; padding:16px 12px; border-radius:6px; text-align:center;
+  background:#fdf6e2; border:2px solid #b09468; box-shadow:0 4px 14px rgba(50,30,5,.2);
+}
+.talent-card .grade { font-size:14px; letter-spacing:.3em; margin-bottom:8px; }
+.talent-card .name { font-size:19px; font-weight:bold; margin-bottom:8px; }
+.talent-card .desc { font-size:13px; line-height:1.7; color:#5a4526; }
+.g-tian { border-color:#c9a227; box-shadow:0 0 18px rgba(201,162,39,.5); }
+.g-tian .grade { color:#a07d10; }
+.g-di { border-color:#7a4dbb; } .g-di .grade { color:#7a4dbb; }
+.g-xuan { border-color:#3a6ea5; } .g-xuan .grade { color:#3a6ea5; }
+.g-huang { border-color:#8a8a6a; } .g-huang .grade { color:#8a8a6a; }
+
+/* 主界面布局 */
+.main { position:absolute; inset:0; display:flex; flex-direction:column; z-index:2; }
+.topbar {
+  display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center;
+  padding:8px 14px; background:linear-gradient(180deg, rgba(60,40,15,.92), rgba(45,30,10,.92));
+  color:#f0dfb8; font-size:14px; flex-shrink:0;
+}
+.topbar .stat b { color:#ffd97a; font-weight:normal; }
+.topbar .spacer { flex:1; }
+.topbar .nav { cursor:pointer; padding:4px 12px; border:1px solid #8a6a3a; border-radius:3px; }
+.topbar .nav:active { background:rgba(255,220,140,.15); }
+.mid { flex:1; display:flex; min-height:0; }
+.map-wrap { flex:1; position:relative; min-width:0; }
+.map-wrap svg { width:100%; height:100%; display:block; }
+.region { cursor:pointer; transition:filter .15s; }
+.region:hover { filter:brightness(1.12); }
+.r-label { pointer-events:none; font-family:inherit; }
+.side {
+  width:230px; flex-shrink:0; border-left:2px solid #b09468;
+  background:#f8efdb; padding:10px; overflow-y:auto; font-size:14px; /* 实底：半透明叠多层渐变会逐帧重混，弱机滚动卡 */
+}
+.side h3 { font-size:15px; border-bottom:1px solid #b09468; padding-bottom:4px; margin:10px 0 6px; letter-spacing:.2em; }
+.favor-line { margin:4px 0; }
+.favor-bar { height:8px; background:#d8c8a0; border-radius:3px; overflow:hidden; margin-top:2px; }
+.favor-bar i { display:block; height:100%; background:linear-gradient(90deg,#8a5a20,#c9963a); }
+
+/* 弹层：遮罩本身可滚——flex 居中会把超高内容裁死且滑不动（大朝会/奏疏长文不再小窗硬挤） */
+.modal-mask {
+  position:fixed; inset:0; z-index:50;
+  overflow-x:hidden; overflow-y:auto;
+  -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+  touch-action:pan-y;
+  padding:max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+  background:rgba(20,12,4,.6);
+}
+.modal-mask > .modal { margin:0 auto; max-height:none; }
+.modal {
+  max-width:660px; width:100%;
+  overflow:visible;
+  background:#f7edd4; border:2px solid #8a6a3a; border-radius:8px; padding:22px 24px;
+  box-shadow:0 10px 40px rgba(0,0,0,.5); font-size:16px; line-height:1.9;
+}
+.modal h2 { font-size:20px; letter-spacing:.15em; margin-bottom:12px; color:#4a2c10; border-bottom:1px solid #b09468; padding-bottom:8px; }
+/* v225 事件插画横幅：大事有画——弹窗顶部一幅水墨，画随事出 */
+.illu-banner { margin:-22px -24px 12px; height:160px; background-size:cover; background-position:center 32%; border-bottom:2px solid #8a6a3a; border-radius:6px 6px 0 0; position:relative; }
+.illu-banner::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(247,237,212,0) 55%, rgba(247,237,212,.55)); border-radius:6px 6px 0 0; }
+@media (max-width:520px){ .illu-banner { height:110px; } }
+/* 奏折内插画：军报、灾报、朝仪皆有画 */
+.illu-banner.in-mem { margin:-24px -28px 12px; height:130px; border-radius:0 6px 0 0; }
+.illu-banner.in-mem::after { border-radius:0 6px 0 0; }
+/* v226b 页首横幅：结局图鉴等页安置旧主界面图 */
+.page-banner { width:100%; box-sizing:border-box; height:180px; background-size:cover; background-position:center 30%; border:2px solid #8a6a3a; border-radius:8px; margin-bottom:10px; box-shadow:inset 0 -46px 60px rgba(60,40,10,.28); }
+@media (max-width:520px){ .page-banner { height:120px; } }
+/* v226b 结局图鉴满版：旧主界面图铺满 + 金漆暗卡 */
+.endings-bg { position:absolute; inset:0; background:url('assets/title_bg.webp?v=226') center/cover no-repeat; }
+.endings-dark .ed-sub { color:#e8d3a8; margin:6px 0; text-shadow:0 1px 6px rgba(0,0,0,.65); }
+.endings-dark .ed-sub b { font-size:22px; color:#f5c96a; }
+.endings-dark .endings-box { max-height:62vh; }
+.endings-dark .ending-card { background:rgba(28,18,8,.66); border:1px solid #a8863f; border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,.35); }
+.endings-dark .ec-name { color:#e6c789; }
+.endings-dark .ending-card:not(.locked) .ec-name { color:#f5c96a; }
+.endings-dark .ec-seal { display:inline-block; margin-left:10px; padding:0 7px; font-size:12px; letter-spacing:.15em; color:#e8846a; border:1.5px solid #b03a2a; border-radius:4px; transform:rotate(-4deg); vertical-align:2px; }
+.endings-dark .ec-verse { color:#d8c4a0; }
+.endings-dark .ec-hint span { color:#9ab87a; }
+.endings-dark .ending-card.locked { opacity:.5; filter:grayscale(.7); }
+/* ===== v226c 满版暗金·整屏菜单页通用（天赋树/人物志/人物详情） ===== */
+.ux-bg { position:absolute; inset:0; background:url('assets/title_bg.webp?v=226') center/cover no-repeat; }
+.ux-dark .ux-sub { color:#e8d3a8; margin:6px 0; text-shadow:0 1px 6px rgba(0,0,0,.65); }
+.ux-dark .ux-sub b { color:#f5c96a; font-size:20px; }
+.ux-dark .red { color:#e8846a !important; }
+.ux-dark .panel { background:rgba(28,18,8,.66); border:1px solid #a8863f; border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,.35); }
+.ux-dark .ptitle { color:#f5c96a; text-shadow:0 2px 10px rgba(0,0,0,.7); }
+/* 天赋树 */
+.ux-dark .tb-head { color:#f5c96a; border-bottom-color:#a8863f; }
+.ux-dark .tb-desc { color:#c9b58a; }
+.ux-dark .tnode { background:rgba(28,18,8,.66); border-color:#a8863f; }
+.ux-dark .tnode .tn-name { color:#e8d3a8; }
+.ux-dark .tnode .tn-desc { color:#c9b58a; }
+.ux-dark .tnode .tn-cost { color:#9a8a68; }
+.ux-dark .tnode.owned { background:linear-gradient(160deg, rgba(140,102,36,.88), rgba(96,68,22,.9)); border-color:#d9b45a; }
+.ux-dark .tnode.owned .tn-name { color:#f5c96a; }
+.ux-dark .tnode.owned .tn-cost { color:#f0d9a0; }
+.ux-dark .tnode.can { border-color:#e8846a; box-shadow:0 0 12px rgba(232,132,106,.3); }
+.ux-dark .tnode.can .tn-cost { color:#e8846a; }
+.ux-dark .tnode.can:hover { background:rgba(60,40,14,.85); }
+.ux-dark .tnode.lock { opacity:.5; filter:grayscale(.6); }
+/* 人物志 */
+.ux-dark .fig-sub { color:#e8d3a8; text-shadow:0 1px 6px rgba(0,0,0,.65); }
+.ux-dark .fig-sub b { color:#f5c96a; }
+.ux-dark .fig-tab { background:rgba(28,18,8,.66); color:#d8c4a0; border-color:#a8863f; }
+.ux-dark .fig-tab.on { background:#7a3a20; color:#f5e6c8; border-color:#a05a30; }
+.ux-dark .fig-card { background:rgba(28,18,8,.66); border-color:#a8863f; }
+.ux-dark .fig-card:hover { box-shadow:0 2px 12px rgba(0,0,0,.55); border-color:#d9b45a; }
+.ux-dark .fig-name { color:#f0dcae; }
+.ux-dark .fig-title { color:#b09a70; }
+.ux-dark .fig-portrait { border-color:#a8863f; }
+.ux-dark .fig-big { border-color:#a8863f; }
+.ux-dark .fig-dname { color:#f5c96a; }
+.ux-dark .fig-dyears { color:#b09a70; }
+.ux-dark .fig-dtag { color:#e8b09a; }
+.ux-dark .fig-dbio { color:#dcc9a2; }
+.ux-dark .bio-head { color:#e8846a; }
+.ux-dark .fig-ingame { background:rgba(60,40,14,.7); color:#d8c4a0; border-left-color:#c9a86a; }
+.ux-dark .fig-ingame.dead { border-left-color:#777; color:#999; }
+.modal .report { background:rgba(255,252,240,.8); border-left:4px solid #8a5a20; padding:10px 14px; margin:10px 0; font-size:15px; }
+.modal .report .who { font-weight:bold; color:#6b3a1a; }
+/* 季末结算：钱粮总览置顶 */
+.finTop { border:1px solid #b08a3a; background:linear-gradient(180deg,rgba(176,138,58,.12),rgba(176,138,58,.04)); border-radius:6px; padding:6px 8px 2px; margin-bottom:6px; }
+.finTopT { font-size:13px; letter-spacing:.25em; color:#7a5416; font-weight:bold; text-align:center; padding:2px 0 4px; }
+.finTop .report.fin { margin:6px 0; border-left-color:#b08a3a; background:rgba(255,250,235,.9); }
+/* 深色侧栏组件复用于浅色弹窗时的对比度修正 */
+.modal .pp-table td { color:#5a4420; border-bottom:1px dashed rgba(107,83,48,.3); }
+.modal .pp-table td:last-child { color:#6b3a1a; font-weight:bold; }
+.fin-table { width:100%; border-collapse:collapse; margin:6px 0 10px; font-size:14px; }
+.fin-table th { color:#8a5a20; font-weight:bold; border-bottom:1px solid #b09468; padding:4px 6px; text-align:center; letter-spacing:.1em; }
+.fin-table td { text-align:center; padding:4px 6px; }
+.fin-table td:first-child { text-align:left; color:#5a4420; }
+.fin-table td.warn { color:#b03020; }
+.modal .pp-table .warn { color:#b03020; }
+.modal .pp-sec { color:#8a5a20; border-left-color:#a06a2a; }
+.modal .pp-desc { color:#6b5330; }
+.choice-btn {
+  display:block; width:100%; text-align:left; margin:8px 0; padding:12px 14px;
+  min-height:44px; box-sizing:border-box;
+  background:#fdf6e2; border:1px solid #a8894f; border-radius:5px; cursor:pointer;
+  font-family:inherit; font-size:16px; line-height:1.6;
+}
+.choice-btn:hover { background:#f3e5c0; }
+.choice-btn .hint { display:block; font-size:13px; color:#8a6a4a; margin-top:4px; }
+
+/* 官员卡 */
+.official-item { border:1px solid #b09468; border-radius:5px; padding:10px 12px; margin:8px 0; background:#fdf6e2; cursor:pointer; }
+.official-item .o-head { display:flex; justify-content:space-between; font-size:15px; }
+.official-item .o-tag { font-size:12px; color:#7a5c30; margin-top:3px; }
+.bio { background:rgba(230,215,175,.5); border-radius:4px; padding:10px 12px; margin:10px 0; font-size:14px; line-height:1.8; }
+.bio .bio-title { color:#8a1f1f; font-weight:bold; font-size:13px; letter-spacing:.2em; margin-bottom:4px; }
+
+.tip { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:rgba(40,26,8,.92); color:#f0dfb8; padding:10px 22px; border-radius:20px; font-size:15px; z-index:80; max-width:88%; text-align:center; pointer-events:none; }
+.warn { color:#c0392b; font-weight:bold; }
+
+@media (max-width:720px) {
+  .side { display:none; }
+  .btn { min-width:180px; font-size:16px; }
+}
+
+/* ===== v0.3 新增 ===== */
+.title-bg { position:absolute; inset:0; background:url('assets/keyart-sunset.webp?v=225') center/cover no-repeat; }
+.title-shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,12,4,.25), rgba(20,12,4,.45) 70%, rgba(20,12,4,.6)); }
+.title-screen { justify-content:flex-end; align-items:flex-start; padding:0 0 12vh 8vw; overflow-y:auto; }
+.title-block { max-height:100%; overflow-y:auto; scrollbar-width:thin; padding-right:6px; }
+.title.light { color:#f5e6c8; text-shadow:0 2px 12px rgba(0,0,0,.7); }
+.subtitle.light { color:#e8d0a0; text-shadow:0 1px 8px rgba(0,0,0,.7); }
+.title-menu { margin-top:34px; }
+/* v226c 主菜单重排：开局三路一排为主，功能诸项双列成格（存档类聚拢），满版之上免长滚 */
+.tm-main { display:flex; flex-direction:column; gap:4px; }
+.tm-main .btn { min-width:230px; }
+.tm-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; margin-top:14px; max-width:480px; }
+.tm-grid .btn { min-width:0; width:100%; margin:0; padding:6px 6px; font-size:14px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:1px 4px; }
+@media (orientation:landscape) and (max-height:560px){
+  .title-menu { display:block; }
+  .tm-main { flex-direction:row; flex-wrap:wrap; gap:4px 10px; }
+  .tm-main .btn { min-width:180px; }
+  .tm-grid { margin-top:8px; }
+}
+@media (max-width:520px){
+  .tm-main .btn { min-width:0; width:100%; }
+  .tm-grid { max-width:none; }
+}
+/* 矮横屏/折叠屏：菜单超矮则双列排布，主按钮永不被挤出屏 */
+@media (orientation:landscape) and (max-height:560px) {
+  .title-screen { padding-bottom:3vh; }
+  h1.title { font-size:clamp(28px,6vh,44px); }
+  .title-menu { margin-top:10px; }
+  .title-menu .btn { min-width:180px; padding:6px 16px; font-size:14px; margin:2px 0; }
+  .tm-grid .btn { min-width:0; padding:5px 8px; margin:0; }
+}
+body.fake-land .title-menu { max-height:calc(100vw - 150px); overflow-y:auto; }
+
+/* v193 难度择鼎页：矮横屏/假横屏四卡双列同屏免滚动——
+   此前 story-box 作 flex 子项被压成两卡半自滚，第四卡（铁案）玩家根本看不见。
+   v193b：grid 改 flex（X5 老内核 grid 行高 stretch 有 bug，系统大字体下文字溢出卡框，真机在案）；
+   页面整屏可滚兜底（系统特大字体时下滑即得）；标题选择器提级，压过 max-height:480 的 h1.title 34px */
+@media (orientation:landscape) and (max-height:560px) {
+  .screen h1.diff-title { font-size:24px !important; margin:2px 0 6px; letter-spacing:.14em; }
+  .screen.diff-screen { justify-content:flex-start; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .diff-grid { display:flex; flex-wrap:wrap; gap:7px; padding:12px 16px; line-height:1.6; }
+  .diff-grid .choice-btn { flex:1 1 44%; margin:0; padding:7px 12px; font-size:14px; }
+  .diff-grid .choice-btn .hint { font-size:11.5px; line-height:1.45; margin-top:2px; }
+  .diff-foot { margin-top:6px !important; }
+  .diff-foot > div { font-size:11px !important; line-height:1.5; }
+}
+body.fake-land .screen h1.diff-title { font-size:24px !important; margin:2px 0 6px; }
+body.fake-land .diff-grid { display:flex; flex-wrap:wrap; gap:7px; padding:12px 16px; line-height:1.6; max-height:none; }
+body.fake-land .diff-grid .choice-btn { flex:1 1 44%; margin:0; padding:7px 12px; font-size:14px; }
+body.fake-land .diff-grid .choice-btn .hint { font-size:11.5px; line-height:1.45; margin-top:2px; }
+.light-btn { background:linear-gradient(180deg,#7a4a22,#542c12); border-color:#3a1e0a; }
+.light-ghost { background:rgba(30,18,6,.4); color:#f0dfb8; border:1px solid #c9a86a; box-shadow:none; }
+.title-foot { position:absolute; right:16px; bottom:12px; font-size:12px; color:rgba(240,220,180,.6); }
+
+/* 舆图 */
+.map-wrap { background:#cbb486; overflow:hidden; min-height:220px; }
+.map-fallback { background:#cbb486; }
+
+/* v73 安全框：手机优先——细金线裱框，地图铺满，去掉厚褐空边 */
+.map-wrap { display:flex; flex-direction:column; }
+.map-safe-frame {
+  position:relative; flex:1; min-height:0; margin:3px 4px 16px 4px;
+  border-radius:3px; z-index:1;
+  background: linear-gradient(160deg, #4a3218 0%, #2c1a0c 55%, #1e1208 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(232,200,120,.55),
+    0 2px 10px rgba(10,6,2,.4);
+}
+.map-safe-frame::before,
+.map-safe-frame::after {
+  content:""; position:absolute; width:14px; height:14px; pointer-events:none; z-index:3;
+  border:1.5px solid rgba(232,200,120,.55); border-radius:1px;
+}
+.map-safe-frame::before { left:4px; top:4px; border-right:none; border-bottom:none; }
+.map-safe-frame::after { right:4px; bottom:4px; border-left:none; border-top:none; }
+.map-safe-matte {
+  position:absolute; inset:3px; z-index:1;
+  /* v195：褐底改海色——缩到底/宽屏档全图入框时，四边余幅是「海」不是坏图黑洞 */
+  background:#8a978d;
+  box-shadow: inset 0 0 0 1px rgba(232,200,120,.22);
+  overflow:hidden;
+  border-radius:1px;
+  /* v197：触控动作封堵下贯到 HTML 壳——老 X5 对 SVG 元素上的 touch-action 时灵时不灵，
+     壳层不认浏览器即不把图上拖拽当页面滚动（玩家：竖屏滑图，下面天下大势跟着滚） */
+  touch-action:none;
+}
+.map-safe-matte .asia-svg { position:absolute; inset:0; width:100%; height:100%; display:block; background:transparent; }
+/* v175：缩放平移壳——GPU 合成层。变换作用在此壳上，SVG 内容拖动时零重绘（X5/老 WebView 救命条） */
+/* v192：壳与图皆显式宽高——个别内核 inset 百分链断裂致 svg 塌成细带，显式尺寸+绝对定位双保险 */
+.map-zoom-shell { position:absolute; inset:0; width:100%; height:100%; transform-origin:0 0; will-change:transform; touch-action:none; }
+/* 底图勿加 CSS 滤镜：全屏位图挂 saturate/contrast，每一帧重绘都要对整张 1536×1024 位图重算滤镜，
+   旋转画布（伪横屏）下更是帧帧全页合成——低端机卡顿的一大根源。3% 的饱和人眼无感，直接去掉。 */
+.map-safe-matte .asia-svg .map-bg-img { }
+.map-wrap > .map-views,
+.map-wrap > .map-tip { z-index:5; }
+.btn.recruit-btn.is-locked { opacity:.72; filter:saturate(.7); }
+.worldmap { width:100%; height:100%; object-fit:cover; opacity:.96; user-select:none; }
+.hotspot { position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; cursor:pointer; z-index:5; }
+.hotspot i { width:12px; height:12px; border-radius:50%; background:#c03020; border:2px solid #f5e6c8; box-shadow:0 0 0 3px rgba(192,48,32,.35); animation:pulse 2s infinite; }
+.hotspot.big i { width:16px; height:16px; background:#8a1f1f; }
+.hotspot span { margin-top:3px; font-size:13px; color:#fdf0d0; background:rgba(30,18,6,.72); padding:1px 8px; border-radius:3px; border:1px solid rgba(200,160,90,.5); white-space:nowrap; }
+.hotspot.big span { font-size:16px; font-weight:bold; border-color:#c9a227; color:#ffe9a8; }
+.hotspot:hover span { background:rgba(90,40,10,.9); }
+@keyframes pulse { 0%{box-shadow:0 0 0 3px rgba(192,48,32,.4);} 50%{box-shadow:0 0 0 7px rgba(192,48,32,.12);} 100%{box-shadow:0 0 0 3px rgba(192,48,32,.4);} }
+
+/* 奏疏 */
+/* 奏疏：单层滚动（奏疏本体），勿在 m-body 再套 overflow（双层滚动必卡）；
+   本体限高一屏——开卷即全幅入屏，长出部分奏疏内滚，比例不失 */
+.modal.memorial-modal { background:transparent; border:none; box-shadow:none; max-width:720px; padding:0;
+  max-height:calc(100dvh - 24px); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+body.fake-land .modal.memorial-modal { max-height:calc(100vw - 24px); }   /* 旋转盒内纵轴=物理 vw */
+body.fake-port .modal.memorial-modal { max-height:calc(100vw - 24px); }
+.memorial { display:flex; filter:none; align-items:stretch; }
+.m-tag {
+  writing-mode:vertical-rl; letter-spacing:.35em; padding:26px 12px;
+  background:linear-gradient(180deg,#f2e2ba,#e8d3a2); color:#5a3a14;
+  border-radius:6px 0 0 6px; border:1px solid #b09468; border-right:none;
+  font-size:20px; font-weight:bold; flex-shrink:0;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.m-body {
+  flex:1; min-width:0; background:linear-gradient(180deg,#faf2dd,#f3e6c6);
+  border:1px solid #b09468; border-radius:0 6px 6px 0; padding:24px 28px;
+  overflow:visible; max-height:none;
+  box-shadow:0 8px 28px rgba(0,0,0,.4);
+}
+.m-body h2 { font-size:21px; color:#4a2c10; border-bottom:1px solid #c9b083; padding-bottom:8px; margin-bottom:12px; letter-spacing:.08em; }
+.m-intro { margin:10px 0; color:#4a3a20; }
+.m-progress { font-size:12px; color:#9a7c4c; text-align:right; margin:6px 0 2px; }
+.report.urgent { border-left-color:#a02818; background:rgba(190,60,40,.08); }
+.acct { width:100%; border-collapse:collapse; font-size:15px; margin:10px 0; }
+.acct th { background:#e8d8ae; padding:8px; border:1px solid #c9b083; letter-spacing:.1em; }
+.acct td { padding:7px 10px; border:1px solid #d8c8a0; }
+.acct .num { text-align:right; font-variant-numeric:tabular-nums; }
+.acct .total td { background:#f0e2bc; font-weight:bold; }
+.vaults { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:8px 0 12px; }
+.vault { background:#f5edd6; border:1px solid #c9b083; border-radius:6px; padding:10px 12px; box-shadow:inset 0 0 14px rgba(160,120,60,.12); }
+.vault-name { font-size:14px; color:#8a5a20; letter-spacing:.12em; font-weight:bold; }
+.vault-num { font-size:22px; color:#6b3a1a; font-weight:bold; margin:4px 0 6px; font-variant-numeric:tabular-nums; }
+.vault-note { font-size:12px; color:#7a6248; line-height:1.55; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:10px; margin:10px 0; }   /* v243b：同 force-grid——窄屏自动换列 */
+/* 盖棺定论 */
+.posthumous { margin:12px 0; padding:12px 14px; background:linear-gradient(160deg,#2e2015,#3d2a18); border:1px solid #8a6a3a; border-radius:6px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,.35), inset 0 0 20px rgba(0,0,0,.3); }
+.ph-title { font-size:11px; letter-spacing:.5em; color:#a8854f; text-indent:.5em; margin-bottom:6px; }
+.ph-name { font-size:19px; color:#f0d9a0; letter-spacing:.06em; font-weight:bold; text-shadow:0 1px 2px rgba(0,0,0,.5); }
+.ph-verdict { font-size:12.5px; color:#c9b083; margin-top:6px; line-height:1.6; }
+.ph-score { font-size:13px; color:#e8c887; margin-top:6px; } .ph-score b { font-size:18px; color:#ffd97a; }
+
+/* 官员卡片 */
+.wide-modal { max-width:820px; }
+.official-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+.official-card { background:#fdf6e2; border:1px solid #b09468; border-radius:6px; padding:12px 8px; text-align:center; cursor:pointer; transition:transform .12s; }
+.official-card:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(60,40,10,.25); }
+.o-portrait {
+  width:64px; height:64px; margin:0 auto 8px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; font-size:28px; color:#f5e6c8;
+  background:radial-gradient(circle at 35% 30%, #8a5a30, #4a2c10); border:2px solid #b09468;
+  position:relative; overflow:hidden;
+}
+.o-portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 12%; }
+.o-big { width:132px; height:176px; margin:4px auto 12px; border:2px solid #b09468; border-radius:4px;
+  overflow:hidden; box-shadow:0 4px 12px rgba(60,40,10,.3); background:#efe6cc; }
+.o-big img { width:100%; height:100%; object-fit:cover; object-position:center 10%; }
+.o-portrait.martyr { background:radial-gradient(circle at 35% 30%, #7a2c22, #3a100c); }
+.o-portrait.eunuch { background:radial-gradient(circle at 35% 30%, #4a5a7a, #1c2638); }
+.o-name { font-size:17px; font-weight:bold; }
+.o-tag { font-size:12px; color:#7a5c30; margin-top:2px; }
+.official-card.dead { opacity:.75; }
+.official-card.dead img { filter:grayscale(1) brightness(.72); }
+.official-card.dead .o-name { color:#7a6a50; }
+.martyr-tag { color:#8a1f1f; font-weight:bold; letter-spacing:.2em; }
+.jail-tag { color:#5a4a70; font-weight:bold; letter-spacing:.2em; }
+.dead-big img { filter:grayscale(1) brightness(.72); }
+
+/* 天赋树 */
+.title-points { margin-top:10px; color:#d9c08a; font-size:13px; letter-spacing:.15em; }
+.tree-box { max-height:60vh; overflow-y:auto; margin-top:8px; padding-right:4px;
+  -webkit-overflow-scrolling:touch; touch-action:pan-y;
+  width:100%; max-width:1240px; box-sizing:border-box;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:4px 14px; align-items:start; }
+.tree-branch { margin-bottom:14px; min-width:0; }
+.tb-head { font-size:19px; font-weight:bold; color:#5a3a15; border-bottom:1px solid #c9b083; padding-bottom:3px; margin-bottom:7px; }
+.tb-head.tb-flash { animation: tbFlash .9s ease-in-out 2; border-radius:4px; }
+@keyframes tbFlash { 0%,100% { background:transparent; } 50% { background:#f3dfa0; box-shadow:0 0 0 3px #e3c878; } }
+.tb-desc { font-size:12px; color:#8a6a3a; font-weight:normal; margin-left:10px; }
+.tb-nodes { display:block; }
+.tnode { flex:1; border:1.5px solid #c9b083; border-radius:6px; padding:10px 8px; text-align:center; background:rgba(255,250,235,.6); }
+.tn-name { font-size:17px; font-weight:bold; }
+.tn-desc { font-size:13px; color:#5f4626; margin:6px 0; line-height:1.7; }
+.tn-cost { font-size:13px; color:#8a6a3a; }
+.tnode.owned { background:linear-gradient(160deg,#e8d5a8,#d9c08a); border-color:#a8813f; }
+.tnode.can { cursor:pointer; border-color:#8a1f1f; box-shadow:0 0 10px rgba(138,31,31,.22); }
+.tnode.can .tn-cost { color:#8a1f1f; font-weight:bold; }
+.tnode.can:hover { background:#f5e6c8; }
+.tnode.lock { opacity:.55; }
+
+/* 行省操作 */
+.pp-opcost { font-size:11px; color:#9a7c4a; text-align:center; margin-top:4px; }
+.troop-token { pointer-events:none; }
+.troop-token circle { fill:#8a1f1f; stroke:#f5e6c8; stroke-width:1.4; }
+.troop-token text { fill:#f5e6c8; font-size:7.5px; font-weight:bold; font-family:var(--font,'KaiTi',serif); }
+.prov-flash { animation:provFlash .9s ease; }
+@keyframes provFlash { 0%{filter:brightness(1);} 40%{filter:brightness(1.6);} 100%{filter:brightness(1);} }
+
+/* 泰西闻见报 */
+.report .texi, .texi { display:block; color:#274a6b; background:linear-gradient(90deg,rgba(39,74,107,.09),transparent 70%); border-left:2px solid #274a6b; padding:3px 6px; margin:5px 0; font-size:13px; }
+
+.era { letter-spacing:.1em; }
+
+/* ===== v0.4 亚洲舆图 ===== */
+.asia-svg { width:100%; height:100%; display:block; }
+.asia-svg.map-painted .map-bg-img { pointer-events:none; }
+.asia-svg #mapHitHighlight { pointer-events:none; }
+.asia-svg.map-painted .map-hot { fill-opacity:0; stroke:transparent; stroke-width:1.5; cursor:pointer; transition:fill-opacity .12s, stroke .12s, filter .12s; }
+.asia-svg.map-painted .map-hot:hover { fill:#c9a050; fill-opacity:.28; stroke:#a87830; stroke-opacity:.85; filter:none; }
+.asia-svg.map-painted .map-hot.sel { fill:#3a1608; fill-opacity:.38; stroke:#6a1810; stroke-width:2.2; stroke-opacity:.9; filter:none; }
+.asia-svg.map-painted .map-hot.heat { fill-opacity:.55; }
+.asia-svg.map-painted .map-hot.heat:hover { fill-opacity:.72; }
+.asia-svg.map-painted .map-hot.ming-dom { fill-opacity:.45; }
+.asia-svg.map-painted .foreign-path.ming-dom { fill-opacity:.5; }
+.asia-path { fill-opacity:.55; stroke:#4a3a1a; stroke-width:1.2; cursor:pointer; transition:fill-opacity .15s; }
+.asia-path:hover { fill-opacity:.8; }
+.prov-path { fill-opacity:.5; stroke:#5a2c14; stroke-width:1; cursor:pointer; transition:fill-opacity .15s; }
+.prov-path:hover { fill-opacity:.75; }
+/* v184：灾情红省不再无限闪烁——provblink 住在主 SVG 里，X5/老 WebView 每一帧逼全图重光栅，
+   手机上表现为「一直闪黑/闪屏」。改静态醒目描边，告警之意不减，主图彻底无无限动画。 */
+.prov-path.prov-warn { fill-opacity:.62; stroke:#8a1f14; stroke-width:1.4; stroke-opacity:.9; }
+.map-label { font-size:13px; fill:#3a2a10; text-anchor:middle; pointer-events:none; paint-order:stroke; stroke:#e8d7ae; stroke-width:3px; font-weight:bold; }
+.map-label.big-label { font-size:22px; fill:#6a1808; }
+.map-label.prov-label { font-size:10px; font-weight:normal; }
+.map-note { font-size:11px; fill:#6a5426; text-anchor:end; }
+.map-tip {
+  position:absolute; left:12px; bottom:10px; font-size:12px; color:#f0dfb8;
+  background:rgba(30,18,6,.7); padding:4px 12px; border-radius:3px; pointer-events:none;
+}
+
+/* ===== v0.7 水墨舆图 ===== */
+.river { fill:none; stroke:#8aa5b0; stroke-width:.7; opacity:.8; }
+.ridge { fill:none; stroke:#6a5a38; stroke-width:.55; opacity:.7; }
+.mtn-label { font-size:5px; fill:#7a6a45; text-anchor:middle; paint-order:stroke; stroke:#e8d7ae; stroke-width:1.5px; }
+.elabel { font-size:7px; fill:#8a6a3a; font-style:italic; }
+.wall { fill:none; stroke:#8a5a30; stroke-width:1; stroke-dasharray:3 2; opacity:.75; }
+/* 天下兵马卡 */
+.force-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:8px; margin:6px 0; }   /* v243b：自动换列——窄屏横握不再两列硬挤、右卡溢出被裁（谢道长「界面突出」之诉，在案） */
+.force-card { background:#f7efdb; border:1px solid #c9b083; border-radius:6px; padding:8px 10px; margin:6px 0; min-width:0; }
+.force-grid .force-card { margin:0; }
+.force-card.rebel { border-color:#b05040; background:#f9e9e0; }
+.force-card.enemy { border-color:#7a5f9a; background:#efe6f2; }
+.fc-head { font-weight:bold; color:#5a3a20; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; }   /* v243b：长头衔可折行，不再顶破窄列 */
+.fc-men { color:#8a1f1f; font-size:13px; }
+.fc-row { font-size:12px; color:#6b5330; display:flex; align-items:center; gap:6px; margin-top:3px; }
+.fc-row b { min-width:22px; text-align:right; }
+.fc-k { color:#5a3a20; flex-shrink:0; white-space:nowrap; }   /* v243b：flex行内标签不许竖排挤碎 */
+.fc-note { font-size:11px; color:#8a6a3a; margin-top:4px; line-height:1.5; }
+.force-bar { flex:1; height:7px; background:#e0d0a8; border-radius:4px; overflow:hidden; }
+.force-bar i { display:block; height:100%; background:linear-gradient(90deg,#b0722a,#d8a24a); }
+.rebel .force-bar i { background:linear-gradient(90deg,#a03828,#c06048); }
+.enemy .force-bar i { background:linear-gradient(90deg,#5c4470,#8a6aa0); }
+.lost-label { fill:#4a2a55; font-style:italic; }
+.asia-svg { touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; }
+.asia-svg * { user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.asia-svg:active { cursor:grabbing; }
+.foreign-path { fill-opacity:.48; stroke:#7a6a40; stroke-width:.45; stroke-opacity:.55; cursor:pointer; transition:fill-opacity .15s; }
+.foreign-path.ming-dom { fill-opacity:.72; } /* 新附/藩属：近于行省色感 */
+.foreign-path:hover { fill-opacity:.55; }
+.foreign-path.ming-dom:hover { fill-opacity:.85; }
+.foreign-path.sel { fill-opacity:.65; stroke:#2b1608; stroke-width:1.2; stroke-opacity:.9; }
+.foreign-path.ming-dom.sel { fill-opacity:.9; }
+.prov-path { fill-opacity:.5; stroke:#7a5a2a; stroke-width:.45; stroke-opacity:.5; cursor:pointer; transition:fill-opacity .15s; }
+.prov-path:hover { fill-opacity:.68; }
+.prov-path.sel { fill-opacity:.85; stroke:#2b1608; stroke-width:1.2; stroke-opacity:.95; }
+.prov-path.prov-warn { fill:#b0542a; fill-opacity:.62; stroke:#8a1f14; stroke-width:1.4; stroke-opacity:.9; }
+.mtn-glyph { font-size:7px; fill:#7a6a45; text-anchor:middle; opacity:.75; }
+.mtn-label { font-size:5px; fill:#7a6a45; text-anchor:middle; }
+.town .flag { fill:#b02818; stroke:#701408; stroke-width:.35; }
+.town-label { font-size:4.2px; fill:#8a1f1f; font-weight:bold; paint-order:stroke; stroke:#e8d7ae; stroke-width:1.2px; }
+.city { fill:#3a2a10; }
+.city-label { font-size:4px; fill:#4a3a1a; paint-order:stroke; stroke:#e8d7ae; stroke-width:1.2px; }
+.map-label { pointer-events:none; paint-order:stroke; stroke:#e8d7ae; stroke-width:2.2px; text-anchor:middle; font-weight:bold; }
+.flabel { font-size:8px; fill:#5a4a28; }
+.plabel { font-size:8.5px; fill:#5a2c10; }
+.map-note { font-size:7px; fill:#7a6a45; }
+.disaster-tag rect { fill:#8a1f8a; opacity:.9; }
+.disaster-tag .d-text { font-size:8px; fill:#fff; text-anchor:middle; }
+.disaster-tag .d-text.lv { fill:#ffd97a; font-size:7px; }
+
+/* 左侧滑出面板 */
+.prov-panel {
+  position:absolute; left:0; top:0; bottom:0; width:min(300px,78%); z-index:20;
+  background:linear-gradient(180deg, rgba(26,20,14,.96), rgba(38,28,16,.96));
+  color:#e8d7b0; padding:18px 16px 18px 18px; overflow-y:auto;
+  transform:translateX(-105%); transition:transform .28s ease;
+  border-right:2px solid #8a6a3a; box-shadow:8px 0 30px rgba(0,0,0,.4);
+}
+.prov-panel.open { transform:translateX(0); }
+.pp-close { position:absolute; right:10px; top:10px; width:26px; height:26px; text-align:center; line-height:26px;
+  background:#c9a227; color:#2b1608; transform:rotate(45deg); cursor:pointer; font-size:13px; border-radius:3px; }
+.pp-close::before { content:''; }
+.pp-title { font-size:26px; color:#f5e6c8; letter-spacing:.15em; margin-bottom:2px; }
+.pp-owner { font-size:12px; color:#a8894f; margin-bottom:12px; }
+.pp-sec { font-size:13px; color:#c9a86a; border-left:3px solid #c9a227; padding-left:8px; margin:14px 0 6px; letter-spacing:.2em; }
+.pp-desc { font-size:13px; line-height:1.9; color:#d8c8a0; }
+.pp-table { width:100%; font-size:13px; border-collapse:collapse; }
+.pp-table td { padding:5px 4px; border-bottom:1px dashed rgba(200,168,95,.25); }
+.pp-table td:last-child { text-align:right; color:#f0dfb8; }
+.pp-table .warn { color:#e05545; font-weight:bold; }
+.pp-ops { margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.pp-ops .btn { margin:0; width:100%; box-sizing:border-box; text-align:center; }
+.pp-ops .btn.recruit-btn { grid-column:1 / -1; background:linear-gradient(180deg,#6a4a22,#4a3218); border-color:#c9a86a; }
+/* 军政按钮吸底：矮屏侧栏滚说明时，征兵/移防仍可见 */
+.pp-ops-sticky {
+  position:sticky; bottom:0; z-index:2; margin:10px -4px 0;
+  padding:10px 4px 6px;
+  background:linear-gradient(180deg, rgba(38,28,16,0), rgba(38,28,16,.96) 18%, rgba(38,28,16,.98));
+}
+.pp-ops-sticky .pp-opcost { margin-top:6px; font-size:11.5px; color:#a8894f; line-height:1.5; }
+
+/* —— 深度系统：派系党势 / 贪墨 / 市舶 / 抄家 —— */
+.faction-bar { display:flex; height:22px; border-radius:4px; overflow:hidden; border:1px solid #b09468; }
+.fp-seg { display:flex; align-items:center; justify-content:center; font-size:11px; color:#fdf6e2; letter-spacing:.1em; white-space:nowrap; overflow:hidden; min-width:0; flex-shrink:1; }
+.fp-legend { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11px; color:#8a6a3a; margin-top:5px; }
+.fp-legend i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
+.fp-caption { font-size:12px; color:#8a6a3a; margin:6px 0 12px; line-height:1.6; }
+.graft-tag { display:inline-block; margin-left:4px; padding:0 4px; border-radius:3px; font-size:10.5px; border:1px solid; vertical-align:1px; }
+.graft-tag.g1 { color:#3a6b35; border-color:#3a6b35; }
+.graft-tag.g2 { color:#8a6a2a; border-color:#b09468; }
+.graft-tag.g3 { color:#a0522a; border-color:#a0522a; }
+.graft-tag.g4 { color:#8a1f1f; border-color:#8a1f1f; background:#f3dccc; }
+.trade-table td:nth-child(3) { color:#8a5c1a; }
+.choice-btn.danger { border-color:#a03a2a; }
+.choice-btn.danger:hover { background:#f3d8c8; }
+/* 40 员官员名录紧凑化 */
+.official-grid { grid-template-columns:repeat(auto-fill,minmax(116px,1fr)); gap:8px; }
+.official-card { padding:8px 4px; }
+.o-portrait { width:48px; height:48px; font-size:22px; margin-bottom:5px; }
+.o-name { font-size:14.5px; }
+.o-tag { font-size:10.5px; }
+
+/* —— 结局图鉴 —— */
+.ending-card { background:#fdf6e2; border:1px solid #b09468; border-radius:6px; padding:12px 16px; margin-bottom:10px; }
+.ending-card.locked { opacity:.55; filter:grayscale(.6); }
+.ec-name { font-size:19px; font-weight:bold; letter-spacing:.2em; color:#5a2c10; }
+.ending-card:not(.locked) .ec-name { color:#8a1f1f; }
+.ec-verse { font-size:13px; color:#6b5330; margin:6px 0; line-height:1.8; }
+.ec-hint { font-size:12px; color:#3a6b35; }
+/* —— 票拟 —— */
+.piaoyi-box { border:1px dashed #a8894f; border-radius:6px; padding:8px 12px; margin:8px 0; background:rgba(200,168,95,.08); font-size:13px; }
+.piaoyi-box .py-who { color:#8a6a3a; font-size:12px; }
+.piaoyi-box .py-say { color:#5a2c10; font-weight:bold; margin-top:2px; }
+
+/* ============ 明季人物志 ============ */
+.fig-sub { text-align:center; color:#6b4f2a; font-size:13px; margin:2px 0 10px; }
+.fig-tabs { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-bottom:12px; }
+.fig-tab { padding:4px 12px; font-size:13px; color:#6b4f2a; border:1px solid #c8b088; border-radius:14px; cursor:pointer; letter-spacing:1px; background:#f5ecd4; }
+.fig-tab.on { background:#7a3a20; color:#f5e6c8; border-color:#7a3a20; }
+.fig-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:10px; }
+.fig-card { background:#faf3de; border:1px solid #c8b088; border-radius:4px; padding:10px 6px 8px; text-align:center; cursor:pointer; transition:box-shadow .15s; }
+.fig-card:hover { box-shadow:0 2px 10px rgba(90,60,20,.3); }
+.fig-portrait { width:72px; height:96px; margin:0 auto 6px; border-radius:3px; border:1.5px solid #b09468; overflow:hidden; position:relative;
+  display:flex; align-items:center; justify-content:center; font-size:30px; color:#f5e6c8;
+  background:radial-gradient(circle at 35% 30%, #8a5a30, #4a2c10); }
+.fig-portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 10%; }
+.fig-name { font-size:14.5px; color:#3a2410; letter-spacing:1px; }
+.fig-title { font-size:11px; color:#8a6a3a; margin-top:2px; line-height:1.4; }
+.fig-detail { display:flex; gap:16px; align-items:flex-start; }
+.fig-big { width:150px; height:200px; flex:none; border:2px solid #b09468; border-radius:4px; overflow:hidden; position:relative;
+  display:flex; align-items:center; justify-content:center; font-size:54px; color:#f5e6c8;
+  background:radial-gradient(circle at 35% 30%, #8a5a30, #4a2c10); box-shadow:0 4px 12px rgba(60,40,10,.3); }
+.fig-big img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 10%; }
+.fig-dinfo { flex:1; min-width:0; }
+.fig-dname { font-size:22px; color:#3a2410; letter-spacing:2px; }
+.fig-dyears { font-size:12px; color:#8a6a3a; margin-left:10px; letter-spacing:0; }
+.fig-dtag { font-size:12.5px; color:#7a3a20; margin:4px 0 10px; letter-spacing:1px; }
+.fig-dbio { font-size:13.5px; line-height:1.85; color:#4a3a20; text-align:justify; }
+.fig-ingame { margin-top:12px; padding:8px 12px; background:#f0e4c0; border-left:3px solid #7a3a20; font-size:12.5px; color:#5a4a30; line-height:1.6; }
+.fig-ingame.dead { border-left-color:#888; color:#777; }
+@media (max-width:480px){ .fig-detail { flex-direction:column; align-items:center; } .fig-big { margin:0 auto; } }
+
+/* 广告位演示层 */
+.ad-demo{position:fixed;inset:0;background:rgba(20,12,4,.85);display:flex;align-items:center;justify-content:center;z-index:9999}
+.ad-demo-box{background:#f3e7c8;border:2px solid #6b5330;border-radius:6px;padding:22px 26px;width:min(420px,86vw);text-align:center}
+.ad-demo-body{margin:14px 0;padding:18px 10px;background:#1f160b;color:#e8d9b0;border-radius:4px;line-height:1.9}
+.ad-demo-count{color:#6b5330;font-size:13.5px}
+
+/* ===== 人物志 / 图鉴宣纸面板（此前无样式，一并补上） ===== */
+.panel { width:min(1060px,96vw); max-height:88vh; overflow-y:auto; background:#f7edd4; border:2px solid #8a6a3a;
+  border-radius:8px; padding:24px 28px; box-shadow:0 10px 40px rgba(0,0,0,.45); }
+.ptitle { text-align:center; letter-spacing:.3em; color:#4a2c10; font-size:26px; margin:4px 0 8px; }
+
+/* ===== 自适应：手机与大屏 ===== */
+@media (max-width:720px) {
+  .modal { font-size:14.5px; padding:16px 14px; line-height:1.75; max-height:none; }   /* v192：窄屏不再卡弹窗高——遮罩滚动承接，内容挤出卡外底部够不到（老板真机在案） */
+  .modal h2 { font-size:17px; }
+  .modal .report { font-size:13.5px; }
+  .choice-btn { font-size:14px; padding:10px 12px; }
+  .choice-btn .hint { font-size:11.5px; }
+  .topbar { font-size:12px; gap:6px 10px; padding:6px 8px; }
+  .topbar .nav { font-size:12px; padding:3px 7px; }
+  .map-tip { font-size:11px; }
+  .official-grid { grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:6px; }
+  .o-portrait { width:40px; height:40px; font-size:18px; }
+  .o-name { font-size:13px; }
+  .fig-grid { grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:8px; }
+  .force-grid { grid-template-columns:1fr; }
+  .pp-table { font-size:12px; }
+  .panel { padding:16px 14px; max-height:92vh; }
+  .ptitle { font-size:20px; }
+  h1.title { font-size:46px !important; }
+  .title-screen { padding:0 0 10vh 6vw; }
+  .bio { font-size:13.5px; }
+  .faction-bar { height:18px; }
+  .btn { min-width:150px; font-size:15px; padding:10px 18px; }
+  .btn.small { min-width:0; font-size:13px; padding:6px 14px; }
+  .tip { font-size:13px; bottom:18px; }
+}
+@media (min-width:1500px) {
+  .modal { font-size:17px; max-width:760px; }
+  .panel { width:min(1200px,94vw); }
+  .official-grid { grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); }
+  .fig-grid { grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); }
+}
+
+/* 人物志结局徽记与史载头 */
+.fig-fate { display:inline-block; margin-top:4px; padding:0 6px; border:1px solid; border-radius:3px; font-size:10.5px; }
+.bio-head { color:#8a1f1f; font-weight:bold; }
+
+/* 新手指引 */
+.guide-box { max-width:640px; text-align:left; }
+.guide-box h3 { color:#6b3a1a; letter-spacing:.2em; margin:0 0 10px; font-size:18px; }
+.guide-box p { margin:8px 0; line-height:1.9; }
+.guide-box b { color:#8a5a20; }
+.guide-box p { text-indent:0; }
+
+/* 抉择数值预览（朱批效果） */
+.choice-btn .fx { display:block; font-size:12px; color:#8a5a20; margin-top:3px; letter-spacing:.03em; }
+@media (max-width:720px){ .choice-btn .fx { font-size:11px; } }
+@media (max-width:720px){ .vaults { grid-template-columns:1fr; } .grid2 { grid-template-columns:1fr; } .vault-num { font-size:19px; } }
+
+/* ============ v1.0 视觉精致化（暗金 · 朱漆 · 卷轴 · 宣纸纤维） ============ */
+/* 宣纸纤维噪点 */
+.scroll-bg::before {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.22 0 0 0 0 0.10 0 0 0 0.055 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>"),
+    radial-gradient(circle at 82% 12%, rgba(139,94,32,.10) 0 60px, transparent 120px),
+    radial-gradient(circle at 12% 78%, rgba(139,94,32,.09) 0 50px, transparent 110px),
+    radial-gradient(circle at 60% 90%, rgba(90,60,20,.07) 0 40px, transparent 90px),
+    repeating-linear-gradient(35deg, transparent 0 7px, rgba(120,90,40,.028) 7px 8px),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(120,90,40,.03) 3px 4px);
+}
+/* 地图区同覆纤维 */
+.map-wrap::after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:6;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.30 0 0 0 0 0.20 0 0 0 0 0.08 0 0 0 0.045 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+}
+/* 资源条描金图标 */
+.topbar .stat { display:inline-flex; align-items:center; gap:5px; }
+.ric { display:inline-flex; width:17px; height:17px; flex:none; }
+.ric svg { width:17px; height:17px; fill:none; stroke:#e8c887; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.topbar .stat:hover .ric svg { stroke:#ffd97a; filter:drop-shadow(0 0 3px rgba(255,217,122,.6)); }
+.topbar .nav { transition:background .12s; }
+.topbar .nav:hover { background:rgba(255,220,140,.12); }
+.topbar { border-bottom:1px solid rgba(200,168,95,.35); box-shadow:0 2px 10px rgba(0,0,0,.4); }
+
+/* 朱漆主按钮（鎏金描边） */
+.btn, .light-btn {
+  background:linear-gradient(180deg,#a82c1e 0%,#8a1a10 55%,#741208 100%);
+  border:1px solid #d8a860; color:#f8e9c9;
+  text-shadow:0 1px 2px rgba(50,0,0,.55);
+  box-shadow:0 3px 9px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,215,160,.28), inset 0 -2px 4px rgba(60,5,0,.35);
+}
+.btn:hover, .light-btn:hover { filter:brightness(1.09); }
+.btn.ghost, .light-ghost {
+  background:rgba(30,18,6,.28); color:#8a5a20; border:1px solid #a8894f; text-shadow:none;
+  box-shadow:none;
+}
+.light-ghost { color:#f0dfb8; border-color:#c9a86a; }
+.btn.small { box-shadow:0 2px 6px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,215,160,.25); }
+
+/* 弹窗卷轴轴头（sticky 天杆地杆；奏疏侧签式除外） */
+.modal:not(.memorial-modal) { position:relative; padding-top:34px; padding-bottom:34px; }
+.modal:not(.memorial-modal)::before,
+.modal:not(.memorial-modal)::after {
+  content:""; display:block; height:13px; z-index:3; border-radius:7px;
+  background:
+    radial-gradient(circle at 7px 50%, #e8c060 0 3px, #7a5228 3.5px 6px, transparent 6.5px),
+    radial-gradient(circle at calc(100% - 7px) 50%, #e8c060 0 3px, #7a5228 3.5px 6px, transparent 6.5px),
+    linear-gradient(180deg,#6a4520 0%,#3d2510 45%,#241404 100%);
+  box-shadow:0 2px 6px rgba(0,0,0,.5), inset 0 1px 1px rgba(255,220,160,.3);
+}
+.modal:not(.memorial-modal)::before { position:sticky; top:-35px; margin:-32px -10px 12px; }
+.modal:not(.memorial-modal)::after { position:sticky; bottom:-35px; margin:12px -10px -32px; }
+/* 触屏/弱机：sticky 滚动时逐帧重排，改回普通流内定位（视觉不变，只是不再吸顶） */
+@media (hover:none), (pointer:coarse) {
+  .modal:not(.memorial-modal)::before { position:static; top:auto; }
+  .modal:not(.memorial-modal)::after { position:static; bottom:auto; }
+}
+
+/* 奏疏选项：hover 左朱条 */
+.choice-btn { border-left:3px solid #a8894f; transition:border-color .12s, background .12s, box-shadow .12s; }
+.choice-btn:hover { background:#f5e9c6; border-left-color:#8a1f1f; box-shadow:0 2px 8px rgba(90,50,10,.18); }
+.choice-btn.danger:hover { background:#f3d8c8; }
+
+/* 好感条刻度 */
+.favor-bar {
+  background-image:repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), rgba(90,60,20,.28) calc(20% - 1px) 20%);
+}
+.favor-bar i { position:relative; z-index:1; }
+
+/* 侧栏标题玺印点饰 */
+.side h3 { position:relative; padding-left:14px; }
+.side h3::before { content:""; position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:8px; height:8px; background:#8a1f1f; border:1px solid #d8a860; border-radius:2px; }
+
+@media (max-width:720px) {
+  .modal:not(.memorial-modal) { padding-top:26px; padding-bottom:26px; }
+  .modal:not(.memorial-modal)::before { top:-27px; margin:-24px -6px 8px; }
+  .modal:not(.memorial-modal)::after { bottom:-27px; margin:8px -6px -24px; }
+}
+
+/* ===== 舆图多视图切换 ===== */
+.map-views { position:absolute; right:12px; top:10px; z-index:7; display:flex; align-items:center; gap:4px; }
+.mv { font-size:11.5px; padding:2px 9px; color:#f0dfb8; background:rgba(30,18,6,.62);
+  border:1px solid rgba(200,160,90,.45); border-radius:3px; cursor:pointer; letter-spacing:.1em; }
+.mv.on { background:rgba(138,31,31,.85); border-color:#e8c060; color:#ffe9a8; }
+.mv:hover { background:rgba(90,40,10,.85); }
+.mv-legend { display:inline-flex; align-items:center; gap:4px; font-size:10px; color:#e8d0a0;
+  background:rgba(30,18,6,.55); padding:2px 7px; border-radius:3px; border:1px solid rgba(200,160,90,.3); }
+.mv-legend i { display:inline-block; width:52px; height:7px; border-radius:3px; border:1px solid rgba(0,0,0,.25); }
+@media (max-width:720px) { .mv { font-size:10.5px; padding:1px 6px; } .mv-legend i { width:36px; } }
+
+/* 热力视图：填充拉满，读数为准 */
+.prov-path.heat { fill-opacity:.92; }
+.prov-path.heat:hover { fill-opacity:1; }
+
+/* ===== 手机竖屏排版：上舆图为主、下大势精简 ===== */
+@media (max-width:820px) and (orientation:portrait) {
+  .mid { flex-direction:column; }
+  .map-wrap { flex:none; height:58vh; min-height:280px; border-bottom:1px solid rgba(200,168,95,.35); }
+  .map-safe-frame { margin:2px 3px 14px 3px; }
+  .map-safe-matte { inset:2px; }
+  .side {
+    display:block; width:100%; flex:1; min-height:0;
+    border-left:none; border-top:2px solid #b09468;
+    padding:6px 12px 14px;
+  }
+  .side h3 { margin:6px 0 4px; font-size:14px; }
+  /* 好感条两列排，竖屏少滚动 */
+  .side .favor-line { display:inline-block; width:48%; margin-right:2%; }
+  .prov-panel { width:min(340px,90%); }
+  .map-views { top:4px; right:6px; }
+  .map-tip { font-size:10.5px; padding:2px 8px; }
+}
+
+/* ===== 矮屏横持（小屏手机横屏/部分平板）：收窄栏宽与字号，舆图尽量铺满 ===== */
+@media (orientation:landscape) and (max-height:520px) {
+  .topbar { padding:2px 6px; font-size:11.5px; }
+  .topbar .nav { padding:2px 8px; font-size:11px; }
+  .side { width:min(240px,32vw); font-size:12px; padding:4px 8px 10px; }
+  .side h3 { font-size:12.5px; margin:4px 0 3px; }
+  .map-wrap { min-height:0; }
+  .map-safe-frame { margin:2px 3px 6px 3px; }
+  .map-views { top:3px; right:5px; }
+  .mv { font-size:10px; padding:1px 6px; }
+  .modal { max-height:none; }   /* v192：横持矮屏不再卡弹窗高——遮罩滚动承接（卡高+overflow:visible 会把内容挤出卡外、底部够不到，老板真机在案） */
+  .prov-panel { width:min(320px,86%); }
+}
+
+/* 好感条网格容器：桌面单列，竖屏两列 */
+.fav-grid { display:grid; grid-template-columns:1fr; }
+@media (max-width:820px) and (orientation:portrait) {
+  .fav-grid { grid-template-columns:1fr 1fr; gap:0 14px; }
+  .side .favor-line { display:block; width:auto; margin-right:0; }
+}
+
+/* ===== v1.1 弹窗返回键与面板修复 ===== */
+.modal { position:relative; }
+.modal-x { position:absolute; top:6px; right:10px; z-index:5; width:30px; height:30px; line-height:28px; text-align:center; font-size:20px; color:#8a6a3a; cursor:pointer; border:1px solid #c9ab72; border-radius:50%; background:linear-gradient(180deg,#f5e8c8,#e8d5a8); box-shadow:0 1px 3px rgba(60,40,10,.25); user-select:none; }
+.modal-back { position:absolute; top:6px; left:10px; z-index:5; width:30px; height:30px; line-height:26px; text-align:center; font-size:22px; color:#8a6a3a; cursor:pointer; border:1px solid #c9ab72; border-radius:50%; background:linear-gradient(180deg,#f5e8c8,#e8d5a8); box-shadow:0 1px 3px rgba(60,40,10,.25); user-select:none; }
+.modal-back:hover { color:#7a1f14; border-color:#a8894f; background:linear-gradient(180deg,#fbf2da,#efe0b8); }
+.modal-x:hover { color:#7a1f14; border-color:#a8894f; background:linear-gradient(180deg,#fbf2da,#efe0b8); }
+
+/* ===== v1.1 省界去重描边层 ===== */
+.prov-path, .foreign-path { stroke:none; }                 /* 个体描边关闭，统一走 .borders 单层 */
+.prov-path.sel { stroke:#2b1608; stroke-width:1.2; stroke-opacity:.95; }
+.foreign-path.sel { stroke:#2b1608; stroke-width:1.2; stroke-opacity:.9; }
+.borders { fill:none; stroke:#4a2c12; stroke-width:.55; stroke-opacity:.7; pointer-events:none; }
+
+/* ===== v59 定稿底图·整块区域加深（描边色块轮廓，非椭圆） ===== */
+.asia-svg.map-painted .prov-path.map-hot:not(.heat):not(.ming-dom),
+.asia-svg.map-painted .foreign-path.map-hot:not(.heat):not(.ming-dom) { fill:#3a1608 !important; fill-opacity:0 !important; stroke:transparent !important; }
+.asia-svg.map-painted .map-hot:hover:not(.heat) { fill:#5a2a10 !important; fill-opacity:.36 !important; stroke:#8a3a18 !important; stroke-width:1.6 !important; stroke-opacity:.75 !important; filter:none !important; }
+.asia-svg.map-painted .map-hot.sel:not(.heat) { fill:#2a1008 !important; fill-opacity:.46 !important; stroke:#6a1810 !important; stroke-width:2 !important; stroke-opacity:.9 !important; filter:none !important; }
+/* v236 甲10：舆图标注加深加粗——小字浅淡出戏、手机上尤看不清（玩家在案） */
+.map-label.prov-label { font-size:13.5px; fill:#2a1808; font-weight:700; stroke:#f2e2bc; stroke-width:3px; }
+.map-label.flabel { font-size:15.5px; fill:#221808; font-weight:700; stroke:#f0dfb8; stroke-width:2.6px; paint-order:stroke; }
+.map-label.flabel.dyn { fill:#6a3808; font-weight:700; stroke:#f0dfb8; stroke-width:2.8px; paint-order:stroke; }
+.map-label.sea-label { font-size:16.5px; fill:#1a120a; font-weight:700; stroke:#e8d7ae; stroke-width:3px; }
+/* v73 手机：舆图再抬高占比，安全框几乎贴边 */
+@media (max-width:820px) {
+  .map-safe-frame { margin:1px 2px 10px 2px; }
+  .map-safe-matte { inset:2px; }
+  .map-safe-frame::before, .map-safe-frame::after { width:10px; height:10px; left:3px; top:3px; }
+  .map-safe-frame::after { left:auto; top:auto; right:3px; bottom:3px; }
+}
+@media (max-width:820px) and (orientation:portrait) {
+  .map-wrap { height:64vh; min-height:320px; }
+}
+.map-label.city-label { font-size:12.5px; fill:#6a1008; font-weight:700; text-anchor:start; stroke:#f2e2bc; stroke-width:2px; paint-order:stroke; }
+.map-label.extra-label { font-size:12px; fill:#4a3010; font-weight:700; stroke:#efdfba; stroke-width:2px; paint-order:stroke; }
+.city-star { fill:#8a1f1f; stroke:#f5e6c8; stroke-width:1; }
+.city-mark { pointer-events:none; }
+.asia-svg.map-painted .map-hot.heat { fill-opacity:.58 !important; }
+.asia-svg.map-painted .map-hot.heat:hover { fill-opacity:.78 !important; }
+.asia-svg.map-painted .map-hot.ming-dom { fill-opacity:.48 !important; }
+.asia-svg.map-painted .map-hot.ming-dom.ming-annexed,
+.asia-svg.map-painted .foreign-path.ming-dom.ming-annexed {
+  fill:#c69166 !important; fill-opacity:.78 !important;
+}
+.foreign-path.ming-dom.ming-annexed { fill-opacity:.82; }
+
+/* ===== v1.1 好感页与滑杆 ===== */
+.fv-note { font-size:11px; color:#a8894f; margin-left:auto; white-space:nowrap; }
+.favor-line { align-items:center; }
+input[type=range] { accent-color:#8a1f14; height:22px; cursor:pointer; }
+
+/* ===== 三期：平行科技树 ===== */
+.tb-lvl{display:flex;align-items:flex-start;gap:8px;margin:6px 0}
+.tb-lvltag{flex:0 0 64px;font-size:13px;color:#8a6a3a;padding-top:10px;text-align:right}
+.tb-lvl.future .tb-lvltag{color:#b8a37a}
+.tb-lvlrow{flex:1;display:flex;gap:8px}
+.tb-lvlrow .tnode{flex:1;min-width:0}
+.tb-lvl.future .tnode{opacity:.55}
+.tree-branch{margin-bottom:10px}
+
+/* 竖屏（手机）：格致页三卡竖排全宽，防横向溢出 */
+@media (max-width:720px){
+  .tree-box { width:100%; max-width:100%; overflow-x:hidden; max-height:66vh; }
+  .tb-lvl { flex-direction:column; gap:2px; }
+  .tb-lvltag { flex:0 0 auto; text-align:left; padding-top:0; }
+  .tb-lvlrow { flex-direction:column; width:100%; gap:6px; }
+  .tb-lvlrow .tnode { width:100%; padding:10px 8px; }
+}
+
+/* 假横屏（纯软件横屏）：容器锁竖屏时整页连弹窗一起转90°——玩家横握手机画面即正。
+   旋转body本身（含动态弹窗/tip），内部排版空间为 100vh宽×100vw高 */
+body.fake-land {
+  position:fixed; top:50%; left:50%; width:100vh; height:100vw;
+  transform:translate(-50%,-50%) rotate(90deg); overflow:hidden;
+}
+
+/* 假横屏主界面：强制横排（竖屏媒体查询会被视口触发，逐条压回横式） */
+body.fake-land .mid { flex-direction:row; }
+body.fake-land .map-wrap { flex:1; height:auto; border-bottom:none; }
+body.fake-land .side {
+  width:210px; flex:0 0 210px; display:block;
+  border-left:2px solid #b09468; border-top:none; padding:8px 10px 14px;
+}
+body.fake-land .fav-grid { grid-template-columns:1fr; }
+body.fake-land .side .favor-line { display:block; width:auto; margin-right:0; }
+
+/* 假横屏弹层与面板：纵向空间=100vw，vh上限一律换算为vw */
+body.fake-land .modal { max-height:none; }   /* 遮罩层滚动承接，弹窗本体不再限高裁内容 */
+body.fake-land .panel { max-height:86vw; }
+body.fake-land .tree-box { max-height:54vw; }
+body.fake-land .modal:not(.memorial-modal) { padding-top:24px; padding-bottom:24px; }
+body.fake-land .modal:not(.memorial-modal)::before { top:-25px; margin:-22px -6px 8px; }
+body.fake-land .modal:not(.memorial-modal)::after { bottom:-25px; margin:8px -6px -22px; }
+
+/* 矮高度（横屏手机/标题页假横屏）：压缩标题页，防标题被顶出屏 */
+@media (max-height:480px){
+  h1.title { font-size:34px !important; letter-spacing:.12em; }
+  .title-menu { margin-top:12px; }
+  .title-menu .btn { min-width:200px; padding:7px 20px; font-size:14px; margin:4px auto; }
+  .title-screen { padding-bottom:4vh; }
+  .title-foot { font-size:11px; margin-top:8px; }
+}
+
+/* 假横屏容器内直接压缩标题页（视口仍竖，媒体查询够不着） */
+body.fake-land h1.title { font-size:34px !important; letter-spacing:.12em; }
+body.fake-land .title-menu { margin-top:12px; }
+body.fake-land .title-menu .btn { min-width:200px; padding:7px 20px; font-size:14px; margin:4px auto; }
+body.fake-land .title-screen { padding-bottom:4vh; }
+body.fake-land .title-foot { font-size:11px; margin-top:8px; }
+
+/* ===== 多机型比例：折叠屏超宽 / 矮横屏 / 小屏顶栏防溢出 ===== */
+@media (orientation:landscape) and (min-aspect-ratio: 2/1) {
+  .side { width:min(240px,22vw); flex:0 0 auto; }
+  .topbar { gap:6px 12px; font-size:13px; }
+  .talent-card { width:min(170px,28vw); }
+}
+@media (orientation:landscape) and (max-height:420px) {
+  .topbar { padding:4px 10px; font-size:12px; gap:4px 10px; }
+  .topbar .nav { letter-spacing:.05em; }
+  .map-tip { font-size:11px; }
+  .side { width:180px; flex:0 0 180px; padding:6px 8px 10px; }
+  .side h3 { font-size:14px; margin:4px 0; }
+  .modal { max-height:none; }   /* v192：超矮横屏同例——遮罩滚动承接，不卡高 */
+  .btn.small { padding:6px 14px; font-size:13px; }
+}
+@media (orientation:landscape) and (max-width:740px) {
+  .topbar { flex-wrap:wrap; row-gap:2px; }
+  .talent-card { width:140px; padding:12px 8px; }
+  .talent-card .name { font-size:16px; }
+  .talent-card .desc { font-size:12px; }
+}
+/* 假横屏内（旋转后逻辑宽=原高）：压缩侧栏与顶栏，防折叠屏竖持裁切 */
+body.fake-land .topbar { padding:6px 10px; font-size:12.5px; gap:5px 10px; }
+body.fake-land .side { width:min(200px,32%); flex:0 0 auto; }
+body.fake-land .talent-card { width:min(160px,30%); }
+body.fake-land .story-box { max-width:min(640px,92%); max-height:70vw; }
+
+/* 殿试点选贡士 */
+.kj-cand {
+  display:block; margin:6px 0; padding:9px 12px; cursor:pointer;
+  background:#fdf6e2; border:1px solid #a8894f; border-radius:5px;
+  font-size:15px; line-height:1.5;
+}
+.kj-cand:hover { background:#f3e5c0; }
+.kj-cand .kj-info { margin-left:8px; font-size:13px; color:#8a6a4a; }
+.kj-cand .kj-trait { display:block; font-size:13px; color:#6b5330; margin-top:2px; }
+
+/* 殿试·重核朱卷（片花位） */
+.kj-rerank { text-align:center; margin-top:10px; font-size:13px; color:#8a5a20; cursor:pointer; }
+.kj-rerank:hover { color:#a03a2a; text-decoration:underline; }
+
+/* 顶栏政务抽屉 */
+.nav-drop { position:absolute; z-index:960; background:#fdf6e2; border:1px solid #a8894f; border-radius:6px;
+  box-shadow:0 4px 14px rgba(50,30,5,.22); display:flex; flex-direction:column; min-width:96px; overflow:hidden; }
+.nav-drop-item { padding:10px 12px; font-size:14px; color:#5a4326; cursor:pointer; text-align:center;
+  border-bottom:1px solid rgba(140,110,60,.18); letter-spacing:2px; }
+.nav-drop-item:last-child { border-bottom:none; }
+.nav-drop-item:hover { background:#f3e5c0; }
+
+/* ===== v1.1.1 真·竖屏 UI（顶栏「屏·竖」切换，body.portrait-mode）=====
+   整套重排：顶栏两行、舆图 slice 铺满聚焦中原、大势居下双列、弹窗收窄。
+   类选择器不依赖设备朝向，横持点切亦强行纵排；只加不改，横屏零回归。 */
+/* 竖屏整页纵滚：此前仅「天下大势」窄条内部可滚，玩家在页面上划毫无反应（v150 修） */
+body.portrait-mode .mid { display:block; overflow-y:auto; -webkit-overflow-scrolling:touch; touch-action:pan-y; overscroll-behavior:contain; }
+/* 顶栏两行：spacer 强行换行——上排年号钱粮，下排政务诸钮 */
+body.portrait-mode .topbar { gap:3px 8px; padding:5px 8px; font-size:12.5px; line-height:1.5; }
+body.portrait-mode .topbar .spacer { flex-basis:100%; height:0; }
+body.portrait-mode .topbar .nav { padding:3px 8px; font-size:11.5px; }
+body.portrait-mode .topbar .stat b { font-size:12.5px; }
+/* 舆图：slice 铺满（无褐边留白），高度过半屏，双指可再放大 */
+body.portrait-mode .map-wrap { flex:none; height:52vh; min-height:320px; border-bottom:1px solid rgba(200,168,95,.35); }
+body.portrait-mode .map-safe-frame { margin:2px 3px 8px 3px; }
+body.portrait-mode .map-safe-matte { inset:2px; }
+body.portrait-mode .map-views { top:4px; right:6px; }
+body.portrait-mode .map-tip { font-size:10.5px; padding:2px 8px; }
+/* 天下大势居下：好感双列、纪要紧凑 */
+body.portrait-mode .side {
+  display:block; width:100%; flex:none; height:auto; overflow:visible;   /* 随整页纵滚，不再窄条内自滚 */
+  border-left:none; border-top:2px solid #b09468;
+  padding:6px 12px 14px; font-size:12.5px;
+}
+body.portrait-mode .side h3 { margin:6px 0 4px; font-size:13.5px; }
+body.portrait-mode .fav-grid { grid-template-columns:1fr 1fr; gap:0 14px; }
+body.portrait-mode .side .favor-line { display:block; width:auto; margin-right:0; }
+/* 省面板/弹窗：竖屏全宽化 */
+body.portrait-mode .prov-panel { width:min(340px,92%); }
+body.portrait-mode .modal, body.portrait-mode .wide-modal, body.portrait-mode .memorial-modal { max-width:calc(100vw - 16px); }
+body.portrait-mode .modal { padding:18px 16px; font-size:15px; max-height:none; }   /* 遮罩滚动承接，竖屏长文不裁 */
+body.portrait-mode .modal-mask { padding:8px; }
+body.portrait-mode .official-grid { grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; }
+body.portrait-mode .fig-grid { grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); }
+/* 标题页竖屏：菜单靠下不顶头 */
+body.portrait-mode .title-screen { padding:0 0 8vh 7vw; }
+/* 窄机竖屏：舆图再长一分（与物理竖屏一致） */
+@media (max-width:820px) {
+  body.portrait-mode .map-wrap { height:56vh; min-height:340px; }
+}
+
+/* ===== 伪横屏（旋转体）不受物理竖屏排版干扰——否则旋转框内 vh 错乱、天下大势被挤出屏外 ===== */
+@media (max-width:820px) and (orientation:portrait) {
+  body.fake-land .mid { flex-direction:row; }
+  body.fake-land .map-wrap { flex:1; height:auto; min-height:220px; border-bottom:none; }
+  body.fake-land .side { width:230px; border-left:2px solid #b09468; border-top:none; }
+  body.fake-land .fav-grid { grid-template-columns:1fr; }
+  body.fake-land .side .favor-line { display:block; width:auto; margin-right:0; }
+}
+
+/* ===== 伪竖屏（fake-port）：平台锁横屏，画布物理旋正——内容盒为 100vh 宽 × 100vw 高，
+   竖屏档样式里的 vh/vw 轴向须全部对调；伪横屏同款手法，生产已久 ===== */
+/* v153 旋转屏滚动根治：旋转容器里内容纵轴落在视口横轴上，浏览器手势认轴必错（玩家自然纵滑被判成横滑）。
+   现由 game.js 触控代理接管滚动（拖动跟手），各滚动容器在伪横/伪竖下一律 touch-action:none，免与浏览器争抢。 */
+body.fake-port .mid, body.fake-port .modal-mask, body.fake-port .tree-box, body.fake-port .panel, body.fake-port .side,
+body.fake-land .mid, body.fake-land .modal-mask, body.fake-land .tree-box, body.fake-land .panel, body.fake-land .side { touch-action:none; }
+body.fake-port .map-wrap { height:56vw; min-height:320px; }
+body.fake-port .modal, body.fake-port .wide-modal, body.fake-port .memorial-modal { max-width:calc(100vh - 16px); }
+body.fake-port .modal { max-height:none; }   /* 遮罩滚动承接，伪竖屏长文不裁 */
+body.fake-port .tree-box { max-height:60vw; }
+body.fake-port .story-box { max-height:70vw; max-width:min(640px,92%); }
+body.fake-port .title-screen { padding:0 0 8vw 7vh; }
+
+/* ===== v1.1.2 竖屏体检：省面板底部升起不盖全图；宽面板竖屏收窄 ===== */
+body.portrait-mode .prov-panel {
+  left:0; right:0; top:auto; bottom:0; width:100%; height:62%; max-height:none;
+  transform:translateY(105%); border-right:none; border-top:2px solid #8a6a3a;
+  box-shadow:0 -8px 30px rgba(0,0,0,.4); border-radius:10px 10px 0 0;
+}
+body.portrait-mode .prov-panel.open { transform:translateY(0); }
+body.portrait-mode .panel { width:calc(100vw - 12px); max-height:92vh; }
+body.fake-port .panel { width:calc(100vh - 12px); max-height:92vw; }
+body.fake-port .prov-panel { width:100%; }   /* 底部 sheet 规则里 vw 不适用旋转盒，宽度直接拉满 */
+/* 竖屏触控目标加大 */
+body.portrait-mode .choice-btn { padding:12px 14px; }
+body.portrait-mode .nav-drop-item { padding:12px 14px; }
+
+/* 教程滚动盒（原内联 66vh，旋转盒内换轴） */
+.guide-scroll { max-height:66vh; overflow:auto; padding-right:4px; }
+body.fake-land .guide-scroll { max-height:56vw; }
+body.fake-port .guide-scroll { max-height:56vw; }
+body.fake-port .ad-demo-box { width:min(420px,86vh); }
+
+/* ===== v1.2.21 假旋转档（fake-land/fake-port）一律轻渲染 =====
+   正式环境玩家多为竖屏视口+软旋转，弱机走软件光栅，任何重绘皆整块重来——
+   旋转档下不收检测直接省掉三类重绘大户；横持/桌面/平台真横屏时此块不生效，画质无损。 */
+body.fake-land .scroll-bg::after, body.fake-port .scroll-bg::after { box-shadow:none; }
+body.fake-land .prov-path.prov-warn, body.fake-port .prov-path.prov-warn { animation:none; fill-opacity:.6; }
+body.fake-land .hotspot i, body.fake-port .hotspot i { animation:none; box-shadow:0 0 0 3px rgba(192,48,32,.35); }
+body.fake-land .modal, body.fake-port .modal { box-shadow:0 4px 16px rgba(0,0,0,.45); }
+
+/* ===== v137 滚动性能：旋转画布（假横/假竖）下，overflow 滚动盒不再走主线程逐帧软绘 =====
+   一、凡滚动盒提升为独立合成层，滚动只重组该层；
+   二、旋转档下去掉噪点纹理与多层渐变（每层都是一次软件栅格化）；
+   三、大模糊阴影在旋转档下收敛。prov-panel 自带 transform 已是合成层，不动。 */
+.story-box, .guide-scroll, .tree-box, .side, .panel,
+.modal-mask, .modal.memorial-modal {
+  transform:translateZ(0);
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+body.fake-land .scroll-bg::before, body.fake-port .scroll-bg::before { background-image:none; }
+body.fake-land .scroll-bg, body.fake-port .scroll-bg { background:#efe2c2; }
+body.fake-land .story-box, body.fake-port .story-box { box-shadow:0 3px 10px rgba(50,30,5,.22); }
+body.fake-land .panel, body.fake-port .panel { box-shadow:0 4px 14px rgba(0,0,0,.4); }
+
+/* ===== v138 格致可读性：同级三卡改竖排全宽（此前三支挤一行，卡片窄成字条，玩家谓之天书） ===== */
+.tree-box { grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:8px 18px; }
+.tb-lvlrow { flex-direction:column; gap:6px; }
+.tb-lvlrow .tnode { width:100%; box-sizing:border-box; text-align:left; padding:10px 12px; }
+.tb-lvlrow .tnode .tn-name { font-size:16px; }
+.tb-lvlrow .tnode .tn-desc { margin:4px 0; }
+
+/* ============ 性能减负（触屏/小屏） ============
+   宣纸噪点（feTurbulence）与 3px 细纹在低端机上是整屏重绘大户，肉眼几不可辨——
+   触屏设备撤下噪点层与地图覆膜，保留柔和径向晕染，观感不减、滑动不卡 */
+@media (pointer:coarse), (max-width:900px){
+  .scroll-bg::before {
+    background-image:
+      radial-gradient(circle at 82% 12%, rgba(139,94,32,.10) 0 60px, transparent 120px),
+      radial-gradient(circle at 12% 78%, rgba(139,94,32,.09) 0 50px, transparent 110px),
+      radial-gradient(circle at 60% 90%, rgba(90,60,20,.07) 0 40px, transparent 90px);
+  }
+  .scroll-bg::after { box-shadow: inset 0 0 60px rgba(60,40,10,.28); }
+  .map-wrap::after { display:none; }
+}
+/* 地图视口独立合成层：CSS transform 平移走 GPU 合成，不触发全图重绘 */
+.asia-svg #vp { will-change: transform; transform-origin: 0 0; }
+/* v167 卡顿治理：拖拽/捏合/滚轮期间隐藏全部文字层与府星标——SVG 在手机上纯 CPU 重绘，
+   数百个 text 是每帧开销大头；松手 90ms 后恢复，府界单线与底图始终在，不迷路 */
+.asia-svg.panning .map-labels,
+.asia-svg.panning .fu-label,
+.asia-svg.panning .fu-seed { display:none; }
+/* v199 回滚案：v196b/v197 曾在此把府层/界线/装饰层一并于拖拽中隐藏——真机上每次拖图强制全图重绘两遍
+   （藏一遍、回一遍），越「优化」越卡，且州府界线和字在拖拽中消失（玩家在案，「还不如以前」）。
+   全数回滚：拖拽中只隐文字小标（v167 旧规），府界府色界线一律留在图上。 */
+/* v168 兜底：GPU 合成不生效的老 WebView，拖拽中再砍颗粒纹理层（pattern 填充逐帧最贵） */
+.asia-svg.panning .vec-grain { display:none; }
+.asia-svg .map-label, .asia-svg .fu-label { text-rendering:optimizeSpeed; }
+/* 官员长列表：屏外卡片不渲染，滑动只画看得见的 */
+.official-card { content-visibility:auto; contain-intrinsic-size:auto 160px; }
+
+/* 长文折叠：减信息密度——点开再读（v153） */
+details.fold{margin:4px 0;border-left:2px solid #c9b083;padding-left:8px}
+details.fold>summary{cursor:pointer;color:#8a5a20;font-size:12.5px;list-style:none;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:'▸ ';color:#a8894f}
+details.fold[open]>summary::before{content:'▾ '}
+details.fold>.fold-body{margin-top:4px;font-size:12.5px;color:#6b5330;line-height:1.7}
+
+/* ===== 府级细化层（批次二）：随缩放分层显现 ===== */
+.fu-layer { pointer-events:none; }
+/* v174 卡顿根治：opacity:0 在 X5/老 WebView 的 CPU 光栅下仍逐帧绘制（309府形+368文字+巨路径），
+   不可见层一律移出渲染树，z-fu 时才放回——缩放越界瞬时切换，比逐帧白绘省得多 */
+.fu-fill { stroke:none; opacity:0; transition:opacity .3s; display:none; }
+.fu-border { stroke:#5a3a18; stroke-width:.55; stroke-opacity:0; transition:stroke-opacity .25s; display:none; }
+.fu-seed { fill:#c23c28; stroke:#f5e6c8; stroke-width:.7; opacity:0; transition:opacity .25s; display:none; }
+.fu-seed.fu-town { fill:#e8b83a; stroke:#7a4a10; }
+.map-label.fu-label { font-size:10px; fill:#4a3010; font-weight:600; text-anchor:start; stroke-width:2px; opacity:0; transition:opacity .25s; display:none; }
+.map-label.fu-town-label { fill:#8a5a08; }
+/* 小字层：z-fu 下隐藏（避免密集成糊），深放大 z-fu2 才显现 */
+.fu-seed.fu-seed-small { opacity:0; display:none; }
+.map-label.fu-label.fu-small { opacity:0; font-size:9.5px; font-weight:600; display:none; }
+.asia-svg.z-fu .fu-fill { opacity:1; display:inline; }
+.asia-svg.z-fu .fu-border { stroke-opacity:.65; stroke-width:.8; display:inline; }
+.asia-svg.z-fu .fu-seed:not(.fu-seed-small) { opacity:1; display:inline; }
+.asia-svg.z-fu .fu-label:not(.fu-small) { opacity:1; display:inline; }
+/* 深放大时省/国大名整层关闭（防止与府名重影鬼字） */
+.asia-svg.z-fu2 .prov-label, .asia-svg.z-fu2 .flabel { display:none; }
+.asia-svg.z-fu2 .fu-label { font-size:10.5px; }
+.asia-svg.z-fu2 .fu-label.fu-small { opacity:1; font-size:9.5px; display:inline; }
+.asia-svg.z-fu2 .fu-seed.fu-seed-small { opacity:1; display:inline; }
+/* v184 省名水印：府级视图底图省名随位图退场后，淡金大字垫底示所在行省 */
+.fu-prov-wm { font-size:32px; fill:#7a5c10; font-weight:700; letter-spacing:8px; opacity:0; display:none; pointer-events:none; }
+.asia-svg.z-fu .fu-prov-wm { opacity:.15; display:inline; }
+.asia-svg.z-fu2 .fu-prov-wm { opacity:.10; display:inline; }
+
+/* ===== 矢量底图（批次二补）：放大后位图渐隐，矢量海/陆/颗粒接管，任意倍率锐利 ===== */
+.asia-svg .map-bg-img { transition:opacity .35s ease; }
+/* v167：z-fu 底图彻底退场（16%→0）——位图烘焙的省界/国界/地名/海岸阴影在任何视图
+   （标准/民心/灾氛/城防）都不再透成鬼影灰线；海波纹/陆地/颗粒全由矢量层接管 */
+.asia-svg.z-fu .map-bg-img { opacity:0; }
+/* 注意：省界/国界不另开矢量描边——府界层（fu-border）与底图界线已在，叠矢量路径必出双线 */
+/* v165 双线根治：z-fu 下给透明省/国热区平涂羊皮纸色，盖住 16% 底图的省界/国界/地名鬼影；
+   全省界国界由府网格单线呈现。heat（灾/乱热区）、ming-dom（明域高亮）不受影响 */
+.asia-svg.z-fu.map-painted .prov-path.map-hot:not(.heat):not(.ming-dom),
+.asia-svg.z-fu.map-painted .foreign-path.map-hot:not(.heat):not(.ming-dom) { fill:#c8a274 !important; fill-opacity:.5 !important; }
+/* 平涂之下仍保悬停/选中反馈（特异性须压过上一条） */
+.asia-svg.z-fu.map-painted .map-hot:hover:not(.heat) { fill:#5a2a10 !important; fill-opacity:.36 !important; }
+.asia-svg.z-fu.map-painted .map-hot.sel:not(.heat) { fill:#2a1008 !important; fill-opacity:.46 !important; }
+
+/* ===== 三级边界（v171，离线栅格裂缝生成·单线无重合）：国界深赭粗 > 省界金褐中 > 府界细线。
+   仅 z-fu 视图显现（zoom-out 由烘焙底图界线承担，叠了必双线）；casing=地色宽衬线压府网毛边 ===== */
+.prov-border, .nat-border, .prov-border-c, .nat-border-c { fill:none; pointer-events:none; stroke-opacity:0; transition:stroke-opacity .3s; stroke-linejoin:round; stroke-linecap:round; display:none; }
+.asia-svg.z-fu .prov-border-c { stroke:#c9a478; stroke-width:2.6; stroke-opacity:.72; display:inline; }
+.asia-svg.z-fu .prov-border   { stroke:#8a5c22; stroke-width:1.1; stroke-opacity:.88; display:inline; }
+.asia-svg.z-fu .nat-border-c  { stroke:#c9a478; stroke-width:3.2; stroke-opacity:.78; display:inline; }
+.asia-svg.z-fu .nat-border    { stroke:#5e3a10; stroke-width:1.55; stroke-opacity:.92; display:inline; }
+/* v228：热力视图（民心/灾氛/城防/兵势、南明残局）色层九成实填，烘焙底图的省界被盖成一片——
+   矢量省界/国界重描于色层之上（非 z-fu 时才补，免得与底图界线成双）；选中热区描金醒目 */
+.asia-svg.view-heat:not(.z-fu) .prov-border-c { stroke:#e8d8b4; stroke-width:2.4; stroke-opacity:.55; display:inline; }
+.asia-svg.view-heat:not(.z-fu) .prov-border   { stroke:#5e3810; stroke-width:1.15; stroke-opacity:.9; display:inline; }
+.asia-svg.view-heat:not(.z-fu) .nat-border-c  { stroke:#e8d8b4; stroke-width:3; stroke-opacity:.55; display:inline; }
+.asia-svg.view-heat:not(.z-fu) .nat-border    { stroke:#3e2408; stroke-width:1.6; stroke-opacity:.92; display:inline; }
+.asia-svg.view-heat .map-hot.heat.sel { stroke:#ffd77a !important; stroke-width:2.4 !important; stroke-opacity:.95 !important; }
+
+/* ===== 选中呼吸光圈（v171）：独立于 .sel 的描边动画层（.sel 描边被 !important 锁死） ===== */
+.sel-pulse { fill:none; stroke:#ffd878; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; stroke-width:2.2; stroke-opacity:0; display:none; }
+.sel-pulse.on { display:inline; animation:selGlow 1.7s ease-in-out infinite; }
+/* v184f 卡顿根治：只呼吸透明度（GPU 合成零重绘）——stroke-width 逐帧变化是几何改动，
+   整个装饰层每帧 CPU 重光栅，手机端尤甚（v184e slice 对齐后栅格区变大，代价暴露） */
+@keyframes selGlow { 0%,100% { stroke-opacity:.18; } 50% { stroke-opacity:.95; } }
+
+/* ===== 悬停信息条（v171，桌面指针）：掠过即见虚实 ===== */
+.map-hover { position:absolute; left:8px; bottom:8px; z-index:5; background:rgba(246,235,205,.94); border:1px solid #a8834a; border-radius:6px; padding:3px 10px; font-size:12px; color:#5c3a18; pointer-events:none; display:none; box-shadow:0 1px 4px rgba(60,30,8,.25); max-width:72%; }
+.map-hover.show { display:block; }
+
+/* ===== 兵牌·进军箭头·战役气泡（v171） ===== */
+.army-chips { position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+.army-ol { position:absolute; inset:0; width:100%; height:100%; }
+.ac-arr-mv { fill:none; stroke:#e8d9b0; stroke-width:1.4; stroke-dasharray:5 4; opacity:.75; animation:acMarch 1.2s linear infinite; }
+.ac-arr-war { fill:none; stroke:#b0381f; stroke-width:2.2; stroke-dasharray:7 5; opacity:.9; animation:acMarch .9s linear infinite; }
+.ac-head-mv { fill:#e8d9b0; opacity:.8; }
+.ac-head-war { fill:#b0381f; }
+@keyframes acMarch { to { stroke-dashoffset:-12; } }
+.army-pins { position:absolute; inset:0; }
+.ac-pin { position:absolute; left:0; top:0; pointer-events:auto; cursor:pointer; display:flex; flex-direction:column; align-items:center;
+  background:linear-gradient(180deg,#8a2a1c,#6d1d12); border:1px solid #e8c87a; border-radius:3px; color:#f6e9c8;
+  font-size:11px; line-height:1.25; padding:1px 4px; box-shadow:0 1px 3px rgba(20,8,2,.5); white-space:nowrap; }
+.ac-pin .ac-row i { font-style:normal; color:#e8c87a; margin-right:2px; font-size:10px; }
+.ac-pin .ac-more { color:#d8b878; font-size:10px; }
+.ac-pin.ac-warn { border-color:#ff9a5a; box-shadow:0 0 5px rgba(255,120,40,.65); }
+.ac-pin.ac-reb { background:linear-gradient(180deg,#3a3226,#241d14); border-color:#9a8a6a; color:#d8cdb4; }
+.ac-pin.ac-reb .ac-row i { color:#c8a878; }
+.army-chips.mini .ac-pin { font-size:9px; padding:0 3px; opacity:.92; }
+.army-chips.mini .ac-pin .ac-row i { font-size:8px; }
+.ac-bub { position:absolute; left:0; top:0; pointer-events:auto; cursor:pointer; display:flex; flex-direction:column; align-items:center;
+  background:rgba(246,235,205,.95); border:1.5px solid #b0381f; border-radius:8px; padding:2px 8px; white-space:nowrap;
+  box-shadow:0 2px 6px rgba(60,20,8,.4); animation:acBub 1.8s ease-in-out infinite; }
+.ac-bub-t { font-size:12px; font-weight:bold; color:#8a2418; }
+.ac-bub-s { font-size:10px; color:#6b5330; }
+@keyframes acBub { 0%,100% { box-shadow:0 0 3px rgba(176,56,31,.35); } 50% { box-shadow:0 0 10px rgba(176,56,31,.8); } }
+/* 拖动地图时兵牌一并隐去，与文字层同例（减每帧合成量） */
+.asia-svg.panning ~ .army-chips, .map-safe-matte:has(.asia-svg.panning) .army-chips { visibility:hidden; }
+
+/* ===== 战线呼吸（v171）：与犹存之敌接壤的明府界线，z-fu 时显 ===== */
+/* v178：战线/选中光圈剥入壳内独立装饰层 #decorSvg——translateZ(0) 自立合成层，
+   动画只重绘此小层，主图近千元素不再陪跑逐帧重光栅（X5 战时掉帧大头） */
+.decor-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; transform:translateZ(0); }
+.fu-frontier { display:none; stroke:#b0381f; stroke-width:1.7; stroke-linecap:round; opacity:.5; }
+.decor-svg.z-fu .fu-frontier { display:block; animation:frontBreathe 2.4s ease-in-out infinite; }
+@keyframes frontBreathe { 0%,100% { opacity:.22; } 50% { opacity:.85; } }
+
+/* ===== 九边/缇骑（v172） ===== */
+.ac-pin.ac-tw { border-left:3px solid #ffd77a; }   /* 镇将在此——兵牌左缘描金 */
+
+/* ===== v192 体验批次 ===== */
+/* 断触兜底：按钮声明 manipulation——免双击缩放延迟，点击不被触控代理误判为拖动 */
+.choice-btn, .btn, .topbar .nav, .nav-drop-item { touch-action:manipulation; }
+body.fake-port .choice-btn, body.fake-port .btn, body.fake-port .topbar .nav, body.fake-port .nav-drop-item,
+body.fake-land .choice-btn, body.fake-land .btn, body.fake-land .topbar .nav, body.fake-land .nav-drop-item { touch-action:manipulation; }
+/* iOS 灵动岛/刘海：遮罩为 fixed，不吃 body 安全区内边距——左右亦须避让 */
+.modal-mask { padding:max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+/* 视图条压东北地名（后金/辽东被遮，玩家在案）：挪至舆图右下缘——南海水面无签；左下为图注/悬签，不与之争 */
+.map-views { top:auto; left:auto; right:12px; bottom:8px; transform:none; }
+/* v232：图例条可收起——横屏条下之国（吕宋等）被遮之诉 */
+.map-views.mv-folded .mv:not(.mv-fold), .map-views.mv-folded .mv-legend { display:none; }
+.map-views .mv-fold { opacity:.85; }
+@media (max-width:820px) and (orientation:portrait) { .map-views { top:auto; left:auto; right:6px; bottom:6px; } }
+@media (orientation:landscape) and (max-height:520px) { .map-views { top:auto; left:auto; right:5px; bottom:4px; } }
+body.portrait-mode .map-views { top:auto; left:auto; right:6px; bottom:6px; }
+
+/* ===== v208 弹窗瘦身 + 触摸热区 ===== */
+/* 横屏矮机（手机横握）：弹窗去肥——字略收、距略紧、题略小，底钮不再被顶出视口 */
+@media (orientation:landscape) and (max-height:560px) {
+  .modal { padding:12px 16px; font-size:14px; line-height:1.7; }
+  .modal h2 { font-size:16px; margin-bottom:6px; padding-bottom:5px; }
+  .modal .report { padding:7px 10px; margin:6px 0; font-size:13px; }
+  .modal .pp-desc { font-size:13px; line-height:1.6; }
+  .choice-btn { padding:8px 12px; margin:5px 0; font-size:14px; min-height:40px; }
+  .btn.small { padding:6px 14px; font-size:13px; margin:4px; }
+}
+/* 竖屏窄机：弹窗左右去边、字收一档 */
+@media (max-width:480px) {
+  .modal { padding:14px 14px; font-size:15px; line-height:1.75; }
+  .modal h2 { font-size:17px; margin-bottom:8px; }
+  .modal .report { font-size:13px; }
+}
+/* 触摸热区：小钮一律不小于 40×56——指头不是笔锋，不再点空 */
+.btn.small { min-height:40px; min-width:56px; box-sizing:border-box; }
+.topbar .nav { min-height:36px; display:inline-flex; align-items:center; }
+.nav-drop-item { min-height:40px; display:flex; align-items:center; }
+.choice-btn { min-height:44px; }
+.tnode { min-height:56px; }
+
+/* v227 暗金弹窗变体：秘宝阁/文王课/指引/存档——向满版暗金看齐 */
+.modal.mg-dark { background:linear-gradient(170deg, rgba(38,26,12,.97), rgba(22,14,6,.97)); border-color:#a8863f; color:#e8d3a8; }
+.modal.mg-dark h2 { color:#f5c96a; border-bottom-color:#a8863f; text-shadow:0 2px 10px rgba(0,0,0,.7); }
+.modal.mg-dark b { color:#f5c96a; }
+.modal.mg-dark .red, .modal.mg-dark .warn { color:#e8846a !important; }
+.modal.mg-dark .report { background:rgba(78,54,22,.38); border-left-color:#c9a227; color:#e8d3a8; }
+.modal.mg-dark .report .who { color:#f0d9a0; }
+.modal.mg-dark .pp-sec { color:#f5c96a; border-left-color:#c9a227; }
+.modal.mg-dark .pp-desc { color:#d8c4a0; }
+.modal.mg-dark .force-card { background:rgba(78,54,22,.38); border-color:#a8863f; }
+.modal.mg-dark .fc-head { color:#f0dcae; }
+.modal.mg-dark .fc-men { color:#e8846a; }
+.modal.mg-dark .fc-note { color:#c9b58a; }
+.modal.mg-dark .choice-btn { background:rgba(78,54,22,.38); border-color:#a8863f; color:#e8d3a8; }
+.modal.mg-dark .choice-btn:hover { background:rgba(110,76,30,.5); border-left-color:#e8846a; box-shadow:0 2px 10px rgba(0,0,0,.5); }
+.modal.mg-dark .choice-btn .hint { color:#c9b58a; }
+.modal.mg-dark .btn.ghost { color:#d8c4a0; border-color:#a8863f; }
+.modal.mg-dark .btn.ghost:hover { background:rgba(110,76,30,.4); }
+.modal.mg-dark .btn:disabled { opacity:.45; }
+.modal.mg-dark .modal-x, .modal.mg-dark .modal-back { color:#e8d3a8; border-color:#a8863f; background:linear-gradient(180deg,#5a3c18,#3d2510); box-shadow:0 1px 4px rgba(0,0,0,.6); }
+.modal.mg-dark .modal-x:hover, .modal.mg-dark .modal-back:hover { color:#f5c96a; border-color:#d9b45a; background:linear-gradient(180deg,#7a5228,#4a2e12); }
+
+/* v232 PC适配档：2K/大屏+鼠标指针——深色底上的棕字一律提亮、字号微增（玩家「2K屏深色背景棕字看不清」在案） */
+@media (min-width:1280px) and (pointer:fine){
+  body { font-size:15px; }
+  .modal .report { font-size:14px; line-height:1.85; }
+  .pp-desc { font-size:13px; line-height:1.8; }
+  .hint, .fc-note, .pp-opcost { font-size:12.5px; }
+  /* 暗金弹窗：棕字提亮一档，深底不再糊 */
+  .modal.mg-dark .pp-desc { color:#e8d6b0; }
+  .modal.mg-dark .report { color:#f2e0b8; }
+  .modal.mg-dark .fc-note { color:#dccaa0; }
+  .modal.mg-dark .choice-btn .hint { color:#dccaa0; }
+  .modal.mg-dark .fc-men { color:#f09a80; }
+  /* 羊皮纸浅底：浅棕小字加深，对比到位 */
+  .pp-opcost, .fc-note, .prov-panel .hint { color:#6f5426; }
+  .choice-btn .hint { color:#7a5c2a; }
+  /* 弹窗加宽少许，长文不挤 */
+  .modal { max-width:min(860px, 92vw); }
+}

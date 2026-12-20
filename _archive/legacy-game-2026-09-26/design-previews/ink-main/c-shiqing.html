@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群雄 · 主界面预览 C 石青山河</title>
+<style>
+/* ═══════════════════════════════════════════════════════
+   C「石青山河」 — 淡石青次级层 · 朱砂唯一强强调 · 山河纵深
+   构图：取消右栏 → 底部通栏「山河带」横贯全宽（天下大势七格 + 政事两组）
+        上部 = 左势力行动栏 + 整幅地图（地图至右缘，占面积最大）
+   ═══════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+:root{
+  --font-serif:"Songti SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  --paper:#eef1f0;      /* 微冷纸地 */
+  --panel:#f7f9f8;
+  --panel-2:#e7eded;
+  --sunk:#dfe7e8;
+  --q-wash:#e0eaec;     /* 石青淡面（次级信息层） */
+  --q-1:#204a56;        /* 石青深：条/框 */
+  --q-2:#3d6f7e;        /* 石青中 */
+  --q-3:#5f92a1;        /* 石青浅：条端 */
+  --ink-1:#11171a;
+  --ink-2:#2f3a3e;
+  --ink-3:#4f5c60;      /* 6.1:1 */
+  --ink-4:#5d6b6f;      /* 4.9:1 */
+  --hair:#cdd8d9;
+  --hair-2:#aab9bc;
+  --red:#c23b22;        /* 朱砂：唯一饱和强色 */
+  --red-ink:#a82f18;    /* 6.0:1 on paper */
+  --top-h:44px;--nav-h:44px;--band-h:172px;--left-w:296px;
+}
+html{color-scheme:light;background:var(--paper)}
+body{
+  font-family:var(--font-sans);font-size:13px;line-height:1.65;
+  color:var(--ink-2);background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+b,strong{font-weight:600}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;font-weight:normal}
+.serif,.era,.sec,.prov-name,.pname,.af-tag,.lh-label{font-family:var(--font-serif)}
+
+#app{
+  display:grid;height:100vh;width:100vw;
+  grid-template-rows:var(--top-h) minmax(0,1fr) var(--band-h) var(--nav-h);
+  grid-template-columns:var(--left-w) 1fr;
+  grid-template-areas:"top top" "left map" "band band" "nav nav";
+  background:var(--paper);
+}
+#app>*{min-height:0}
+
+/* ── 顶栏 ── */
+.topbar{
+  grid-area:top;display:flex;align-items:center;
+  background:var(--panel);border-bottom:1px solid var(--hair-2);
+  padding:0 16px;min-width:0;z-index:30;
+}
+.brand{
+  margin:0 13px 0 0;padding:0;white-space:nowrap;
+  font-family:var(--font-serif);font-size:16.5px;font-weight:600;
+  letter-spacing:5px;color:var(--q-1);line-height:1;
+}
+.era{
+  display:flex;align-items:center;gap:7px;white-space:nowrap;
+  font-family:var(--font-serif);font-size:14.5px;letter-spacing:2px;color:var(--ink-1);
+  padding-right:14px;margin-right:4px;border-right:1px solid var(--hair);
+}
+.era .dyn,.era .season{color:var(--ink-3);font-size:12.5px;letter-spacing:1px}
+.era b{font-weight:600}
+.res{display:flex;align-items:center;flex:1;min-width:0;overflow:hidden}
+.res-item{
+  display:flex;align-items:baseline;gap:5px;white-space:nowrap;
+  padding:0 14px;min-height:24px;line-height:24px;
+  font-size:12.5px;color:var(--ink-3);
+  border-right:1px solid var(--hair);
+}
+.res-item .rk{font-family:var(--font-serif);letter-spacing:1px;color:var(--q-1)}
+.res-item b{font-size:15.5px;color:var(--ink-1);letter-spacing:.3px;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.res-item .unit{font-size:11.5px;color:var(--ink-4)}
+.ap{
+  margin-left:auto;padding-left:16px;white-space:nowrap;
+  font-size:12px;color:var(--ink-3);letter-spacing:1px;
+}
+.ap b{font-size:15px;color:var(--ink-1);margin:0 3px;font-variant-numeric:tabular-nums}
+.ap .q{color:var(--q-1)}
+
+/* ── 左：选中势力 + 行动（条目式，含取舍成本） ── */
+.left{
+  grid-area:left;display:flex;flex-direction:column;min-width:0;
+  background:var(--panel);border-right:1px solid var(--hair-2);z-index:20;
+}
+.left-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 15px 7px;border-bottom:2px solid var(--q-1);
+  background:var(--panel-2);flex-shrink:0;
+}
+.lh-label{font-size:11.5px;letter-spacing:4px;color:var(--q-1)}
+.lh-name{font-family:var(--font-serif);font-size:16px;letter-spacing:4px;color:var(--ink-1)}
+.left-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px 15px 8px;
+  scrollbar-width:thin;scrollbar-color:var(--hair-2) var(--panel)}
+.left-scroll::-webkit-scrollbar{width:8px}
+.left-scroll::-webkit-scrollbar-track{background:var(--panel)}
+.left-scroll::-webkit-scrollbar-thumb{background:var(--hair-2);border-radius:4px}
+
+.prov-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.prov-name{font-family:var(--font-serif);font-size:28px;letter-spacing:8px;color:var(--ink-1);line-height:1.15}
+.prov-sub{font-size:11.5px;letter-spacing:2px;color:var(--ink-3);margin-top:4px}
+.seal{
+  width:32px;height:32px;flex-shrink:0;margin-top:3px;display:grid;place-items:center;
+  font-family:var(--font-serif);font-size:18px;color:#fff;
+  background:var(--red);border:1px solid var(--red-ink);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);
+}
+.blurb{
+  margin:6px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sec{
+  display:flex;align-items:center;gap:9px;
+  margin:13px 0 7px;font-family:var(--font-serif);
+  font-size:13px;letter-spacing:5px;color:var(--ink-1);
+}
+.sec::before{content:"";width:6px;height:6px;background:var(--red);border-radius:1px;flex-shrink:0}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--hair-2),transparent)}
+
+.act-list{display:flex;flex-direction:column;border-top:1px solid var(--hair)}
+.act-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;text-align:left;padding:8px 10px;
+  border-bottom:1px solid var(--hair);background:transparent;
+  transition:background .15s;
+}
+.act-row .lbl{font-family:var(--font-serif);font-size:15px;letter-spacing:6px;color:var(--ink-1)}
+.act-row .cost{font-size:11px;letter-spacing:1px;color:var(--ink-4);
+  font-variant-numeric:tabular-nums}
+.act-row:hover{background:var(--q-wash)}
+.act-row.primary{
+  background:var(--red);border-bottom-color:var(--red-ink);
+}
+.act-row.primary .lbl{color:#fff}
+.act-row.primary .cost{color:#fff}
+.act-row.primary:hover{background:#a82f18}
+.act-row.danger .lbl{color:var(--red-ink)}
+.act-row.danger{box-shadow:inset 3px 0 0 var(--red)}
+
+.occ-row{display:flex;align-items:center;gap:8px;margin-top:9px}
+.occ-btn{
+  flex:1;font-size:13px;letter-spacing:4px;padding:6px 6px 5px;
+  color:var(--ink-2);background:var(--q-wash);border:1px solid var(--q-2);
+}
+.occ-btn:hover{background:#d3e2e6}
+.occ-btn.is-direct{color:#fff;background:var(--red);border-color:var(--red-ink)}
+.occ-btn.is-vassal{color:#fff;background:var(--q-1);border-color:var(--q-1)}
+.occ-state{font-size:11px;color:var(--ink-3);letter-spacing:1px;white-space:nowrap}
+
+/* 地方状态：双列数据格 */
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.kv{
+  display:flex;justify-content:space-between;align-items:baseline;gap:6px;
+  padding:5px 0;border-bottom:1px dashed var(--hair);font-size:12.5px;
+}
+.kv .k{color:var(--ink-3);letter-spacing:1px;flex-shrink:0}
+.kv .v{color:var(--ink-1);text-align:right;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.kv .v.dim{color:var(--ink-3);font-size:12px}
+.kv-stack{grid-column:1/-1;display:block}
+.kv-stack .kv-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.meter{height:5px;margin-top:4px;background:var(--q-wash);border:1px solid var(--hair-2);overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--q-3),var(--q-1));
+  transition:width .25s ease-out}
+.meter.good i{background:linear-gradient(90deg,#5f92a1,#204a56)}
+.meter.mid i{background:linear-gradient(90deg,#8a9a9e,#4f5c60)}
+.meter.bad i{background:linear-gradient(90deg,#d8705c,var(--red))}
+
+.force-list{display:flex;flex-direction:column;gap:5px}
+.force{
+  display:flex;justify-content:space-between;gap:8px;
+  padding:5px 9px;background:var(--q-wash);
+  border:1px solid var(--hair);font-size:12.5px;
+}
+.force .fn{color:var(--ink-3)}
+.force .fv{color:var(--ink-1);font-variant-numeric:tabular-nums}
+.left-foot{
+  flex-shrink:0;padding:8px 12px 9px;background:var(--panel-2);
+  border-top:1px solid var(--hair-2);
+}
+.foot-row{display:flex;gap:6px}
+.foot-btn{
+  flex:1;font-size:12.5px;letter-spacing:3px;padding:6px 4px 5px;
+  color:var(--ink-2);background:var(--panel);border:1px solid var(--hair-2);
+}
+.foot-btn:hover{border-color:var(--q-1);color:var(--q-1)}
+.foot-btn.primary{color:#fff;background:var(--red);border-color:var(--red-ink)}
+.foot-btn.primary:hover{background:#a82f18}
+
+/* ── 中：整幅地图（占面积最大） ── */
+.map-pane{
+  grid-area:map;position:relative;min-width:0;min-height:0;overflow:hidden;
+  background:var(--sunk);
+}
+.map-frame{
+  position:absolute;inset:12px;overflow:hidden;
+  background:linear-gradient(165deg,#eef1ec 0%,#e4eae4 55%,#dae2dc 100%);
+  box-shadow:0 0 0 1px var(--hair-2),0 0 0 5px var(--paper),0 0 0 6px var(--q-1);
+}
+.map-zoom{position:absolute;inset:0;overflow:hidden}
+/* meet：整幅位图四边完整（含左上竖题款），空余带以石青纸底衬填，非留白 */
+#map{display:block;width:100%;height:100%;cursor:crosshair;
+  background-color:#e6ebe6;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(32,74,86,.055) 0 1px,rgba(32,74,86,0) 1px 7px),
+    linear-gradient(165deg,#eef1ec 0%,#e4eae4 55%,#dae2dc 100%);
+  filter:saturate(.82) brightness(1)}
+.map-frame::before{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:rgba(74,124,140,.10);
+}
+.map-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;
+  background:radial-gradient(ellipse 82% 86% at 50% 48%,
+    rgba(0,0,0,0) 58%,rgba(24,44,52,.06) 84%,rgba(24,44,52,.14) 100%);
+}
+.safe-corner{position:absolute;width:14px;height:14px;pointer-events:none;z-index:5;
+  border:1.5px solid rgba(32,74,86,.55)}
+.safe-corner.tl{left:8px;top:8px;border-right:none;border-bottom:none}
+.safe-corner.tr{right:8px;top:8px;border-left:none;border-bottom:none}
+.safe-corner.bl{left:8px;bottom:8px;border-right:none;border-top:none}
+.safe-corner.br{right:8px;bottom:8px;border-left:none;border-top:none}
+.map-note,.variant-mark{
+  position:absolute;bottom:9px;z-index:6;
+  font-size:11px;letter-spacing:1.5px;padding:3px 9px;
+  background:rgba(247,249,248,.92);border:1px solid var(--q-2);
+  color:var(--ink-3);pointer-events:none;
+}
+.map-note{left:9px}
+.variant-mark{right:9px;font-family:var(--font-serif);color:var(--q-1);letter-spacing:3px}
+
+#tip{
+  position:absolute;z-index:9;min-width:180px;max-width:250px;display:none;
+  pointer-events:none;background:rgba(247,249,248,.97);
+  border:1px solid var(--q-1);padding:8px 11px;color:var(--ink-2);
+  font-size:12px;line-height:1.6;box-shadow:0 8px 24px rgba(24,44,52,.18);
+}
+#tip h4{font-family:var(--font-serif);font-size:16px;letter-spacing:3px;color:var(--ink-1);margin-bottom:2px}
+#tip .tag{font-size:10px;letter-spacing:1px;color:var(--red-ink);margin-left:5px}
+#tip .tag.k{color:var(--q-2);margin-left:0}
+#tip .row{color:var(--ink-3)}
+#tip .row b{color:var(--ink-1);font-weight:600}
+#tip .bl{margin-top:4px;padding-top:4px;border-top:1px dashed var(--hair-2);
+  color:var(--ink-4);font-size:11px;line-height:1.55}
+
+/* ── 底部通栏「山河带」：天下大势七格 + 政事 ── */
+.right{
+  grid-area:band;display:flex;flex-direction:row;min-width:0;min-height:0;
+  background:var(--q-wash);border-top:1px solid var(--q-1);
+  border-bottom:1px solid var(--hair-2);z-index:20;
+}
+.power{flex:1.55;min-width:0;padding:9px 16px 8px;border-right:1px solid var(--hair-2)}
+.affairs{flex:1;min-width:0;padding:9px 14px 8px;display:flex;flex-direction:column}
+.right .sec{margin-top:0;margin-bottom:7px}
+.band-cap{margin-left:auto;font-size:10.5px;letter-spacing:2px;color:var(--q-1);
+  font-family:var(--font-sans)}
+.power-list{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.prow{
+  display:flex;flex-direction:column;gap:3px;text-align:left;
+  padding:6px 8px 7px;background:var(--panel);
+  border:1px solid var(--hair-2);transition:border-color .15s,background .15s;
+}
+.prow:hover{border-color:var(--q-1);background:#fff}
+.prank{font-family:var(--font-serif);font-size:10.5px;letter-spacing:1px;color:var(--q-2)}
+.pname{font-family:var(--font-serif);font-size:19px;letter-spacing:3px;color:var(--ink-1);line-height:1.1}
+.pmeta{font-size:10.5px;color:var(--ink-4);letter-spacing:.5px;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.pbar{height:6px;background:var(--sunk);border:1px solid var(--hair);margin-top:1px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--q-3),var(--q-1))}
+.pval{font-size:13.5px;color:var(--ink-1);font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1}
+.pval small{font-size:10px;color:var(--ink-4);margin-left:2px}
+.prow.is-player .pname{color:var(--red-ink)}
+.prow.is-sel{border-color:var(--red);background:#fff;box-shadow:inset 0 -3px 0 var(--red)}
+.prow.is-sel .pbar i{background:linear-gradient(90deg,#d8705c,var(--red))}
+
+.affair-list{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px;
+  overflow:hidden;align-content:start;
+}
+.af-item{padding:3px 0;min-width:0}
+.af-time{font-family:var(--font-serif);font-size:11px;color:var(--q-1);margin-right:6px}
+.af-tag{
+  display:inline-block;font-size:10px;letter-spacing:1.5px;color:var(--red-ink);
+  border:1px solid rgba(194,59,34,.5);padding:0 4px;margin-right:5px;vertical-align:1px;
+}
+.af-text{display:block;font-size:11.5px;line-height:1.55;color:var(--ink-2);
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ── 底：导航 ── */
+.navbar{
+  grid-area:nav;display:flex;align-items:center;
+  background:var(--panel);border-top:1px solid var(--hair-2);
+  padding:0 16px;min-width:0;z-index:30;
+}
+#navItems{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow:hidden;
+  justify-content:center}
+.nav-item{
+  font-family:var(--font-serif);font-size:14px;letter-spacing:3px;
+  padding:5px 13px 4px;color:var(--ink-3);white-space:nowrap;flex-shrink:0;
+  border:1px solid transparent;transition:all .15s;
+}
+.nav-item .ico{font-size:12px;margin-right:5px;color:var(--q-2);font-family:var(--font-sans)}
+.nav-item:hover{color:var(--q-1);border-color:var(--hair-2);background:var(--q-wash)}
+.nav-item.on{color:#fff;background:var(--red);border-color:var(--red-ink)}
+.nav-item.on .ico{color:#ffd9d0}
+.nav-item.emph{color:var(--ink-1);border-color:var(--hair-2);background:var(--panel-2)}
+.nav-item.emph .ico{color:var(--red)}
+.nav-tools{display:flex;gap:6px;flex-shrink:0;margin-left:12px;
+  padding-left:14px;border-left:1px solid var(--hair)}
+.nav-tool{
+  font-size:12px;letter-spacing:2px;padding:4px 10px 3px;
+  color:var(--ink-3);border:1px solid var(--hair-2);background:var(--panel-2);
+}
+.nav-tool:hover{color:var(--q-1);border-color:var(--q-2)}
+.nav-tool.on{color:var(--red-ink);border-color:var(--red);background:rgba(194,59,34,.08)}
+
+/* ── toast ── */
+#toasts{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:120;
+  display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{
+  font-size:13px;letter-spacing:2px;padding:8px 18px;text-align:center;
+  background:rgba(17,23,26,.92);color:var(--ink-1);border:1px solid var(--q-1);
+  animation:toastIn .18s ease-out;
+}
+.toast.is-out{opacity:0;transition:opacity .3s}
+@keyframes toastIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* ── 1280×800 ── */
+@media (max-width:1440px){
+  :root{--left-w:284px;--band-h:160px}
+  .prov-name{font-size:25px;letter-spacing:6px}
+  .pname{font-size:17px}
+  .power-list{gap:6px}
+}
+@media (max-height:1040px){
+  .sec{margin:10px 0 5px}
+  .act-row{padding:6px 9px}
+  .kv{padding:4px 0}
+  .force{padding:4px 9px}
+  .force-list{gap:4px}
+  .occ-row{margin-top:7px}
+  .occ-btn{padding:5px 6px 4px}
+  .blurb{margin-top:4px}
+  .prov-sub{margin-top:3px}
+  .left-scroll{padding-top:10px;padding-bottom:6px}
+  .affairs{padding:7px 14px 6px}
+  .affair-list{gap:2px 10px}
+  .af-item{padding:1px 0}
+}
+@media (max-height:900px){
+  :root{--band-h:152px}
+  .left-scroll{padding:9px 13px 7px}
+  .prov-name{font-size:24px;letter-spacing:6px}
+  .sec{margin:10px 0 6px;font-size:12.5px;letter-spacing:4px}
+  .act-row{padding:6px 9px}
+  .kv{padding:4px 0;font-size:12px}
+  .force{padding:4px 8px}
+  .blurb{display:none}
+  .pname{font-size:16px}
+}
+@media (max-height:820px){
+  #forcesSec,#pForces{display:none}
+  .act-row{padding:4px 9px}
+  .kv{padding:3px 0}
+  .sec{margin:8px 0 4px}
+  .occ-btn{padding:4px 6px 3px}
+  .affair-list{gap:2px 8px}
+  .af-item{padding:1px 0}
+  .af-text{font-size:11px;line-height:1.4}
+  .affairs{padding:6px 10px 5px}
+  .right .sec{margin-bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ 顶栏 ═══ -->
+  <header class="topbar">
+    <h1 class="brand" title="界面标题（舆图位图内竖题款为原图像素，未改动）">群雄争霸</h1>
+    <div class="era" title="预览占位纪年（未锁定具体历史年份）"><span class="dyn">战国</span><span>·</span><b>秦</b><span class="season">元年 · 春</span></div>
+    <div class="res" id="resBar" aria-label="国家级资源（四项）">
+      <div class="res-item" title="银两"><span class="rk">银两</span><b>480</b><span class="unit">万</span></div>
+      <div class="res-item" title="粮仓"><span class="rk">粮仓</span><b>400</b><span class="unit">万石</span></div>
+      <div class="res-item" title="兵力"><span class="rk">兵力</span><b>23.5</b><span class="unit">万</span></div>
+      <div class="res-item" title="名望"><span class="rk">名望</span><b>65</b></div>
+    </div>
+    <div class="ap"><span class="q">秦</span> · 行动点<b>3</b>/5</div>
+  </header>
+
+  <!-- ═══ 左：选中势力 + 行动 ═══ -->
+  <aside class="left" id="leftPanel" aria-label="疆域明细">
+    <div class="left-head">
+      <span class="lh-label">疆域明细</span>
+      <span class="lh-name" id="headName">秦</span>
+    </div>
+    <div class="left-scroll">
+      <div class="prov-head">
+        <div>
+          <div class="prov-name" id="pName">秦</div>
+          <div class="prov-sub" id="pSub">西陲强国 · 伯国</div>
+        </div>
+        <div class="seal" id="pSeal">秦</div>
+      </div>
+      <p class="blurb" id="pBlurb">据崤函之固、拥雍州之地，东向以争天下。</p>
+
+      <div class="sec">本省军政<span class="sec-line"></span></div>
+      <div class="act-list">
+        <button type="button" class="act-row primary" data-op="recruit">
+          <span class="lbl">征 兵</span><span class="cost">银 5 · 粮 2</span>
+        </button>
+        <button type="button" class="act-row" data-op="move">
+          <span class="lbl">移防</span><span class="cost">银 2</span>
+        </button>
+        <button type="button" class="act-row" data-op="relief">
+          <span class="lbl">赈灾</span><span class="cost">粮 8</span>
+        </button>
+        <button type="button" class="act-row danger" data-op="rebel">
+          <span class="lbl">平叛</span><span class="cost">银 6</span>
+        </button>
+        <button type="button" class="act-row" data-op="general">
+          <span class="lbl">换将</span><span class="cost">威 3</span>
+        </button>
+      </div>
+      <div class="occ-row">
+        <button type="button" class="occ-btn" id="pOccBtn">占 领</button>
+        <span class="occ-state" id="pOccState">当前：无</span>
+      </div>
+
+      <div class="sec">地方状态<span class="sec-line"></span></div>
+      <div class="kv-grid">
+        <div class="kv"><span class="k">人口</span><span class="v" id="pPop">480万</span></div>
+        <div class="kv"><span class="k">动乱</span><span class="v" id="pUnrest">28</span></div>
+        <div class="kv kv-stack">
+          <div class="kv-line"><span class="k">民心</span><span class="v" id="pMorale">66 · 赈灾/减乱可升</span></div>
+          <div class="meter mid" id="pMoraleBar"><i style="width:66%"></i></div>
+        </div>
+        <div class="kv"><span class="k">城防等级</span><span class="v" id="pFort">8</span></div>
+        <div class="kv"><span class="k">税粮（岁）</span><span class="v" id="pTax">72万石</span></div>
+        <div class="kv" style="grid-column:1/-1"><span class="k">驻军</span><span class="v dim" id="pGarrison">秦军 10.2万；机动力量 5.1万</span></div>
+      </div>
+
+      <div class="sec" id="forcesSec">驻军<span class="sec-line"></span></div>
+      <div class="force-list" id="pForces">
+        <div class="force"><span class="fn">秦部伍</span><span class="fv">10.2 万</span></div>
+        <div class="force"><span class="fn">机动力量</span><span class="fv">5.1 万</span></div>
+        <div class="force"><span class="fn">城防丁壮</span><span class="fv">4.0 万</span></div>
+      </div>
+    </div>
+    <div class="left-foot">
+      <div class="foot-row">
+        <button type="button" class="foot-btn primary" data-op="edict">下旨</button>
+        <button type="button" class="foot-btn" data-op="inspect">巡视</button>
+        <button type="button" class="foot-btn" data-op="more">···</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ 中：整幅地图 ═══ -->
+  <main class="map-pane" aria-label="天下舆图">
+    <div class="map-frame">
+      <div class="map-zoom">
+        <svg id="map" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet">
+          <image id="mapBg" x="0" y="0" width="1536" height="1024" href="../../无错.png"></image>
+          <g id="borderLayer" fill="none" pointer-events="none"></g>
+          <image id="dominionTint" x="0" y="0" width="1536" height="1024" opacity="0.82"></image>
+          <image id="hitHighlight" x="0" y="0" width="1536" height="1024" opacity="1"></image>
+        </svg>
+      </div>
+      <span class="safe-corner tl"></span><span class="safe-corner tr"></span>
+      <span class="safe-corner bl"></span><span class="safe-corner br"></span>
+      <div id="tip" role="tooltip"></div>
+      <div class="map-note">朱线为国界 · 点击疆域同步左栏</div>
+      <div class="variant-mark">C 石青山河</div>
+    </div>
+  </main>
+
+  <!-- ═══ 底：山河带（天下大势 + 政事） ═══ -->
+  <aside class="right" aria-label="天下大势与政事">
+    <section class="power">
+      <div class="sec">天下大势<span class="sec-line"></span><span class="band-cap">七雄 · 兵员</span></div>
+      <div class="power-list" id="powerList"></div>
+    </section>
+    <section class="affairs">
+      <div class="sec">政事记要<span class="sec-line"></span><span class="band-cap">六条</span></div>
+      <div class="affair-list" id="affairList"></div>
+    </section>
+  </aside>
+
+  <!-- ═══ 底：导航 ═══ -->
+  <nav class="navbar" aria-label="主导航">
+    <div id="navItems"></div>
+    <div class="nav-tools">
+      <button type="button" class="nav-tool" data-tool="save">存档</button>
+      <button type="button" class="nav-tool on" data-tool="audio">乐·开</button>
+      <button type="button" class="nav-tool" data-tool="help">图例</button>
+    </div>
+  </nav>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="../../map-mask.js"></script>
+<script src="../../map-borders.js"></script>
+<script src="ink-data.js"></script>
+<script>
+/* C 石青山河：冷调聚光 — 石青压四周，选中区留白，边界用深石青 */
+window.INK_CFG = {
+  dim: [[0, "rgba(16,42,50,0.16)"], [0.65, "rgba(16,42,50,0.24)"], [1, "rgba(12,34,42,0.34)"]],
+  edgeIn: "#0f2f39",
+  edgeOut: "rgba(12,34,42,0.55)",
+  glow: [[0, "rgba(240,250,252,0.18)"], [0.45, "rgba(226,242,246,0.08)"], [1, "rgba(220,240,244,0)"]]
+};
+</script>
+<script src="ink-core.js"></script>
+</body>
+</html>

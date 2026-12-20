@@ -1,0 +1,196 @@
+{
+  "ok": true,
+  "page": "file:///C:/Users/Administrator/Desktop/qunxiong/qunxiong-main-ui.design/pages/game-shell.html?cb=1790385707684",
+  "checks": {
+    "noJsErrors": true,
+    "noLocal404": true,
+    "bitmapLoaded": true,
+    "maskReady": true,
+    "bordersDrawn": true,
+    "fullMapVisible1536": true,
+    "titleVisible1536": true,
+    "fullMapVisible1280": true,
+    "titleVisible1280": true,
+    "clickQin": true,
+    "hoverWorks": true
+  },
+  "errors": [],
+  "localFailed": [],
+  "remoteFailed": [],
+  "local4xx": [],
+  "probes": {
+    "1536x1024": {
+      "loaded": true,
+      "maskStarted": true,
+      "maskFailed": false,
+      "hasMAP": true,
+      "hasMASK": true,
+      "nations": 32,
+      "provEmpty": true,
+      "natLen": 13177,
+      "borderPaths": 2,
+      "borderStrokes": [
+        "#6c1a10",
+        "#d8402f"
+      ],
+      "borderDrawn": 2,
+      "par": "xMidYMid meet",
+      "fullVisible": true,
+      "cartVisible": true,
+      "imgBox": {
+        "left": 86,
+        "right": 1290,
+        "top": 109.66666666666663,
+        "bottom": 912.3333333333333
+      },
+      "cartBox": {
+        "left": 97.7578125,
+        "right": 156.546875,
+        "top": 117.5052083333333,
+        "bottom": 343.25520833333326
+      },
+      "frame": {
+        "left": 86,
+        "right": 1290,
+        "top": 48,
+        "bottom": 974
+      },
+      "brand": "群雄争霸",
+      "resources": [
+        {
+          "key": "silver",
+          "title": "帑藏",
+          "text": "银 480万"
+        },
+        {
+          "key": "neichu",
+          "title": "内帑",
+          "text": "帑 内帑60万"
+        },
+        {
+          "key": "grain",
+          "title": "粮储",
+          "text": "石 400万石"
+        },
+        {
+          "key": "troops",
+          "title": "兵马",
+          "text": "兵 23.5万"
+        },
+        {
+          "key": "prestige",
+          "title": "威望",
+          "text": "威 65"
+        },
+        {
+          "key": "mood",
+          "title": "人心",
+          "text": "心 精尚可"
+        }
+      ],
+      "leftName": "未选",
+      "leftRid": 0,
+      "navCount": 10,
+      "hrefBg": "../assets/无错.png",
+      "hlHref": ""
+    },
+    "1280x800": {
+      "loaded": true,
+      "maskStarted": true,
+      "maskFailed": false,
+      "hasMAP": true,
+      "hasMASK": true,
+      "nations": 32,
+      "provEmpty": true,
+      "natLen": 13177,
+      "borderPaths": 2,
+      "borderStrokes": [
+        "#6c1a10",
+        "#d8402f"
+      ],
+      "borderDrawn": 2,
+      "par": "xMidYMid meet",
+      "fullVisible": true,
+      "cartVisible": true,
+      "imgBox": {
+        "left": 86,
+        "right": 1034,
+        "top": 82.99999999999997,
+        "bottom": 715
+      },
+      "cartBox": {
+        "left": 95.2578125,
+        "right": 141.546875,
+        "top": 89.17187499999997,
+        "bottom": 266.921875
+      },
+      "frame": {
+        "left": 86,
+        "right": 1034,
+        "top": 48,
+        "bottom": 750
+      },
+      "brand": "群雄争霸",
+      "resources": [
+        {
+          "key": "silver",
+          "title": "帑藏",
+          "text": "银 480万"
+        },
+        {
+          "key": "neichu",
+          "title": "内帑",
+          "text": "帑 内帑60万"
+        },
+        {
+          "key": "grain",
+          "title": "粮储",
+          "text": "石 400万石"
+        },
+        {
+          "key": "troops",
+          "title": "兵马",
+          "text": "兵 23.5万"
+        },
+        {
+          "key": "prestige",
+          "title": "威望",
+          "text": "威 65"
+        },
+        {
+          "key": "mood",
+          "title": "人心",
+          "text": "心 精尚可"
+        }
+      ],
+      "leftName": "未选",
+      "leftRid": 0,
+      "navCount": 10,
+      "hrefBg": "../assets/无错.png",
+      "hlHref": ""
+    }
+  },
+  "bitmap": {
+    "ok": true,
+    "w": 1536,
+    "h": 1024
+  },
+  "clickResult": {
+    "found": true,
+    "rid": 17,
+    "leftRid": 17,
+    "miniName": "秦",
+    "highlightPainted": true,
+    "hlLen": 1015546
+  },
+  "hoverResult": {
+    "hoverRid": 1,
+    "tip": "北狄[势力]\n    形势：漠北诸部 · 游牧\n    兵员 9万 · 民心 55 · 动乱 40\n  阴山以北雪原诸部"
+  },
+  "other": {
+    "x": 94,
+    "y": 98,
+    "name": "北狄",
+    "rid": 1
+  }
+}

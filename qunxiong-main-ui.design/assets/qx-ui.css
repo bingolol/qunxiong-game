@@ -1,0 +1,265 @@
+/* ═══════════════════════════════════════════════════════════
+   《群雄》战国玩法 Demo · UI 层样式 qx-ui.css
+   —— 仅新增面板内容样式，复用 game-shell 既有主题变量
+   （--gold / --ink / --line / --btn / --red-hi 等），保持水墨鎏金风。
+   ═══════════════════════════════════════════════════════════ */
+
+/* 宽面板（情报/官员/结算季报等多列内容） */
+.modal-card.wide{width:min(780px,94vw)}
+
+/* ── 通用按钮（语义：base=执行 · primary=确认/推进 · ghost=次要跳转 · danger=破坏） ── */
+.qx-btn{
+  font-size:13px;letter-spacing:2px;padding:7px 16px 6px;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--btn-a),var(--btn-b));
+  border:1px solid var(--line2);border-radius:3px;
+  transition:color .12s,border-color .12s,background .12s;
+}
+.qx-btn:hover{
+  color:var(--gold-hi);border-color:var(--gold);
+  background:rgba(255,220,140,.07);filter:none;
+}
+.qx-btn:active{transform:translateY(1px)}
+.qx-btn.ghost{color:var(--ink-dim);background:transparent;border-color:var(--line)}
+.qx-btn.ghost:hover{color:var(--gold-hi);border-color:var(--line2);background:transparent}
+/* 确认/推进（提出 · 季末结算 · 进入下一季）＝朱砂印章，红色只给这一步 */
+.qx-btn.primary{
+  color:var(--on-text);
+  background:linear-gradient(180deg,var(--on-a),var(--on-b));
+  border-color:var(--on-border);
+}
+.qx-btn.primary:hover{filter:brightness(1.12);border-color:var(--on-border)}
+/* 破坏性（重新开局）：描边而非实心，避免与「确认」同款红块混淆 */
+.qx-btn.danger{
+  color:#e08070;background:rgba(120,40,30,.22);
+  border-color:#a04030;
+}
+.qx-btn.danger:hover{
+  color:#ffd8cc;border-color:var(--danger-border);
+  background:rgba(150,50,36,.34);filter:none;
+}
+.qx-btn:disabled{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+.qx-btn:disabled:hover{
+  color:var(--ink-dim);border-color:var(--line2);
+  background:rgba(0,0,0,.2);filter:none;
+}
+.qx-btn.primary:disabled:hover{background:linear-gradient(180deg,var(--on-a),var(--on-b))}
+.qx-btn-sm{font-size:12px;padding:5px 10px 4px;letter-spacing:1px}
+
+/* ── 小徽章 / 成本片 ── */
+.qx-chip{
+  display:inline-block;font-size:11px;letter-spacing:.5px;
+  padding:1px 7px;margin:2px 4px 2px 0;
+  color:var(--gold-hi);background:rgba(0,0,0,.3);
+  border:1px solid var(--line);border-radius:9px;
+  font-family:system-ui,sans-serif;
+}
+.qx-chip.ap{color:#ffe6a8;border-color:var(--line2)}
+.qx-chip.cost{color:#e8b060}
+.qx-chip.free{color:#9fb89a;border-color:#4a6a4c}
+.qx-chip.bad{color:#e08070;border-color:#8a4030}
+.qx-chip.ok{color:#9fd0a0;border-color:#4a7a50}
+
+/* ── 顶栏危险态补充（ap/pop 沿用 is-warn/is-danger） ── */
+.res-item.is-warn .unit,.res-item.is-danger .unit{color:inherit;opacity:.85}
+
+/* ── 行动卡片 ── */
+.qx-act{
+  border:1px solid rgba(140,100,50,.35);border-radius:4px;
+  background:linear-gradient(180deg,rgba(255,220,140,.04),rgba(0,0,0,.16));
+  padding:10px 12px;margin-bottom:9px;
+}
+.qx-act.is-blocked{border-color:rgba(160,70,50,.45)}
+.qx-act-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qx-act-name{
+  font-family:var(--font-serif);font-size:15px;letter-spacing:3px;
+  color:var(--title);
+}
+.qx-act-desc{font-size:12.5px;line-height:1.75;color:var(--ink-dim);margin:5px 0 3px}
+.qx-act-effects{font-size:12px;line-height:1.8;color:var(--ink)}
+.qx-act-effects .e{display:block;color:var(--gold-hi)}
+.qx-act-foot{display:flex;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+.qx-block{
+  font-size:12px;color:#e08070;margin-top:5px;line-height:1.7;
+  border-left:2px solid #8a4030;padding-left:8px;
+}
+
+/* ── 朝议 ── */
+.qx-delib{
+  border:1px solid rgba(180,130,60,.45);border-radius:4px;
+  background:linear-gradient(180deg,rgba(255,220,140,.06),rgba(0,0,0,.18));
+  padding:12px 14px;margin-bottom:11px;
+}
+.qx-delib-title{
+  font-family:var(--font-serif);font-size:16px;letter-spacing:4px;
+  color:var(--gold-hi);display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.qx-delib-tag{
+  font-size:10px;letter-spacing:1px;color:var(--red-hi);
+  border:1px solid rgba(200,80,50,.5);border-radius:2px;padding:1px 6px;
+  font-family:system-ui,sans-serif;
+}
+.qx-delib-text{font-size:13px;line-height:1.8;color:var(--ink);margin:7px 0 9px}
+.qx-opt{
+  display:block;width:100%;text-align:left;margin-top:7px;
+  padding:8px 12px;border-radius:3px;
+  color:var(--ink);background:var(--btn);
+  border:1px solid var(--line2);
+}
+.qx-opt:hover{filter:brightness(1.14);color:var(--gold-hi);border-color:var(--gold)}
+.qx-opt b{
+  display:block;font-weight:normal;font-size:14px;letter-spacing:2px;
+  color:var(--gold-hi);font-family:var(--font-serif);
+}
+.qx-opt span{display:block;font-size:12.5px;line-height:1.6;color:var(--ink-dim);margin-top:2px}
+.qx-delib-done{
+  font-size:12px;color:#9fb89a;border-left:2px solid #4a7a50;
+  padding:4px 0 4px 9px;margin-top:6px;line-height:1.7;
+}
+.qx-delib-done b{color:#c8e6c9;font-weight:normal}
+
+/* ── 表格 ── */
+.qx-table{
+  width:100%;border-collapse:collapse;font-size:12.5px;
+  margin:6px 0 10px;
+}
+.qx-table th{
+  text-align:left;padding:6px 8px;letter-spacing:2px;
+  color:var(--gold);font-weight:normal;white-space:nowrap;
+  border-bottom:1px solid var(--line);
+  background:rgba(0,0,0,.22);
+}
+.qx-table td{
+  padding:6px 8px;color:var(--ink-dim);
+  border-bottom:1px dashed rgba(140,100,50,.28);
+  vertical-align:top;
+}
+.qx-table tr:hover td{background:rgba(255,220,140,.05)}
+.qx-table tr.is-self td{
+  background:rgba(200,80,50,.10);color:var(--gold-hi);
+}
+.qx-table td .num{font-variant-numeric:tabular-nums;color:var(--gold-hi)}
+.qx-table td.dim{color:var(--ink-faint)}
+
+/* 关系条 */
+.qx-rel-bar{
+  display:inline-block;width:64px;height:6px;vertical-align:middle;
+  background:var(--meter-track);border:1px solid var(--meter-border);
+  border-radius:3px;overflow:hidden;margin-right:6px;
+}
+.qx-rel-bar i{display:block;height:100%;background:linear-gradient(90deg,#8a5a3a,#c4a56e)}
+.qx-rel-bar.good i{background:linear-gradient(90deg,#6e9270,#8fb890)}
+.qx-rel-bar.bad i{background:linear-gradient(90deg,#8a3228,#b84838)}
+
+/* ── 政策卡片 ── */
+.qx-policy{
+  border:1px solid rgba(140,100,50,.4);border-radius:4px;
+  padding:11px 13px;margin-bottom:10px;
+  background:linear-gradient(180deg,rgba(255,220,140,.05),rgba(0,0,0,.16));
+}
+.qx-policy.is-active{border-color:rgba(120,170,120,.5)}
+.qx-policy.is-waiting{border-color:rgba(200,160,90,.55)}
+.qx-policy-name{
+  font-family:var(--font-serif);font-size:15.5px;letter-spacing:3px;
+  color:var(--title);
+}
+.qx-policy-state{
+  font-size:11px;letter-spacing:1px;padding:1px 7px;border-radius:8px;
+  border:1px solid var(--line);color:var(--ink-dim);
+  font-family:system-ui,sans-serif;
+}
+.qx-policy-state.on{color:#9fd0a0;border-color:#4a7a50}
+.qx-policy-state.wait{color:#e8c070;border-color:#8a6a3a}
+.qx-policy-desc{font-size:12.5px;line-height:1.75;color:var(--ink-dim);margin:6px 0 4px}
+.qx-policy-effect{font-size:12.5px;color:var(--gold-hi)}
+.qx-voices{margin:7px 0 3px;border-top:1px dashed rgba(140,100,50,.3);padding-top:6px}
+.qx-voice{
+  display:flex;gap:8px;align-items:baseline;font-size:12.5px;
+  line-height:1.7;padding:2px 0;
+}
+.qx-voice .who{color:var(--title);white-space:nowrap;letter-spacing:1px}
+.qx-voice .stance{white-space:nowrap;font-family:system-ui,sans-serif;font-size:11px}
+.qx-voice .stance.up{color:#9fd0a0}
+.qx-voice .stance.down{color:#e08070}
+.qx-voice .stance.mid{color:var(--ink-faint)}
+.qx-voice .why{color:var(--ink-dim)}
+
+/* ── 收支明细（季报） ── */
+.qx-lines{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+@media (max-width:700px){.qx-lines{grid-template-columns:1fr}}
+.qx-lines h4{
+  font-size:13px;letter-spacing:3px;color:var(--gold);
+  margin:8px 0 4px;font-weight:normal;font-family:var(--font-serif);
+}
+.qx-line{
+  display:flex;justify-content:space-between;gap:10px;
+  font-size:12.5px;padding:3px 0;
+  border-bottom:1px dotted rgba(140,100,50,.25);
+}
+.qx-line .lb{color:var(--ink-dim);min-width:0}
+.qx-line .amt{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold-hi)}
+.qx-line .amt.neg{color:#e09080}
+.qx-line .amt.pos{color:#9fd0a0}
+
+/* 四资源期初→期末 */
+.qx-res4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 4px}
+@media (max-width:700px){.qx-res4{grid-template-columns:repeat(2,1fr)}}
+.qx-res4 .cell{
+  border:1px solid rgba(140,100,50,.35);border-radius:3px;
+  padding:8px 10px;background:rgba(0,0,0,.22);text-align:center;
+}
+.qx-res4 .cell .nm{font-size:11px;letter-spacing:3px;color:var(--ink-dim)}
+.qx-res4 .cell .to{font-size:17px;color:var(--gold-hi);font-variant-numeric:tabular-nums;margin-top:3px}
+.qx-res4 .cell .fm{font-size:11px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.qx-res4 .cell .dl{font-size:11px;font-variant-numeric:tabular-nums}
+.qx-res4 .cell .dl.pos{color:#9fd0a0}
+.qx-res4 .cell .dl.neg{color:#e09080}
+.qx-res4 .cell .dl.zero{color:var(--ink-faint)}
+
+/* ── 风险 / 提示 ── */
+.qx-risks{margin:6px 0}
+.qx-risk{
+  font-size:12.5px;line-height:1.75;color:#e8c070;
+  border-left:2px solid #8a6a3a;padding:3px 0 3px 9px;margin-bottom:4px;
+}
+.qx-gate{
+  font-size:13px;line-height:1.8;padding:9px 12px;margin:6px 0 9px;
+  border:1px dashed rgba(200,80,50,.55);border-radius:4px;
+  color:#e8b0a0;background:rgba(120,40,30,.16);
+}
+.qx-gate.ok{border-color:rgba(120,170,120,.5);color:#b8dcb9;background:rgba(40,90,50,.14)}
+
+/* ── 工具行（存/读/新开局） ── */
+.qx-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 4px}
+
+/* ── 终局 ── */
+.qx-over{
+  text-align:center;padding:14px 8px 6px;
+}
+.qx-over .big{
+  font-family:var(--font-serif);font-size:26px;letter-spacing:10px;
+  color:#e08070;margin-bottom:8px;
+}
+.qx-over .rsn{font-size:14px;line-height:1.9;color:var(--ink);letter-spacing:1px}
+
+/* ── 左栏情报区 ── */
+#pIntelNote{margin-top:6px}
+.left-scroll .qx-mini-note{font-size:11px;color:var(--ink-faint);line-height:1.6}
+
+/* ── 空态 ── */
+.qx-empty{
+  padding:16px;text-align:center;color:var(--ink-faint);
+  border:1px dashed var(--ph-border);border-radius:4px;
+  font-size:13px;letter-spacing:2px;line-height:1.9;
+}
+
+/* 动态归属地图（qx-map.js）错误条：失败时回退静态原图，这里给可读的说明 */
+.qx-map-error{
+  position:absolute; z-index:40; left:12px; right:12px; top:12px;
+  padding:8px 12px; border-radius:4px;
+  background:rgba(122,32,20,.94); color:#fdf3e2;
+  border:1px solid rgba(253,243,226,.35);
+  font-size:12.5px; line-height:1.5; letter-spacing:.3px;
+  box-shadow:0 3px 12px rgba(0,0,0,.35);
+}
+.qx-map-error[hidden]{display:none}

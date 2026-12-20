@@ -1,0 +1,124 @@
+/* ══════════════════════════════════════════════════════════════════════
+   v6-plaque.css — 「牌」：古铜包边的轮廓、profile 与体积
+   ─────────────────────────────────────────────────────────────────────
+   参考图（refs/ref-bronze.png）拆出来的结构，由外到内 6 层：
+     ① 外沿深青铜**圆转凸缘**
+     ② 凸缘左上**亮金高光**细线
+     ③ **斜面**过渡
+     ④ **凹槽**（暗 + 青绿锈）
+     ⑤ 凹槽内侧一道**朱砂亮线**
+     ⑥ 内容面（纸 / 漆 / 铜）
+   外轮廓的关键识别特征：**四角圆转 + 左右两侧中部外凸的 S 形耳**。
+
+   本文件负责**形状 + 结构 + 体积光影**（纯 CSS，做实）。
+   表面材质（锈斑/开片/磨损）由 v6-materials.css 在素材到位后接管；
+   没有素材时这里就是完整的可用版本，**不会退化成方框加浅阴影**：
+   牌形轮廓与三层 profile 本身就是结构，不是装饰。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 牌形裁切：四角圆转 + 左右两耳 ──────────────────────────────────
+   用 8 值 border-radius 无法做出"中段外凸的耳"，故用 clip-path。
+   百分比不可用于 path()，因此这里给一个**固定基准形状**并用
+   `background-clip` + `padding` 让内容面独立居中：
+   耳形由外层 `::before` 用 path 画出，尺寸按 100%/100% 归一。 */
+.plaque {
+  position: relative;
+  isolation: isolate;
+  padding: calc(var(--bz-rim) + var(--bz-bevel) + var(--bz-groove) + var(--plaque-pad))
+           calc(var(--bz-rim) + var(--bz-bevel) + var(--bz-groove) + var(--plaque-pad) + var(--bz-lobe));
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  /* 牌的裁切形状（参考图的牌形：圆角 + 两侧中段鼓出） */
+  /* 轮廓交给 border-image 供图；不再用 clip-path（会裁掉边框图） */
+}
+.plaque > .plaque-face {
+  /* 内容面：独立元素，不受外层包边挤压 */
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+/* ── 包边本体：用 conic/linear 渐变把 6 层 profile 画出来 ───────────
+   顺序：外沿暗 → 凸缘 → 左上高光 → 斜面 → 凹槽暗(+锈) → 朱砂亮线。
+   全部用 background-image 叠，落在 .plaque 的背景上（被同一 clip-path 裁切）。 */
+.plaque {
+  background-image:
+    /* ⑥ 朱砂亮线（凹槽内侧，最内圈） */
+    linear-gradient(var(--seal-line), var(--seal-line)),
+    /* ④⑤ 凹槽：暗底 + 青绿锈斑（锈用两团 radial 模拟斑驳） */
+    radial-gradient(60% 120% at 22% 18%, color-mix(in srgb, var(--bz-verd) 55%, transparent), transparent 70%),
+    radial-gradient(70% 130% at 80% 84%, color-mix(in srgb, var(--bz-verd) 42%, transparent), transparent 72%),
+    linear-gradient(145deg, var(--bz-shadow), #120b05),
+    /* ③ 斜面：左上亮 → 右下暗 */
+    linear-gradient(145deg, var(--bz-mid) 0%, var(--bz-deep) 42%, var(--bz-dark) 100%),
+    /* ② 凸缘左上高光 */
+    linear-gradient(150deg, var(--bz-pale) 0%, var(--bz-lit) 26%, var(--bz-mid) 55%, var(--bz-deep) 100%),
+    /* ① 外沿最暗 */
+    linear-gradient(160deg, var(--bz-mid), var(--bz-dark) 60%, #0e0904);
+  background-origin: border-box;
+  background-clip: border-box;
+}
+
+/* 凸缘高光线：一条沿上沿与左侧的亮边（左上光源） */
+.plaque::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--bz-lip) * 1);
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent 0 4%, var(--bz-pale) 4% 22%, transparent 26%),
+    linear-gradient(to bottom, var(--bz-pale) 0 3%, transparent 8%);
+  opacity: .5;
+}
+
+/* 内容面材质（三种面：纸 / 漆 / 铜） */
+.plaque-face.paper {
+  background: linear-gradient(180deg, var(--paper-2), var(--paper));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -2px 4px rgba(90, 70, 40, .12);
+  color: var(--ink);
+}
+.plaque-face.lacquer {
+  /* 朱砂漆：暗红 + 上沿反光 + 底部暗边（漆的"厚"） */
+  background:
+    linear-gradient(180deg, var(--seal-lit) 0%, var(--seal) 26%, var(--seal) 62%, var(--seal-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 200, .40), inset 0 -3px 6px rgba(0, 0, 0, .34);
+  color: var(--ink-inv);
+}
+.plaque-face.bronze {
+  background: linear-gradient(160deg, var(--bz-mid), var(--bz-field) 45%, var(--bz-deep));
+  box-shadow: inset 0 1px 0 rgba(201, 164, 92, .38), inset 0 -3px 6px rgba(0, 0, 0, .30);
+  color: #e8dcc2;
+}
+
+/* ── 尺寸（小尺寸简化装饰：耳与锈斑收敛）───────────────────────── */
+.plaque.sm { --bz-rim: 6px; --bz-bevel: 3px; --bz-groove: 4px; --plaque-pad: 8px; --bz-lobe: 8px; --bz-round: 10px; }
+.plaque.xs { --bz-rim: 4px; --bz-bevel: 2px; --bz-groove: 3px; --plaque-pad: 5px; --bz-lobe: 0px; --bz-round: 6px; }
+.plaque.xs::before { display: none; }         /* 最小尺寸去掉高光线，字体才清楚 */
+.plaque.xs { font-size: 11.5px !important; letter-spacing: 1px !important; }
+
+/* ── 交互态：压印（下沉），不是位移发光 ───────────────────────── */
+.plaque:hover .plaque-face { filter: brightness(1.06) saturate(1.02); }
+.plaque:active .plaque-face,
+.plaque[aria-pressed="true"] .plaque-face { filter: brightness(.94); }
+.plaque:active { transform: translateY(1px); }         /* 整枚下沉 1px */
+.plaque:focus-visible { outline: 3px solid var(--seal); outline-offset: 3px; }
+.plaque:disabled { cursor: not-allowed; }
+.plaque:disabled .plaque-face {
+  background: linear-gradient(180deg, var(--paper-3), var(--paper-deep));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+  color: var(--ink-3);
+  filter: none;
+}
+.plaque:disabled { filter: saturate(.45) brightness(.92); }
+
+/* 牌形的默认轮廓（100×100 基准，供 JS 按实际尺寸缩放生成 path）
+   —— 具体的 path 由 v6-plaque.js 按 getBoundingClientRect 生成，
+      因为 path() 只接受绝对像素。默认值保证在 JS 未跑时也有基本形状。 */
+:root {
+  --plaque-path: path("M 16 0 H 484 Q 500 0 500 16 V 24 C 512 40 512 72 500 88 V 488 Q 500 500 484 500 H 16 Q 0 500 0 488 V 88 C -12 72 -12 40 0 24 V 16 Q 0 0 16 0 Z");
+}

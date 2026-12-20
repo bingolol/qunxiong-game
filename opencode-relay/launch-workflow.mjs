@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch, cli } from './cli.mjs';
+
+const base = path.dirname(fileURLToPath(import.meta.url));
+const project = path.resolve(base, '..');
+const stateFile = path.join(base, '.runtime', 'audit-workflow.json');
+const [phase, promptArg] = process.argv.slice(2);
+if (!['audit', 'fix'].includes(phase)) throw new Error('Usage: node launch-workflow.mjs audit|fix PROMPTFILE');
+if (!promptArg) throw new Error('Prompt file required');
+const promptFile = path.resolve(promptArg);
+if (!promptFile.startsWith(project + path.sep)) throw new Error('Prompt must be inside the project');
+const prompt = fs.readFileSync(promptFile, 'utf8').trim();
+if (!prompt) throw new Error('Empty prompt');
+fs.mkdirSync(path.dirname(stateFile), { recursive: true });
+const state = fs.existsSync(stateFile) ? JSON.parse(fs.readFileSync(stateFile, 'utf8')) : { project, phase: 'new' };
+if (state[`${phase}SessionID`]) throw new Error(`A ${phase} session is already recorded; inspect it before launching another`);
+if (phase === 'fix' && !state.auditSessionID) throw new Error('Launch and review the audit session first');
+const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+const title = phase === 'audit' ? `群雄代码审核 ${stamp}` : `群雄代码修复 ${stamp}`;
+const model = 'opencode/mimo-v2.6-flash-free';
+const agent = phase === 'audit' ? 'plan' : 'build';
+const startedAt = Date.now();
+state.phase = phase === 'audit' ? 'auditing' : 'fixing';
+state[`${phase}StartedAt`] = new Date(startedAt).toISOString();
+state[`${phase}Title`] = title;
+state[`${phase}PromptFile`] = promptFile;
+fs.writeFileSync(stateFile, JSON.stringify(state, null, 2));
+const launched = launch(['run', '-m', model, '--agent', agent, '--title', title, '--format', 'json', prompt], project, `workflow-${phase}-${stamp}`);
+state[`${phase}PID`] = launched.pid;
+fs.writeFileSync(stateFile, JSON.stringify(state, null, 2));
+let found;
+for (let attempt = 0; attempt < 30; attempt++) {
+  await new Promise(resolve => setTimeout(resolve, 2000));
+  const result = await cli(['session', 'list', '--format', 'json', '--max-count', '100'], project);
+  if (result.code !== 0) continue;
+  const sessions = JSON.parse(result.stdout);
+  found = sessions.find(s => s.title === title && path.resolve(s.directory).toLowerCase() === project.toLowerCase() && s.created >= startedAt - 3000);
+  if (found) break;
+}
+if (!found) throw new Error(`OpenCode was launched (PID ${launched.pid}), but the new session has not been observed. Do not relaunch until inspecting sessions and ${stateFile}`);
+state[`${phase}SessionID`] = found.id;
+state[`${phase}MessageConfirmedAt`] = new Date().toISOString();
+fs.writeFileSync(stateFile, JSON.stringify(state, null, 2));
+console.log(JSON.stringify({ phase: state.phase, sessionID: found.id, title, directory: found.directory, pid: launched.pid, stateFile }, null, 2));

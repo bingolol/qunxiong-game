@@ -1,0 +1,11 @@
+你是“群雄”项目的独立代码修复会话。工作目录 C:\Users\Administrator\Desktop\qunxiong。只修改本项目；此前多边形会话已完成文件整理（FILE_INDEX.md、_AGENT_SYNC.md），不要重复整理或搬动文件。先阅读这两个文件及相关源码，确认现状。只读审核会话 ses_f29ca14aaffe45lqin0akAiijH 已以 AUDIT_COMPLETE 结束。下面是经静态定位、浏览器运行验证的问题及修复目标；请自行核对后实施，不要仅复述报告。
+
+优先修复并验证：
+1. map-demo.html:277-278 与 game-shell.html:1073-1074：mask 图片命中缓存时同步执行 buildIndex，早于 tint/tctx/svg 等 const 初始化，二次加载抛 TDZ ReferenceError。调整初始化顺序或延后 buildIndex，确保首次加载、刷新、同进程第二次导航都正常；不要只改一页。检查 naturalWidth/加载失败分支。
+2. game-shell.html:1203-1207：toMap 与 SVG preserveAspectRatio="xMidYMid slice"、外层缩放/平移不一致，点击/悬停坐标偏左且缩放后误差变化。以 svg.getScreenCTM().inverse() 或经多点验证的等价计算修正；验证不同缩放、平移和视窗尺寸下的 roundtrip 与真实国家命中。
+3. game-shell.html:920 起 NATIONS 仍按旧 29 国顺序，mask 与 map-demo.html 已为 32 国。以 map-demo 的 NATIONS / MASK_NAMES 顺序为准，补齐 game-shell 需要的字段；保证 1..32 每个 rid 均有正确元数据。同步默认秦的 rid=17 及 NATIONS[16] 等相关引用，不要机械全局替换数字 14。验证秦、南越、闽、琉球的点击、悬停、详情、四视图染色，且国家名与 mask 对齐。所有色块都是独立国家，陆上相邻国界使用红线，海岸线不画红线。
+4. game-shell.html:1412：严格模式 pushLog 的 ch 未声明导致左栏操作抛错。修复并检查八项操作的数值、战报、toast 一致性，避免中途部分写入。
+
+核心功能修复后，再处理经确认的低风险问题：game-shell.html 的 --navbar-h 未定义；index.html 的国主姓名与 js/data.js 不一致且 js/game.js 有硬编码国主；gen-borders.py:14 的机器绝对路径；probe.py 连通域选择与 gen-map-mask.py 不一致。跨海红线问题按已有用户规则处理：两侧是隔海国家时海面不应出现红色国界。先复核底图与 mask 几何，不得用粗糙 RGB 阈值误删真实陆界；若不能可靠判定，保留现状并报告明确样点与方案。不要做与缺陷无关的重构，也不要删除不确定文件。
+
+每修完一组做针对性验证。最终至少运行现有 probe.py，检查入口资源引用；在浏览器验证 map-demo/game-shell 首载与缓存二次加载、点击/悬停国家和八项操作。若浏览器环境不可用，写明已完成的替代检查和未验证项，不能宣称通过。关注并记录任何与审核报告不一致的现状。结束时给出修改文件、各项结果、测试证据、未完成风险，最后单独一行写 FIX_COMPLETE；确实受阻则写 FIX_BLOCKED 与具体原因。请自主完成，不要停在计划或泛泛建议。

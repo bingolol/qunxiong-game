@@ -1,0 +1,215 @@
+/* ══════════════════════════════════════════════════════════════════════
+   v6-tokens.css — V6「古铜包边 · 朱砂漆面 · 暖纸墨字」令牌
+   ─────────────────────────────────────────────────────────────────────
+   用户已选定最终风格（MAIN_UI_V6_BRONZE_CINNABAR_20260930），不再让用户选 A/B。
+   风格源（只读，已复制到 refs/）：ref-bronze.png / ref-cinnabar.png
+
+   三段式分工，全页统一：
+     · **古铜** = 轮廓与包边（结构与厚度）——外围、边框、标题框、次级按钮面
+     · **朱砂** = 漆面（重点）——主要按钮、待决、选中、不可逆操作
+     · **暖纸** = 阅读面（长文）——正文、季报、左右栏
+
+   关键约束：**装饰不压正文**。故纸面保持干净，铜只出现在**边框与包边**，
+   漆只出现在**可点与重点**，正文区不出现任何铜纹或漆纹。
+   ══════════════════════════════════════════════════════════════════════ */
+
+html[data-v6="on"]:root {
+  /* ── 字体（沿用 V5 已验证的阅读尺度）──────────────────────────── */
+  --font-serif: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans SC", sans-serif;
+  --r-body: 15px; --r-body-lh: 1.95; --r-measure: 34em; --r-para-gap: .95em;
+  --r-rail-body: 13.5px; --r-rail-lh: 1.85; --r-kv: 14px; --r-label: 11.5px;
+  --r-lead: 17px; --r-title: 20px;
+
+  /* ── 暖纸：阅读面，干净为第一要务 ─────────────────────────────── */
+  --paper-mount: #e3d5b6;   /* 纸的外衬/裱边 */
+  --paper:       #f2e8d6;   /* 面板纸 */
+  --paper-2:     #f8f1e3;   /* 内面纸（消息条、条目） */
+  --paper-3:     #eae0c8;   /* 题签条 */
+  --paper-sunk:  #e7dcc2;   /* 下沉面 / 地图裱边 */
+  --paper-deep:  #ddceb0;   /* 纸的最深一层 */
+
+  --ink:     #211a12;       /* 正文墨 */
+  --ink-2:   #443a2b;
+  --ink-3:   #635440;       /* 弱正文，仍 ≥4.5:1 */
+  --ink-inv: #f8f1e3;
+
+  /* ── 古铜：轮廓与包边 ────────────────────────────────────────── */
+  --bz-dark:  #2a1c10;      /* 外沿最暗（凸缘外缘） */
+  --bz-deep:  #3d2a17;      /* 凸缘主体 */
+  --bz-mid:   #6b4a26;      /* 凸缘亮面 */
+  --bz-lit:   #a8823f;      /* 左上高光 */
+  --bz-pale:  #c9a45c;      /* 最亮高光细线 */
+  --bz-shadow:#1a1008;      /* 凹槽暗部 */
+  --bz-verd:  #4a6b58;      /* 凹槽内青绿锈 */
+  --bz-field: #3a2a1a;      /* 铜面（次级按钮/面板衬底） */
+  --bz-line:  #8a6636;      /* 铜面上的分隔线 */
+
+  /* ── 朱砂漆：重点与主操作 ─────────────────────────────────────── */
+  --seal:      #9b2d1c;
+  --seal-2:    #7e2315;
+  --seal-lit:  #c04a30;     /* 漆面上沿反光 */
+  --seal-deep: #5c170c;     /* 漆面底部暗边 */
+  --seal-wash: rgba(155, 45, 28, .085);
+  --seal-edge: rgba(155, 45, 28, .34);
+  --qx-state-success: #2c6a46; /* existing V6 positive amounts / approval */
+  --qx-state-warning: #7a5410; /* existing V6 costs / pending policy */
+  --qx-state-danger: var(--seal-2);
+  --qx-state-info: var(--ink-2);
+  --qx-map-ocean: #f6e5c7; /* user-approved ocean and exposed matte */
+
+  --seal-line: #d4603f;      /* 凹槽内侧那道朱砂亮线 */
+
+  /* ── 外围深色（顶栏/底栏/地图裱边）─────────────────────────── */
+  --frame:     #1e150c;
+  --frame-2:   #150e07;
+  --frame-ink: #d6c8a6;
+  --frame-dim: #9c8f77;
+
+  /* ── 材质参数（形状与体积，供 v6-plaque.css 使用）───────────────
+     凸缘 / 凹槽的厚度。这是"实体厚度"的核心变量。 */
+  --bz-rim:     9px;   /* 凸缘宽 */
+  --bz-bevel:   5px;   /* 斜面宽 */
+  --bz-groove:  7px;   /* 凹槽深 */
+  --bz-lip:     1px;   /* 顶部高光线 */
+  --bz-lobe:    14px;  /* 左右耳外凸量 */
+  --bz-round:   16px;  /* 四角圆转 */
+  --plaque-pad: 13px;  /* 包边到内容面的留白 */
+
+  color-scheme: light;
+}
+
+/* 地图底：沿用 V5 的宣纸裱边（舆图本身零改动） */
+html[data-v6="on"]:root {
+  --map-sea: #ded2b6;
+  --map-sea-fill: var(--qx-map-ocean);
+  --map-pane-bg: var(--paper-sunk);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   变量映射：把生产用到的表面类变量**逐个**指向纸墨铜体系
+   ─────────────────────────────────────────────────────────────────────
+   这一段是**必须的**，不是可选美化：
+   当前正式入口只保留一个 text/tailwindcss 块（@theme/base）；
+   原来的普通内联块已经拆成 shell-*.css 等外链，壳样式在页面后段加载。
+   本选择器仍用于让已定V6纸墨映射优先于壳的基础 :root / data-theme 值。
+   最后的 ui-unified.css 负责共用红框和真实按钮内容；勿恢复旧位图接线。
+   ══════════════════════════════════════════════════════════════════════ */
+html[data-v6="on"]:root {
+  --bg: var(--frame);
+  --body-fg: var(--ink);
+
+  --panel: var(--paper);
+  --panel2: var(--paper-2);
+  --side-a: var(--paper);
+  --side-b: var(--paper);
+  --side-rgb: 242, 232, 214;
+  --bar: var(--paper);
+  --bar2: var(--paper-3);
+  --foot-a: var(--paper);
+  --foot-b: var(--paper-3);
+
+  --top-a: #2c1e11;
+  --top-b: #1c1409;
+  --util-a: #2a1c10;
+  --util-b: #17100a;
+  --util-line: #4a3820;
+  --util-on-bg: rgba(214, 196, 154, .16);
+  --util-on-border: #7a6642;
+
+  --line: var(--paper-mount);
+  --line2: var(--bz-line);
+  --rule-fine: var(--paper-deep);
+  --kv-dash: var(--rule-fine);
+  --ph-border: var(--bz-line);
+
+  --title: var(--ink);
+  --ink-dim: var(--ink-2);
+  --ink-faint: var(--ink-3);
+  --note: var(--ink-3);
+  --note-bg: var(--paper-3);
+  --gold: var(--ink-2);
+  --gold-hi: var(--ink);
+  --red: var(--seal);
+  --red-hi: var(--seal-2);
+  --log-edge: var(--seal-edge);
+  --log-tag: var(--seal);
+
+  --btn: var(--paper-2);
+  --btn-a: var(--paper-2);
+  --btn-b: var(--paper-3);
+  --btn-border: var(--bz-line);
+  --emph-a: var(--paper-3);
+  --emph-b: var(--paper-deep);
+  --emph-border: var(--bz-line);
+  --emph-text: var(--ink);
+  --prim-a: var(--seal-2);
+  --prim-b: var(--seal);
+  --prim-border: var(--seal-2);
+  --prim-text: var(--ink-inv);
+  --expand-a: var(--paper-2);
+  --expand-b: var(--paper-3);
+  --expand-border: var(--bz-line);
+  --expand-fg: var(--ink);
+  --danger-a: var(--paper-2);
+  --danger-b: var(--paper-3);
+  --danger-border: var(--seal-edge);
+  --danger-text: var(--seal-2);
+  --on-a: #2a1c10;
+  --on-b: #17100a;
+  --on-border: var(--bz-dark);
+  --on-text: var(--frame-ink);
+
+  --meter-a: var(--paper-3);
+  --meter-b: var(--paper-deep);
+  --meter-border: var(--bz-line);
+  --meter-track: var(--paper-3);
+  --fac-a: var(--paper-2);
+  --fac-b: var(--paper-3);
+  --fac-border: var(--rule-fine);
+  --fac-track: var(--paper-3);
+  --force-bg: var(--paper-3);
+  --force-border: var(--bz-line);
+
+  /* 浮层全部是阅读面，必须是纸 */
+  --tip-a: var(--paper-2);
+  --tip-b: var(--paper-3);
+  --tip-border: var(--bz-dark);
+  --tip-ink: var(--ink);
+  --tip-h: var(--ink);
+  --tip-tag: var(--seal);
+  --tip-row: var(--ink-2);
+  --tip-hi: var(--seal-2);
+  --tip-bl: var(--ink-3);
+  --detail-a: var(--paper-2);
+  --detail-b: var(--paper-3);
+  --detail-border: var(--bz-dark);
+  --detail-ring: var(--paper-mount);
+  --detail-ink: var(--ink);
+  --detail-sub: var(--ink-3);
+  --detail-act-hover-border: var(--seal-edge);
+  --modal-a: var(--paper);
+  --modal-b: var(--paper-2);
+  --modal-ring1: var(--paper-mount);
+  --modal-ring2: var(--bz-line);
+  --modal-mask: rgba(30, 21, 12, .52);
+  --modal-inner: var(--rule-fine);
+  --toast-bg: #241a10;
+  --res-hover: var(--seal-wash);
+
+  --frame-1: var(--bz-dark);
+  --frame-2: #17100a;
+  --frame-in: rgba(230, 212, 176, .12);
+  --vign-a: rgba(120, 96, 56, .05);
+  --vign-b: rgba(96, 74, 40, .12);
+  --vign-box: rgba(120, 96, 56, .07);
+
+  --scroll-thumb: var(--bz-line);
+  --scroll-track: var(--paper-3);
+  --scroll-thumb-r: var(--bz-line);
+  --scroll-track-r: var(--paper-3);
+
+  --safe: var(--seal);
+  --rtitle-blink: var(--seal);
+  --sec-blink: var(--seal);
+}

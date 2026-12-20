@@ -1,0 +1,8 @@
+=== 生产页面 file:// 浏览器实测 · MODULE_SPLIT_TURNFLOW_20261017 ===
+profile: C:\Users\Administrator\AppData\Local\Temp\qx-turnflow-cdp-1792247742311
+browser: C:/Program Files (x86)/Google/Chrome/Application/chrome.exe
+page   : file:///C:/Users/Administrator/Desktop/qunxiong/qunxiong-main-ui.design/pages/game-shell.html
+        target: page  about:blank
+        wsUrl : ws://127.0.0.1:9467/devtools/page/4BDF5BC3FC23E8626D1DF88A6308808F
+        proxy : HTTP_PROXY=- NO_PROXY=127.0.0.1,localhost,::1
+        CDP attached in 13 ms

@@ -1,0 +1,1264 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════
+   素宣墨印暖纸墨字 · 全量带文字成品图接入（Codex 生成 71 label × 5 态 = 355 张，本 preview 引用）
+   素材：materials/paper-cinnabar-full-20261001/  MANIFEST.json（355/355 SHA 独立扫描一致）
+   规则：视觉文字**只来自图片**；代码仅整幅 contain 等比引用，绑定原交互与既有业务。
+        DOM 保留原可见文本节点（无障碍名 / 业务探针仍可读 textContent），但**不可见**（color:transparent）；
+        ::before/::after 关闭以免与成品图重复画框；无 CSS 滤镜 / 阴影 / 材质 / 裁切 / 拼接。
+   优先级：disabled > active > focus-visible > hover > normal（同权重后定义者胜）；
+        **原生 :focus-visible outline 保留**（focus 成品图区别弱，故必须靠原生描边兜底）。
+   本文件只负责「固定文字按钮」；动态数字与正文描述保留 DOM，不在本轮范围。
+   ═══════════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. 朝议/季报主按钮与侧栏 rail ── */
+html[data-v6="on"] .nav-item[data-panel="settle"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-001-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="settle"]::before, html[data-v6="on"] .nav-item[data-panel="settle"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="settle"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="settle"] .ico, html[data-v6="on"] .nav-item[data-panel="settle"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="settle"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="settle"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="settle"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-001-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="settle"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-001-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="settle"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-001-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="settle"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-001-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="settle"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-001-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="court"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-002-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="court"]::before, html[data-v6="on"] .nav-item[data-panel="court"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="court"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="court"] .ico, html[data-v6="on"] .nav-item[data-panel="court"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="court"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="court"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="court"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-002-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="court"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-002-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="court"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-002-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="court"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-002-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="court"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-002-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="officials"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-003-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="officials"]::before, html[data-v6="on"] .nav-item[data-panel="officials"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="officials"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="officials"] .ico, html[data-v6="on"] .nav-item[data-panel="officials"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="officials"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="officials"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="officials"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-003-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="officials"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-003-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="officials"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-003-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="officials"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-003-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="officials"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-003-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="state"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-004-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="state"]::before, html[data-v6="on"] .nav-item[data-panel="state"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="state"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="state"] .ico, html[data-v6="on"] .nav-item[data-panel="state"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="state"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="state"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="state"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-004-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="state"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-004-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="state"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-004-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="state"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-004-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="state"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-004-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="intel"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-005-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="intel"]::before, html[data-v6="on"] .nav-item[data-panel="intel"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="intel"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="intel"] .ico, html[data-v6="on"] .nav-item[data-panel="intel"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="intel"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="intel"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="intel"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-005-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="intel"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-005-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="intel"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-005-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="intel"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-005-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="intel"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-005-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="diplo"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-006-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="diplo"]::before, html[data-v6="on"] .nav-item[data-panel="diplo"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="diplo"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="diplo"] .ico, html[data-v6="on"] .nav-item[data-panel="diplo"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="diplo"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="diplo"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="diplo"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-006-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="diplo"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-006-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="diplo"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-006-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="diplo"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-006-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="diplo"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-006-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="army"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-007-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="army"]::before, html[data-v6="on"] .nav-item[data-panel="army"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="army"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="army"] .ico, html[data-v6="on"] .nav-item[data-panel="army"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="army"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="army"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="army"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-007-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="army"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-007-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="army"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-007-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="army"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-007-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="army"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-007-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="war"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-008-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="war"]::before, html[data-v6="on"] .nav-item[data-panel="war"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="war"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="war"] .ico, html[data-v6="on"] .nav-item[data-panel="war"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="war"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="war"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="war"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-008-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="war"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-008-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="war"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-008-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="war"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-008-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="war"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-008-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="trade"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-009-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="trade"]::before, html[data-v6="on"] .nav-item[data-panel="trade"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="trade"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="trade"] .ico, html[data-v6="on"] .nav-item[data-panel="trade"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="trade"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="trade"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="trade"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-009-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="trade"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-009-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="trade"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-009-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="trade"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-009-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="trade"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-009-disabled.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="reform"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-010-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .nav-item[data-panel="reform"]::before, html[data-v6="on"] .nav-item[data-panel="reform"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="reform"] .plaque-face, html[data-v6="on"] .nav-item[data-panel="reform"] .ico, html[data-v6="on"] .nav-item[data-panel="reform"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .nav-item[data-panel="reform"] .plaque-face *, html[data-v6="on"] .nav-item[data-panel="reform"] .ico * { color: transparent !important; }
+html[data-v6="on"] .nav-item[data-panel="reform"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-010-hover.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="reform"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-010-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="reform"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-010-active.png") !important; }
+html[data-v6="on"] .nav-item[data-panel="reform"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-010-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .nav-item[data-panel="reform"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-010-disabled.png") !important; }
+
+/* ── 2. 右栏 rail filter ── */
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1) {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-037-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1)::before, html[data-v6="on"] .v3-rail-filter button:nth-of-type(1)::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1) .plaque-face, html[data-v6="on"] .v3-rail-filter button:nth-of-type(1) .ico, html[data-v6="on"] .v3-rail-filter button:nth-of-type(1) .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1) .plaque-face *, html[data-v6="on"] .v3-rail-filter button:nth-of-type(1) .ico * { color: transparent !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-037-hover.png") !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-037-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-037-active.png") !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1):active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-037-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(1):disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-037-disabled.png") !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2) {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-038-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2)::before, html[data-v6="on"] .v3-rail-filter button:nth-of-type(2)::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2) .plaque-face, html[data-v6="on"] .v3-rail-filter button:nth-of-type(2) .ico, html[data-v6="on"] .v3-rail-filter button:nth-of-type(2) .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2) .plaque-face *, html[data-v6="on"] .v3-rail-filter button:nth-of-type(2) .ico * { color: transparent !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2):hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-038-hover.png") !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2):focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-038-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2):active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-038-active.png") !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2):active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-038-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .v3-rail-filter button:nth-of-type(2):disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-038-disabled.png") !important; }
+
+/* ⚠ 2026-10-05（UI_BUTTON_CONFIRMED_STYLE_FIX_20261005 · ROOT-TIER-GO-039）绑定上下文纠正：
+   原文把 button-039（label「去朝议 ▸」）绑在 `.v3-rail-filter button.go`，
+   但**真实消费者不在那里**。运行时唯一生成者是
+   assets/ui-visual-20261005/scripts/v5/tier-sync.js：
+     :106-109  .v3-rail-filter 里只有 .lbl + 两个 `button[data-v3f]`（全部 / 仅待决），**没有 .go**；
+     :117-133  go 按钮建好后 `head.appendChild(go)`，而 head 的 className 是 `v3-tier-head`；
+     :129-132  go.textContent = "去朝议 ▸"（与 039 的 label 一致），click → openPanel("court")。
+   故只把这一组（含 ::before/::after 与 .plaque-face/.ico/.plaque-label 的隐藏文字规则）
+   的祖先上下文由 `.v3-rail-filter` 改为 `.v3-tier-head`；五态图、disabled 复合态、
+   两个 filter 按钮（037/038）与运行 JS **一字未改**。 */
+html[data-v6="on"] .v3-tier-head button.go {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-039-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .v3-tier-head button.go::before, html[data-v6="on"] .v3-tier-head button.go::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .v3-tier-head button.go .plaque-face, html[data-v6="on"] .v3-tier-head button.go .ico, html[data-v6="on"] .v3-tier-head button.go .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .v3-tier-head button.go .plaque-face *, html[data-v6="on"] .v3-tier-head button.go .ico * { color: transparent !important; }
+html[data-v6="on"] .v3-tier-head button.go:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-039-hover.png") !important; }
+html[data-v6="on"] .v3-tier-head button.go:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-039-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .v3-tier-head button.go:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-039-active.png") !important; }
+html[data-v6="on"] .v3-tier-head button.go:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-039-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .v3-tier-head button.go:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-039-disabled.png") !important; }
+
+/* ── 选中态（.is-on）· ROOT-FILTER-SELECTED ────────────────────────────
+   冲突事实（本文件可自证，不靠自报）：
+     · preview-v3.css:321  `.v3-rail-filter button.is-on{color;border-color;background:…!important}`
+       特异度 (0,2,1)；
+     · 本文件 :285/:312 的 `… button:nth-of-type(1|2)` 成品图规则 (0,3,2) 且 `!important`，
+       其中 `border: 0 !important` / `color: transparent !important` / `background-image: …!important`
+       直接压过作者的 is-on 三条 ⇒ 源码无法保证「全部 / 仅待决」的选中标识。
+   修法边界：**只加一个状态标记**，不改尺寸、不换底图、不改字号、不动文字：
+     · 用 `box-shadow: inset`（画在自身盒子内，**不参与布局**），故按钮尺寸/位置零变化；
+     · 用朱砂 `--seal: #9b2d1c`（v6-tokens.css:49，与焦点环、`.plaque-face.lacquer` 同一既定朱砂）；
+     · **不用 outline** —— outline 留给 :focus-visible 原生焦点环，不抢、不降级；
+     · 成品底图、DOM 文字、hover/active/disabled 五态图全部照旧。
+   位置必须在本节三条成品图规则**之后**：同权重 (0,3,2) / (0,4,2) 由后定义者胜。 */
+html[data-v6="on"] .v3-rail-filter button.is-on,
+html[data-v6="on"] .v3-rail-filter button.is-on:hover,
+html[data-v6="on"] .v3-rail-filter button.is-on:focus-visible,
+html[data-v6="on"] .v3-rail-filter button.is-on:active { box-shadow: inset 0 0 0 2px var(--seal) !important; }
+
+/* ── 3. 底栏工具钮（互补态按 .on 区分）── */
+html[data-v6="on"] button#btn-save {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-012-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] button#btn-save::before, html[data-v6="on"] button#btn-save::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] button#btn-save .plaque-face, html[data-v6="on"] button#btn-save .ico, html[data-v6="on"] button#btn-save .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] button#btn-save .plaque-face *, html[data-v6="on"] button#btn-save .ico * { color: transparent !important; }
+html[data-v6="on"] button#btn-save:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-012-hover.png") !important; }
+html[data-v6="on"] button#btn-save:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-012-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-save:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-012-active.png") !important; }
+html[data-v6="on"] button#btn-save:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-012-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-save:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-012-disabled.png") !important; }
+html[data-v6="on"] button#btn-load {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-013-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] button#btn-load::before, html[data-v6="on"] button#btn-load::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] button#btn-load .plaque-face, html[data-v6="on"] button#btn-load .ico, html[data-v6="on"] button#btn-load .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] button#btn-load .plaque-face *, html[data-v6="on"] button#btn-load .ico * { color: transparent !important; }
+html[data-v6="on"] button#btn-load:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-013-hover.png") !important; }
+html[data-v6="on"] button#btn-load:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-013-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-load:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-013-active.png") !important; }
+html[data-v6="on"] button#btn-load:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-013-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-load:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-013-disabled.png") !important; }
+/* btn-orient : off=button-014-normal.png  .on=button-015-normal.png  鈥斺€?鏂囦欢鍚嶆樉寮忓啓姝伙紝涓嶅仛 label 鏌ヨ〃 */
+html[data-v6="on"] button#btn-orient {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-014-normal.png"); background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important;
+  background-color: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important; }
+html[data-v6="on"] button#btn-orient.on { --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-015-normal.png"); }
+html[data-v6="on"] button#btn-orient:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-014-hover.png") !important; }
+html[data-v6="on"] button#btn-orient.on:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-015-hover.png") !important; }
+html[data-v6="on"] button#btn-orient:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-014-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-orient.on:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-015-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-orient:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-014-active.png") !important; }
+html[data-v6="on"] button#btn-orient.on:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-015-active.png") !important; }
+html[data-v6="on"] button#btn-orient:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-014-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-orient.on:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-015-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+/* ⚠ 2026-10-05（UI_BUTTON_CONFIRMED_STYLE_FIX_20261005 · ROOT-ASSET-014-DISABLED）：
+   button-014-disabled.png 原件上下叠了**两张完整牌**（根直看正式原件确认），
+   违反单状态素材合同，且单牌标签 = 014-normal 的「横」。**不裁剪、不重绘 PNG**：
+   off 位的 disabled 与其全部复合态改引**已有单牌 button-014-normal.png**（同标签、保形），
+   禁用语义仍由原生 disabled 属性 + 既有禁用样式承担；.on 位 015 五态合法，原样保留。 */
+html[data-v6="on"] button#btn-orient:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-014-normal.png") !important; }
+html[data-v6="on"] button#btn-orient.on:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-015-disabled.png") !important; }
+html[data-v6="on"] button#btn-orient:disabled:hover, html[data-v6="on"] button#btn-orient:disabled:focus-visible, html[data-v6="on"] button#btn-orient:disabled:active, html[data-v6="on"] button#btn-orient:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-014-normal.png") !important; }
+html[data-v6="on"] button#btn-orient.on:disabled:hover, html[data-v6="on"] button#btn-orient.on:disabled:focus-visible, html[data-v6="on"] button#btn-orient.on:disabled:active, html[data-v6="on"] button#btn-orient.on:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-015-disabled.png") !important; }
+html[data-v6="on"] button#btn-orient::before, html[data-v6="on"] button#btn-orient::after { content: none !important; display: none !important; background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-v6="on"] button#btn-orient .plaque-face, html[data-v6="on"] button#btn-orient .ico { color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 0 !important; text-shadow: none !important; background: none !important; box-shadow: none !important; }
+
+/* btn-audio : off=button-016-normal.png  .on=button-017-normal.png  鈥斺€?鏂囦欢鍚嶆樉寮忓啓姝伙紝涓嶅仛 label 鏌ヨ〃 */
+html[data-v6="on"] button#btn-audio {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-016-normal.png"); background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important;
+  background-color: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important; }
+html[data-v6="on"] button#btn-audio.on { --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-017-normal.png"); }
+html[data-v6="on"] button#btn-audio:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-016-hover.png") !important; }
+html[data-v6="on"] button#btn-audio.on:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-017-hover.png") !important; }
+html[data-v6="on"] button#btn-audio:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-016-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-audio.on:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-017-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-audio:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-016-active.png") !important; }
+html[data-v6="on"] button#btn-audio.on:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-017-active.png") !important; }
+html[data-v6="on"] button#btn-audio:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-016-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-audio.on:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-017-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-audio:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-016-disabled.png") !important; }
+html[data-v6="on"] button#btn-audio.on:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-017-disabled.png") !important; }
+html[data-v6="on"] button#btn-audio:disabled:hover, html[data-v6="on"] button#btn-audio:disabled:focus-visible, html[data-v6="on"] button#btn-audio:disabled:active, html[data-v6="on"] button#btn-audio:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-016-disabled.png") !important; }
+html[data-v6="on"] button#btn-audio.on:disabled:hover, html[data-v6="on"] button#btn-audio.on:disabled:focus-visible, html[data-v6="on"] button#btn-audio.on:disabled:active, html[data-v6="on"] button#btn-audio.on:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-017-disabled.png") !important; }
+html[data-v6="on"] button#btn-audio::before, html[data-v6="on"] button#btn-audio::after { content: none !important; display: none !important; background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-v6="on"] button#btn-audio .plaque-face, html[data-v6="on"] button#btn-audio .ico { color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 0 !important; text-shadow: none !important; background: none !important; box-shadow: none !important; }
+
+
+html[data-v6="on"] button#btn-help {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-018-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] button#btn-help::before, html[data-v6="on"] button#btn-help::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] button#btn-help .plaque-face, html[data-v6="on"] button#btn-help .ico, html[data-v6="on"] button#btn-help .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] button#btn-help .plaque-face *, html[data-v6="on"] button#btn-help .ico * { color: transparent !important; }
+html[data-v6="on"] button#btn-help:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-018-hover.png") !important; }
+html[data-v6="on"] button#btn-help:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-018-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-help:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-018-active.png") !important; }
+html[data-v6="on"] button#btn-help:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-018-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-help:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-018-disabled.png") !important; }
+html[data-v6="on"] button#mClose {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] button#mClose::before, html[data-v6="on"] button#mClose::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] button#mClose .plaque-face, html[data-v6="on"] button#mClose .ico, html[data-v6="on"] button#mClose .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] button#mClose .plaque-face *, html[data-v6="on"] button#mClose .ico * { color: transparent !important; }
+html[data-v6="on"] button#mClose:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-hover.png") !important; }
+html[data-v6="on"] button#mClose:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#mClose:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-active.png") !important; }
+html[data-v6="on"] button#mClose:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#mClose:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-035-disabled.png") !important; }
+
+/* ── 4. 主题钮 #btn-theme：5 套 label 按主题 id 择图 ──
+   index.html THEMES: xuan=玄墨 / jin=鎏金 / qing=石青 / zhu=赭朱 / xuan-light=素宣
+
+   ⚠ 2026-10-05（UI_BUTTON_CONFIRMED_STYLE_FIX_20261005 · ROOT-THEME-STATE-COLLISION）
+   原文每个主题写 4 组 × 4 个选择器（hover/focus-visible/active/disabled **同一条选择器表**
+   反复出现 4 次），于是最后一段 `:disabled` 那组的 `-disabled.png` 因同权重后定义
+   覆盖了 hover / focus-visible / active ⇒ 五个主题的**四种交互态最终全指向 disabled 图**。
+   现每主题改为 9 条互不重复的声明：hover→-hover、:focus-visible→-focus（+ 原生焦点环）、
+   :active→-active、:active:focus-visible→-active 且**保留 outline**、:disabled→-disabled，
+   外加 disabled 的 4 个复合态（:disabled:hover / :disabled:focus-visible /
+   :disabled:active / :disabled:active:focus-visible）**全部仍为 -disabled**，
+   特异度 (:disabled:X) > (:X) ⇒ 不会被 hover/active 覆盖（S02/S03）。
+   五主题 × 5 张图全部沿用**已有同名 PNG**，未新增/未重绘任何图；
+   normal 段与通用兜底 `html[data-v6="on"] button#btn-theme`（023-normal）原样保留 ——
+   主题规则 (1,2,2)/(1,3,2)/(1,4,2) 均高于兜底的 (1,1,1)；
+   两个入口（html[data-theme] 与 body[data-theme]）都写，因为
+   scripts/shell/13-theme.js:18-19 **同时**写到 documentElement 与 body。 */
+html[data-v6="on"][data-theme="xuan"] button#btn-theme, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme {
+  background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-normal.png") !important;
+}
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:hover, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-hover.png") !important; }
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:focus-visible, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:active, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-active.png") !important; }
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:active:focus-visible, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:disabled, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:disabled:hover, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:disabled:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:disabled:focus-visible, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:disabled:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:disabled:active, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:disabled:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan"] button#btn-theme:disabled:active:focus-visible, html[data-v6="on"] body[data-theme="xuan"] button#btn-theme:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-019-disabled.png") !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme, html[data-v6="on"] body[data-theme="jin"] button#btn-theme {
+  background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-normal.png") !important;
+}
+html[data-v6="on"][data-theme="jin"] button#btn-theme:hover, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-hover.png") !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme:focus-visible, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme:active, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-active.png") !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme:active:focus-visible, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme:disabled, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-disabled.png") !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme:disabled:hover, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:disabled:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-disabled.png") !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme:disabled:focus-visible, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:disabled:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-disabled.png") !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme:disabled:active, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:disabled:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-disabled.png") !important; }
+html[data-v6="on"][data-theme="jin"] button#btn-theme:disabled:active:focus-visible, html[data-v6="on"] body[data-theme="jin"] button#btn-theme:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-020-disabled.png") !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme, html[data-v6="on"] body[data-theme="qing"] button#btn-theme {
+  background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-normal.png") !important;
+}
+html[data-v6="on"][data-theme="qing"] button#btn-theme:hover, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-hover.png") !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme:focus-visible, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme:active, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-active.png") !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme:active:focus-visible, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme:disabled, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-disabled.png") !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme:disabled:hover, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:disabled:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-disabled.png") !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme:disabled:focus-visible, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:disabled:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-disabled.png") !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme:disabled:active, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:disabled:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-disabled.png") !important; }
+html[data-v6="on"][data-theme="qing"] button#btn-theme:disabled:active:focus-visible, html[data-v6="on"] body[data-theme="qing"] button#btn-theme:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-021-disabled.png") !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme {
+  background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-normal.png") !important;
+}
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:hover, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-hover.png") !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:focus-visible, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:active, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-active.png") !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:active:focus-visible, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:disabled, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-disabled.png") !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:disabled:hover, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:disabled:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-disabled.png") !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:disabled:focus-visible, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:disabled:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-disabled.png") !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:disabled:active, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:disabled:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-disabled.png") !important; }
+html[data-v6="on"][data-theme="zhu"] button#btn-theme:disabled:active:focus-visible, html[data-v6="on"] body[data-theme="zhu"] button#btn-theme:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-022-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme {
+  background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-normal.png") !important;
+}
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:hover, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-hover.png") !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:focus-visible, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:active, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-active.png") !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:active:focus-visible, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:disabled, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:disabled:hover, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:disabled:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:disabled:focus-visible, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:disabled:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:disabled:active, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:disabled:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-disabled.png") !important; }
+html[data-v6="on"][data-theme="xuan-light"] button#btn-theme:disabled:active:focus-visible, html[data-v6="on"] body[data-theme="xuan-light"] button#btn-theme:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-disabled.png") !important; }
+html[data-v6="on"] button#btn-theme { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-023-normal.png") !important; }
+html[data-v6="on"] button#btn-theme { background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important; }
+html[data-v6="on"] button#btn-theme::before, html[data-v6="on"] button#btn-theme::after { content: none !important; display: none !important; background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-v6="on"] button#btn-theme .plaque-face, html[data-v6="on"] button#btn-theme .ico { color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 0 !important; text-shadow: none !important; background: none !important; box-shadow: none !important; }
+
+/* ── 5. 朝议选项 .qx-opt（素材为固定 label，运行时按 data-d 择图）── */
+/* ⚠ 2026-10-02（UI_FRESH_SESSION_REPAIR）实测：紧随其后的 8 组 [data-d=…] 选择器
+   **全部不命中**。真实 data-d 只有 `d-open-1` / `d-open-2` / `<evId>-<season>`
+   （qx-settle.js:129 / 140 / 963），而这里写的是
+   recruit / garrison / relief / pacify / appoint / annex / edict / inspect
+   —— 那是左栏 `data-op` 的值，一个都不会出现在朝议按钮上。
+   原文一行不删（本轮不做大重构），但**不得据本节自报「朝议已覆盖」**。
+   朝议成品现由 v6-delib-bind.js + v6-delib-bind.css 按 `<b>` label 绑定，
+   证据与缺口见 delib-bind-20261002/REPORT.md。 */
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="recruit"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-normal.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="recruit"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-hover.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="recruit"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="recruit"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-active.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="recruit"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-024-disabled.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="garrison"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-normal.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="garrison"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-hover.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="garrison"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="garrison"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-active.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="garrison"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-025-disabled.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="relief"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-normal.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="relief"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-hover.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="relief"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="relief"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-active.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="relief"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-026-disabled.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="pacify"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-normal.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="pacify"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-hover.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="pacify"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="pacify"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-active.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="pacify"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-027-disabled.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="appoint"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-normal.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="appoint"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-hover.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="appoint"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="appoint"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-active.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="appoint"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-028-disabled.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="annex"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-normal.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="annex"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-hover.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="annex"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="annex"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-active.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="annex"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-029-disabled.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="edict"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-normal.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="edict"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-hover.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="edict"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="edict"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-active.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="edict"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-030-disabled.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="inspect"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-normal.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="inspect"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-hover.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="inspect"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="inspect"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-active.png") !important; }
+html[data-v6="on"] .qx-opt[data-qx="delib"][data-d="inspect"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-031-disabled.png") !important; }
+html[data-v6="on"] .qx-opt { background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; }
+html[data-v6="on"] .qx-opt::before, html[data-v6="on"] .qx-opt::after { content: none !important; display: none !important; background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-v6="on"] .qx-opt .plaque-face, html[data-v6="on"] .qx-opt .ico { color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 0 !important; text-shadow: none !important; background: none !important; box-shadow: none !important; }
+
+/* ── 6. 面板内 qx-btn 固定文字按钮 ── */
+html[data-v6="on"] [data-qx="save"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-046-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="save"]::before, html[data-v6="on"] [data-qx="save"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="save"] .plaque-face, html[data-v6="on"] [data-qx="save"] .ico, html[data-v6="on"] [data-qx="save"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="save"] .plaque-face *, html[data-v6="on"] [data-qx="save"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="save"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-046-hover.png") !important; }
+html[data-v6="on"] [data-qx="save"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-046-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="save"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-046-active.png") !important; }
+html[data-v6="on"] [data-qx="save"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-046-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="save"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-046-disabled.png") !important; }
+html[data-v6="on"] [data-qx="load"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-047-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="load"]::before, html[data-v6="on"] [data-qx="load"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="load"] .plaque-face, html[data-v6="on"] [data-qx="load"] .ico, html[data-v6="on"] [data-qx="load"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="load"] .plaque-face *, html[data-v6="on"] [data-qx="load"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="load"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-047-hover.png") !important; }
+html[data-v6="on"] [data-qx="load"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-047-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="load"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-047-active.png") !important; }
+html[data-v6="on"] [data-qx="load"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-047-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="load"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-047-disabled.png") !important; }
+html[data-v6="on"] [data-qx="loadauto"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-048-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="loadauto"]::before, html[data-v6="on"] [data-qx="loadauto"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="loadauto"] .plaque-face, html[data-v6="on"] [data-qx="loadauto"] .ico, html[data-v6="on"] [data-qx="loadauto"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="loadauto"] .plaque-face *, html[data-v6="on"] [data-qx="loadauto"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="loadauto"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-048-hover.png") !important; }
+html[data-v6="on"] [data-qx="loadauto"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-048-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="loadauto"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-048-active.png") !important; }
+html[data-v6="on"] [data-qx="loadauto"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-048-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="loadauto"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-048-disabled.png") !important; }
+html[data-v6="on"] [data-qx="restart"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-049-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="restart"]::before, html[data-v6="on"] [data-qx="restart"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="restart"] .plaque-face, html[data-v6="on"] [data-qx="restart"] .ico, html[data-v6="on"] [data-qx="restart"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="restart"] .plaque-face *, html[data-v6="on"] [data-qx="restart"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="restart"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-049-hover.png") !important; }
+html[data-v6="on"] [data-qx="restart"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-049-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="restart"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-049-active.png") !important; }
+html[data-v6="on"] [data-qx="restart"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-049-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="restart"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-049-disabled.png") !important; }
+html[data-v6="on"] [data-qx="next"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-050-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="next"]::before, html[data-v6="on"] [data-qx="next"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="next"] .plaque-face, html[data-v6="on"] [data-qx="next"] .ico, html[data-v6="on"] [data-qx="next"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="next"] .plaque-face *, html[data-v6="on"] [data-qx="next"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="next"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-050-hover.png") !important; }
+html[data-v6="on"] [data-qx="next"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-050-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="next"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-050-active.png") !important; }
+html[data-v6="on"] [data-qx="next"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-050-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="next"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-050-disabled.png") !important; }
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-052-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]::before, html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"] .plaque-face, html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"] .ico, html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"] .plaque-face *, html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"] .ico * { color: transparent !important; }
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-052-hover.png") !important; }
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-052-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-052-active.png") !important; }
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-052-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-052-disabled.png") !important; }
+html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:disabled:hover, html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:disabled:focus-visible, html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:disabled:active, html[data-v6="on"] .qx-toolbar [data-qx="goto"][data-g="diplo"]:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-052-disabled.png") !important; }
+
+/* ── 国政两张 actionCard 里的 goto/diplo · ROOT-GOTO-LABEL-052 ──────────
+   事实（只读源，逐行可核）：
+     · assets/qx-ui.js:342-344  `.qx-act-foot` 内 `data-qx="goto" data-g="diplo"`，
+       DOM 标签 = 「去「邦交」选择对象国」（actionCard 在 def.needsTarget && !target 时出）；
+     · assets/qx-ui.js:371-373  `.qx-toolbar` 内同属性，DOM 标签 = 「派使者 / 派探报 →」；
+     · 全运行期 `data-qx="goto"` 只有 4 个（qx-ui.js:344/372/373/573），其中 data-g="diplo" 恰 2 个；
+     · button-052 的 MANIFEST label = 「派使者 / 派探报 →」⇒ 052 是**探报**那张。
+   原缺陷：052 规则写成全局 `[data-qx="goto"][data-g="diplo"]`，把探报那张烘入文字图
+   同时套到了两个国政卡片上，图内文字与 DOM 标签不一致（业务路由本身是对的，未改）。
+   本次修法（**只改这一组规则的祖先上下文，不叠新CSS 文件、不造素材**）：
+     · 052 那一组（含 ::before/::after、.plaque-face/.ico/.plaque-label 隐藏文字、
+       五态与 disabled 复合态）整体收窄到 `.qx-toolbar` ⇒ 探报入口五态**一字未改**；
+     · 下面补一段 `.qx-act-foot` 精确上下文，让两张卡片的按钮回到**已有 DOM 牌面**：
+       暖纸面 = v6-materials.css:87 `.plaque-face.paper`（`--paper-2` 纸 + `--ink` 墨字），
+       朱砂/铜边 = v6-frame.css:116-150 `html[data-v6="on"] .plaque.xs` 的
+       `::before` 三层 inset（铜 1px / 暗 2px / 朱砂 3px）。
+   显式声明的四条与不做什么：
+     ① `background-image: none` ⇒ 明确不显示不一致的 052 图（含任何后续全局回归）；
+     ② `.plaque-face` / `.plaque-label` 恢复 `color: var(--ink)` + `opacity: 1`
+        —— **不能只恢复父 color 而让 face/label 仍 transparent/opacity:0**（v6-plaque.js:88-95
+        升级后文字确实在 `.plaque-face` 里）；
+     ③ `::before/::after` 不再被 `content:none; display:none` 掐掉 ⇒ 牌面铜/朱砂边回来了；
+        也不在这里重画它们（用 v6-frame.css 既有的 inset 三层）；
+     ④ **不动 font-family / font-size / font-weight / letter-spacing / padding / 宽高 /
+        DOM 结构 / data-qx / data-g / handler**；`[data-g="war"]`(053) 与 `[data-g="court"]`(054)
+        两组 goto 图五态原样保留。 */
+html[data-v6="on"] .qx-act-foot button[data-qx="goto"][data-g="diplo"] {
+  background-image: none !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+html[data-v6="on"] .qx-act-foot button[data-qx="goto"][data-g="diplo"] .plaque-face,
+html[data-v6="on"] .qx-act-foot button[data-qx="goto"][data-g="diplo"] .plaque-label {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+  text-indent: 0 !important;
+  text-shadow: none !important;
+}
+html[data-v6="on"] .qx-act-foot button[data-qx="goto"][data-g="diplo"] .plaque-face *,
+html[data-v6="on"] .qx-act-foot button[data-qx="goto"][data-g="diplo"] .plaque-label * {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+  opacity: 1 !important;
+}
+html[data-v6="on"] .qx-act-foot button[data-qx="goto"][data-g="diplo"]:focus-visible { outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="war"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-053-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="goto"][data-g="war"]::before, html[data-v6="on"] [data-qx="goto"][data-g="war"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="goto"][data-g="war"] .plaque-face, html[data-v6="on"] [data-qx="goto"][data-g="war"] .ico, html[data-v6="on"] [data-qx="goto"][data-g="war"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="goto"][data-g="war"] .plaque-face *, html[data-v6="on"] [data-qx="goto"][data-g="war"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="war"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-053-hover.png") !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="war"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-053-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="war"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-053-active.png") !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="war"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-053-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="war"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-053-disabled.png") !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="court"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-054-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="goto"][data-g="court"]::before, html[data-v6="on"] [data-qx="goto"][data-g="court"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="goto"][data-g="court"] .plaque-face, html[data-v6="on"] [data-qx="goto"][data-g="court"] .ico, html[data-v6="on"] [data-qx="goto"][data-g="court"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="goto"][data-g="court"] .plaque-face *, html[data-v6="on"] [data-qx="goto"][data-g="court"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="court"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-054-hover.png") !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="court"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-054-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="court"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-054-active.png") !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="court"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-054-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="goto"][data-g="court"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-054-disabled.png") !important; }
+html[data-v6="on"] [data-qx="propose"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-045-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="propose"]::before, html[data-v6="on"] [data-qx="propose"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="propose"] .plaque-face, html[data-v6="on"] [data-qx="propose"] .ico, html[data-v6="on"] [data-qx="propose"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="propose"] .plaque-face *, html[data-v6="on"] [data-qx="propose"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="propose"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-045-hover.png") !important; }
+html[data-v6="on"] [data-qx="propose"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-045-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="propose"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-045-active.png") !important; }
+html[data-v6="on"] [data-qx="propose"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-045-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="propose"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-045-disabled.png") !important; }
+html[data-v6="on"] [data-qx="enact"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="enact"]::before, html[data-v6="on"] [data-qx="enact"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="enact"] .plaque-face, html[data-v6="on"] [data-qx="enact"] .ico, html[data-v6="on"] [data-qx="enact"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="enact"] .plaque-face *, html[data-v6="on"] [data-qx="enact"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="enact"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-hover.png") !important; }
+html[data-v6="on"] [data-qx="enact"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="enact"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-active.png") !important; }
+html[data-v6="on"] [data-qx="enact"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="enact"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-040-disabled.png") !important; }
+html[data-v6="on"] [data-qx="defer"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-044-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="defer"]::before, html[data-v6="on"] [data-qx="defer"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="defer"] .plaque-face, html[data-v6="on"] [data-qx="defer"] .ico, html[data-v6="on"] [data-qx="defer"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="defer"] .plaque-face *, html[data-v6="on"] [data-qx="defer"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="defer"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-044-hover.png") !important; }
+html[data-v6="on"] [data-qx="defer"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-044-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="defer"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-044-active.png") !important; }
+html[data-v6="on"] [data-qx="defer"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-044-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="defer"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-044-disabled.png") !important; }
+html[data-v6="on"] [data-qx="advance"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-043-normal.png");
+  background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important;
+  /* 旧框视觉层：::before 的 box-shadow 铜框 + ::after 的 linear-gradient 漆面，一并停掉 */
+  background-blend-mode: normal !important;
+}
+html[data-v6="on"] [data-qx="advance"]::before, html[data-v6="on"] [data-qx="advance"]::after {
+  content: none !important; display: none !important;
+  background: none !important; background-image: none !important;
+  border: 0 !important; box-shadow: none !important; filter: none !important;
+}
+html[data-v6="on"] [data-qx="advance"] .plaque-face, html[data-v6="on"] [data-qx="advance"] .ico, html[data-v6="on"] [data-qx="advance"] .plaque-label {
+  color: transparent !important; text-shadow: none !important;
+  background: none !important; background-image: none !important; border: 0 !important;
+  box-shadow: none !important; filter: none !important; text-indent: 0 !important;
+}
+html[data-v6="on"] [data-qx="advance"] .plaque-face *, html[data-v6="on"] [data-qx="advance"] .ico * { color: transparent !important; }
+html[data-v6="on"] [data-qx="advance"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-043-hover.png") !important; }
+html[data-v6="on"] [data-qx="advance"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-043-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="advance"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-043-active.png") !important; }
+html[data-v6="on"] [data-qx="advance"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-043-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="advance"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-043-disabled.png") !important; }
+
+/* envoy: two labels share data-qx=act data-a=envoy; bound #41 -> 派使者 / 派探报 → ; see REPORT */
+
+/* ── 7. 互动选项 [data-qx=pick] ── */
+/* ⚠ 2026-10-02（UI_FRESH_SESSION_REPAIR）实测：`data-qx="pick"` 在整个生产侧
+   **不存在**（qx-ui.js 只产出 delib / act / propose / enact / defer / settle /
+   next / restart / save / load / loadauto / goto）；
+   `[data-p="trade.b|relief.b|gift.*|river.*|hire.*|inq.*"]` 同为臆造 id。
+   本节 12 组选择器**全部不命中**，原文一行不删，但**不得据本节自报已覆盖**。 */
+html[data-v6="on"] [data-qx="pick"][data-p="trade.b"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-056-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.b"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-056-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.b"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-056-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.b"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-056-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.b"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-056-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.c"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-057-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.c"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-057-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.c"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-057-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.c"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-057-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="trade.c"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-057-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.b"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-059-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.b"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-059-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.b"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-059-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.b"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-059-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.b"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-059-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.c"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-060-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.c"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-060-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.c"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-060-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.c"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-060-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="relief.c"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-060-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.a"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-061-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.a"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-061-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.a"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-061-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.a"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-061-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.a"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-061-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.b"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-062-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.b"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-062-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.b"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-062-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.b"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-062-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="gift.b"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-062-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.a"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-064-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.a"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-064-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.a"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-064-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.a"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-064-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.a"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-064-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.b"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-065-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.b"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-065-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.b"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-065-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.b"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-065-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.b"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-065-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.c"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-066-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.c"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-066-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.c"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-066-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.c"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-066-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="river.c"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-066-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.a"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-067-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.a"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-067-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.a"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-067-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.a"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-067-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.a"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-067-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.b"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-068-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.b"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-068-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.b"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-068-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.b"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-068-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.b"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-068-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.c"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-069-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.c"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-069-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.c"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-069-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.c"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-069-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="hire.c"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-069-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.a"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-070-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.a"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-070-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.a"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-070-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.a"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-070-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.a"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-070-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.b"] { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-071-normal.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.b"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-071-hover.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.b"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-071-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.b"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-071-active.png") !important; }
+html[data-v6="on"] [data-qx="pick"][data-p="inq.b"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-071-disabled.png") !important; }
+html[data-v6="on"] [data-qx="pick"] { background-size: contain !important; background-position: center !important;
+  background-repeat: no-repeat !important; background-color: transparent !important; border: 0 !important;
+  border-radius: 0 !important; box-shadow: none !important; filter: none !important; transform: none !important;
+  color: transparent !important; text-shadow: none !important; letter-spacing: normal !important; }
+html[data-v6="on"] [data-qx="pick"]::before, html[data-v6="on"] [data-qx="pick"]::after { content: none !important; display: none !important; background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-v6="on"] [data-qx="pick"] .plaque-face, html[data-v6="on"] [data-qx="pick"] .ico { color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 0 !important; text-shadow: none !important; background: none !important; box-shadow: none !important; }
+
+/* ── 8. 待 Codex 判定归属（素材已备，当前 V6 DOM 无对应元素，故本轮不绑）── */
+/*   消息  →  #btn-msg   （DOM未找到该 id，待 Codex 判定） */
+/*   ···  →  .v3-more   （DOM未找到，待 Codex 判定） */
+/*   详情 ▸  →  [data-qx="detail"]   （DOM未找到，待 Codex 判定） */
+/*   收起  →  [data-qx="collapse"]   （DOM未找到，待 Codex 判定） */
+/*   同步左栏  →  [data-qx="syncl"]   （DOM未找到，待 Codex 判定） */
+
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════════
+   暖纸可读性对比修复 · **精确收窄版**（仅素宣 xuan-light；只改动态正文与顶部字层）
+   ── 真实源定位（不靠声明值猜）────────────────────────────────────────────
+   深底 header（**保持浅色字，不改**）：
+     v6-frame.css:178  .v3-tier-head background linear-gradient(180deg,#3f2d18,#2b1d10) !important
+     v6-frame.css:183  .v3-tier-head .t    #ecdcbe !important
+     v6-frame.css:184  .v3-tier-head .t-sub#bda37a !important
+     v6-frame.css:185  .v3-tier-head .n    #e6d3ac + background rgba(0,0,0,.30) !important（深色小片）
+     v6-frame.css:187-188 is-pending .t/.n #f2c6b2 !important
+   暖纸 body（**这里才需要墨色**）：
+     v6-frame.css:189/190 .v3-tier-body background var(--paper)→#f2e8d6 / is-pending var(--paper-2)→#f8f1e3
+     v6-frame.css:191-192 .msg-item 字色仍是深底时期的浅米白 ⇒ 浅字压浅纸，**这是根因**
+   顶部深底（v6-frame.css:254 linear-gradient(180deg,#3a2716,#22170d)）⇒ 用既有暖纸色。
+   ── 明确不做 ───────────────────────────────────────────────────────────
+   · **不动 .v3-rail-filter button**（037/038 是成品图固定按钮，其 DOM 必须保持不可见）
+   · **不动 .v3-tier-head* 的浅色字**（深底已可读）
+   · 不改背景/纹理/材质/布局/素材/handler；不全局 dark 加 ink
+   ═══════════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 顶部字层：品牌名 + 年号（深底） ── */
+html[data-v6="on"][data-theme="xuan-light"] .topbar .brand,
+html[data-v6="on"][data-theme="xuan-light"] .topbar h1.brand,
+html[data-v6="on"][data-theme="xuan-light"] .topbar .era,
+html[data-v6="on"][data-theme="xuan-light"] .topbar .season,
+html[data-v6="on"][data-theme="xuan-light"] .topbar #era-dyn,
+html[data-v6="on"][data-theme="xuan-light"] .topbar #era-season,
+html[data-v6="on"][data-theme="xuan-light"] .topbar #era-year { color: #f3e5c9 !important; }
+
+/* ── 右栏暖纸正文（**唯一需要墨色的区域**） ── */
+html[data-v6="on"][data-theme="xuan-light"] .v3-tier-body,
+html[data-v6="on"][data-theme="xuan-light"] .v3-tier.is-pending .v3-tier-body,
+html[data-v6="on"][data-theme="xuan-light"] .v3-tier-body .msg-item,
+html[data-v6="on"][data-theme="xuan-light"] .v3-tier-body .msg-item .txt { color: #33281f !important; }
+
+/* ── rail filter：**只 .lbl 等非按钮动态文字**，不碰 button（固定成品按钮） ── */
+html[data-v6="on"][data-theme="xuan-light"] .v3-rail-filter .lbl { color: #33281f !important; }
+
+/* ── 语义标签：暖纸上的朱砂（仅位于暖纸 body 内者） ── */
+html[data-v6="on"][data-theme="xuan-light"] .v3-tier-body .msg-item .tag { color: #9c3b28 !important; }
+
+
+/* ── 消息 → button#btn-msgs   源：index.html:412 class=nav-tool is-narrow-only（**窄屏才出现，1536 不可见**） ── */
+html[data-v6="on"] button#btn-msgs {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-011-normal.png"); background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important;
+  background-color: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: none !important; transform: none !important;
+  /* 只隐藏固定文字/图标，保留 aria 与原 handler；不动父布局与尺寸 */
+  color: transparent !important; -webkit-text-fill-color: transparent !important; letter-spacing: normal !important;
+}
+html[data-v6="on"] button#btn-msgs:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-011-hover.png") !important; }
+html[data-v6="on"] button#btn-msgs:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-011-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-msgs:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-011-active.png") !important; }
+html[data-v6="on"] button#btn-msgs:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-011-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#btn-msgs:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-011-disabled.png") !important; }
+html[data-v6="on"] button#btn-msgs:disabled:hover, html[data-v6="on"] button#btn-msgs:disabled:focus-visible, html[data-v6="on"] button#btn-msgs:disabled:active, html[data-v6="on"] button#btn-msgs:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-011-disabled.png") !important; }
+html[data-v6="on"] button#btn-msgs::before, html[data-v6="on"] button#btn-msgs::after { content: none !important; display: none !important; background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-v6="on"] button#btn-msgs .plaque-face, html[data-v6="on"] button#btn-msgs .ico, html[data-v6="on"] button#btn-msgs .plaque-label, html[data-v6="on"] button#btn-msgs .ft-label, html[data-v6="on"] button#btn-msgs .foot-btn-txt { color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 0 !important; text-shadow: none !important; background: none !important; box-shadow: none !important; }
+
+/* ── ··· → .foot-btn[data-op="more"]   源：index.html:353 ── */
+html[data-v6="on"] .foot-btn[data-op="more"] {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-032-normal.png"); background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important;
+  background-color: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: none !important; transform: none !important;
+  /* 只隐藏固定文字/图标，保留 aria 与原 handler；不动父布局与尺寸 */
+  color: transparent !important; -webkit-text-fill-color: transparent !important; letter-spacing: normal !important;
+}
+html[data-v6="on"] .foot-btn[data-op="more"]:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-032-hover.png") !important; }
+html[data-v6="on"] .foot-btn[data-op="more"]:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-032-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .foot-btn[data-op="more"]:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-032-active.png") !important; }
+html[data-v6="on"] .foot-btn[data-op="more"]:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-032-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] .foot-btn[data-op="more"]:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-032-disabled.png") !important; }
+html[data-v6="on"] .foot-btn[data-op="more"]:disabled:hover, html[data-v6="on"] .foot-btn[data-op="more"]:disabled:focus-visible, html[data-v6="on"] .foot-btn[data-op="more"]:disabled:active, html[data-v6="on"] .foot-btn[data-op="more"]:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-032-disabled.png") !important; }
+html[data-v6="on"] .foot-btn[data-op="more"]::before, html[data-v6="on"] .foot-btn[data-op="more"]::after { content: none !important; display: none !important; background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-v6="on"] .foot-btn[data-op="more"] .plaque-face, html[data-v6="on"] .foot-btn[data-op="more"] .ico, html[data-v6="on"] .foot-btn[data-op="more"] .plaque-label, html[data-v6="on"] .foot-btn[data-op="more"] .ft-label, html[data-v6="on"] .foot-btn[data-op="more"] .foot-btn-txt { color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 0 !important; text-shadow: none !important; background: none !important; box-shadow: none !important; }
+
+/* ── 同步左栏 → button#dSync   源：index.html:386 ── */
+html[data-v6="on"] button#dSync {
+  --pc-bg: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-036-normal.png"); background-image: var(--pc-bg) !important;
+  background-size: contain !important; background-position: center !important; background-repeat: no-repeat !important;
+  background-color: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; filter: none !important; transform: none !important;
+  /* 只隐藏固定文字/图标，保留 aria 与原 handler；不动父布局与尺寸 */
+  color: transparent !important; -webkit-text-fill-color: transparent !important; letter-spacing: normal !important;
+}
+html[data-v6="on"] button#dSync:hover { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-036-hover.png") !important; }
+html[data-v6="on"] button#dSync:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-036-focus.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#dSync:active { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-036-active.png") !important; }
+html[data-v6="on"] button#dSync:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-036-active.png") !important; outline: 3px solid var(--seal) !important; outline-offset: 2px !important; }
+html[data-v6="on"] button#dSync:disabled { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-036-disabled.png") !important; }
+html[data-v6="on"] button#dSync:disabled:hover, html[data-v6="on"] button#dSync:disabled:focus-visible, html[data-v6="on"] button#dSync:disabled:active, html[data-v6="on"] button#dSync:disabled:active:focus-visible { background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/paper-cinnabar-full-20261001/button-036-disabled.png") !important; }
+html[data-v6="on"] button#dSync::before, html[data-v6="on"] button#dSync::after { content: none !important; display: none !important; background: none !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-v6="on"] button#dSync .plaque-face, html[data-v6="on"] button#dSync .ico, html[data-v6="on"] button#dSync .plaque-label, html[data-v6="on"] button#dSync .ft-label, html[data-v6="on"] button#dSync .foot-btn-txt { color: transparent !important; -webkit-text-fill-color: transparent !important; opacity: 0 !important; text-shadow: none !important; background: none !important; box-shadow: none !important; }

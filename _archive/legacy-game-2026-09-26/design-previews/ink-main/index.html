@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群雄 · 主界面水墨预览 对比页</title>
+<style>
+:root{
+  --paper:#f4f3ee; --paper-2:#eceae2; --panel:#fbfaf7;
+  --ink-1:#14140f; --ink-2:#3b3b34; --ink-3:#6d6d63; --ink-4:#9a9a8f;
+  --hair:rgba(20,20,18,.14); --hair-2:rgba(20,20,18,.26);
+  --red:#c23b22; --q:#204a56;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink-1);
+  font-family:var(--sans); font-size:14px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:44px 32px 72px}
+header.top{border-bottom:2px solid var(--ink-1);padding-bottom:22px;margin-bottom:14px}
+.eyebrow{font-family:var(--serif);letter-spacing:6px;font-size:12px;color:var(--red);margin:0 0 8px}
+h1{font-family:var(--serif);font-size:38px;letter-spacing:9px;margin:0 0 10px;font-weight:700}
+.sub{color:var(--ink-3);font-size:13.5px;margin:0;max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px;font-size:12.5px;color:var(--ink-3)}
+.meta b{font-weight:600;color:var(--ink-2);letter-spacing:1px}
+nav.jump{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0 0;padding:0;list-style:none}
+nav.jump a{
+  font-family:var(--serif);font-size:15px;letter-spacing:3px;text-decoration:none;
+  color:var(--ink-1);border-bottom:1px solid var(--hair-2);padding-bottom:3px;
+}
+nav.jump a:hover{color:var(--red);border-color:var(--red)}
+section.variant{margin-top:54px;border-top:1px solid var(--hair);padding-top:34px}
+.vhead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-family:var(--serif);font-size:30px;letter-spacing:7px;margin:0}
+.badge{
+  font-size:11px;letter-spacing:3px;color:var(--paper);background:var(--ink-1);
+  padding:3px 10px;border-radius:1px;
+}
+.badge.red{background:var(--red)} .badge.q{background:var(--q)}
+.vsub{color:var(--ink-3);font-size:13px;margin:0 0 18px;letter-spacing:.5px}
+figure{margin:0 0 6px}
+.shot{
+  display:block;width:100%;height:auto;border:1px solid var(--hair-2);
+  background:#fff;
+}
+.shot.small{margin-top:14px;width:100%}
+figcaption{font-size:12px;color:var(--ink-4);letter-spacing:1px;margin-top:7px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--hair);padding:18px 20px 16px}
+.card h3{
+  font-family:var(--serif);font-size:15px;letter-spacing:4px;margin:0 0 10px;
+  padding-bottom:8px;border-bottom:1px solid var(--hair);font-weight:700;
+}
+.card h3::before{content:"■ ";color:var(--red);font-size:9px;vertical-align:2px}
+.card.q h3::before{color:var(--q)}
+.card ul{margin:0;padding-left:1.15em}
+.card li{margin:7px 0;font-size:13.2px;color:var(--ink-2)}
+.card li b{color:var(--ink-1);font-weight:600}
+.notes{margin-top:54px;border-top:2px solid var(--ink-1);padding-top:28px}
+.notes h2{font-family:var(--serif);font-size:22px;letter-spacing:6px;margin:0 0 14px}
+.notes h3{font-family:var(--serif);font-size:15.5px;letter-spacing:4px;margin:26px 0 8px}
+.notes p,.notes li{font-size:13.4px;color:var(--ink-2)}
+.notes table{border-collapse:collapse;width:100%;margin-top:12px;font-size:13px}
+.notes th,.notes td{border:1px solid var(--hair);padding:8px 11px;text-align:left;vertical-align:top}
+.notes th{background:var(--paper-2);font-weight:600;letter-spacing:1px}
+.notes td:first-child{white-space:nowrap;color:var(--ink-3)}
+.ok{color:#1f6b3a;font-weight:600}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--hair);
+  font-size:12px;color:var(--ink-4);letter-spacing:1px}
+@media (max-width:900px){
+  .cols{grid-template-columns:1fr}
+  h1{font-size:28px;letter-spacing:6px}
+  .wrap{padding:32px 18px 56px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">群雄 · 历史策略 · 只读预览</p>
+  <h1>主界面水墨预览</h1>
+  <p class="sub">三版不同构图的水墨风主界面预览：共享同一套真实数据与真实地图资源，只改变构图、层级与色彩气质。
+     按 <code>docs/FOUNDATION.md</code> 对齐地基：玩家固定<b>秦</b>、顶栏国家级资源严格四项（银两/粮仓/兵力/名望）、纪年为占位「战国 · 秦 · 元年 · 春」。
+     本目录所有页面均可直接双击以 file:// 打开；本轮仅修订本目录文件，未改动 <code>game-shell.html</code> 及任何生产 css/js/地图数据。</p>
+  <div class="meta">
+    <span><b>分辨率</b> 1536×1024 与 1280×800</span>
+    <span><b>浏览器</b> Edge 153.0.4234.48（headless CDP）</span>
+    <span><b>验收</b> 全绿 + 静态文案扫描 + 全图/题款/标题/点击命中（见 verify-report.json）</span>
+    <span><b>地图</b> 无错.png / map-mask.js / map-borders.js</span>
+    <span><b>语境</b> 战国 · 秦（占位纪年，非史实）</span>
+  </div>
+  <ul class="jump">
+    <li><a href="#a">A 素宣棋局</a></li>
+    <li><a href="#b">B 玄墨夜议</a></li>
+    <li><a href="#c">C 石青山河</a></li>
+    <li><a href="#n">共同项与验收</a></li>
+  </ul>
+</header>
+
+<!-- ───────────── A ───────────── -->
+<section class="variant" id="a">
+  <div class="vhead">
+    <h2 class="tag">A · 素宣棋局</h2>
+    <span class="badge red">纸本 · 经典三分栏</span>
+  </div>
+  <p class="vsub">宣纸底 + 四级墨阶，朱砂仅作强调；左任务 / 中舆图 / 右文告，最接近传统史书舆图页。</p>
+
+  <figure>
+    <img class="shot" src="shots/a-suxuan-1536x1024.png" alt="A 素宣棋局 1536×1024">
+    <figcaption>1536×1024 — 完整形态：左栏含区域描述与驻军明细，右栏大势+政事双段。</figcaption>
+    <img class="shot small" src="shots/a-suxuan-1280x800.png" alt="A 素宣棋局 1280×800">
+    <figcaption>1280×800 — 高度 830px 触发收纳：隐藏区域描述与驻军明细，压缩政事行距，零滚动。</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="card">
+      <h3>核心视觉决策</h3>
+      <ul>
+        <li>纸底 <b>#f4f3ee</b>、墨阶四级，发丝细线分栏，<b>无阴影、无发光、无渐变按钮</b>。</li>
+        <li>朱砂 <b>≤10%</b>：选中势力名牌、政事标签、主行动「下旨」、地图聚光边缘。</li>
+        <li>衬线体承担区域名/分区题，黑体承担正文；数字全部 <b>tnum 等宽数位</b>。</li>
+        <li>地图用 <code>xMidYMid meet</code> 完整展示原图（四边与左上竖题款全可见），空余带以<b>主题墨底</b>（纸色/夜墨/石青 + 细纹理）衬填，非留白、非 #01486c 蓝底。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>信息层级</h3>
+      <ul>
+        <li><b>左栏（自上而下任务流）</b>：选中势力 → 本省军政（5 行动 + 占领）→ 地方状态 → 驻军。</li>
+        <li><b>中栏</b>：舆图为唯一视觉中心，占宽约 60%。</li>
+        <li><b>右栏</b>：天下大势（7 条横向条形，兵员排序）在上，政事记要（时间流）在下。</li>
+        <li>顶栏 <b>群雄争霸</b> 标题 + 纪年 + 四资源 + 行动点 3/5，底部 10 导航 + 存档/乐/图例，位置与生产页一致。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>适合与不足</h3>
+      <ul>
+        <li><b>适合</b>：阅读动线「先看天下 → 再看本省 → 后看本省明细」，信息密度最均衡，迁移成本最低。</li>
+        <li><b>不足</b>：1024 高度下左栏刚好满载、无余量；800 高度必须牺牲区域描述与驻军明细。</li>
+        <li><b>不足</b>：竖幅下图片上下留出衬底带（约占框高 1/3），疆域纵向观感略收 —— 换取的是原图与题款完整可见。</li>
+        <li><b>风险</b>：三栏皆密，若后续加「任务/事件」入口会先挤左栏。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── B ───────────── -->
+<section class="variant" id="b">
+  <div class="vhead">
+    <h2 class="tag">B · 玄墨夜议</h2>
+    <span class="badge">深墨 · 左右对调</span>
+  </div>
+  <p class="vsub">深墨底 + 夜舆图（地图整体压暗），左档册议政、右军机作战，朱砂作唯一饱和色。</p>
+
+  <figure>
+    <img class="shot" src="shots/b-xuanmo-1536x1024.png" alt="B 玄墨夜议 1536×1024">
+    <figcaption>1536×1024 — 完整形态：右栏军机卡含成本（银/粮/威）与竖排省名脊，左栏大势+政事。</figcaption>
+    <img class="shot small" src="shots/b-xuanmo-1280x800.png" alt="B 玄墨夜议 1280×800">
+    <figcaption>1280×800 — 隐藏描述与驻军后仍保留 6 条政事、7 条大势与完整军机卡，零滚动。</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="card">
+      <h3>核心视觉决策</h3>
+      <ul>
+        <li>底 <b>#101216</b>，地图 <b>brightness .74</b> 压成夜舆图，疆界朱线与标签提亮以保持可读。</li>
+        <li>行动成本直接写进按钮（银 2 / 粮 8 / 威 3），主行动朱砂实心填充。</li>
+        <li>右侧<b>竖排省名脊</b>：选中势力名 + 一句定位，作为构图签名元素。</li>
+        <li>文字对比度实测 ≥5.2:1（深底上刻意抬亮正文色阶）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>信息层级</h3>
+      <ul>
+        <li><b>左档册</b>：天下大势（横条+数值）→ 政事记要，宏观在前。</li>
+        <li><b>中</b>：舆图偏左，视觉重量让给右侧军机卡。</li>
+        <li><b>右军机卡</b>：势力名/定位 → 本省军政（含成本）→ 地方状态 → 下旨/存档/图例。</li>
+        <li>顶栏改为「战国 · 秦 · 元年 · 春」开篇 + 四资源分格，与 A/C 形成差异。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>适合与不足</h3>
+      <ul>
+        <li><b>适合</b>：夜战/沉浸场景，行动取舍（成本）一眼可读，操作手最近决策点。</li>
+        <li><b>不足</b>：地图饱和度被压低，小势力色差变小，白天长时间阅读偏暗。</li>
+        <li><b>不足</b>：大势放左侧、军机放右侧，与 A 的阅读习惯相反，需要适应期。</li>
+        <li><b>风险</b>：深色系与现有浅色主题切换时跳变明显（靠 shell-themes.css 变量对齐）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── C ───────────── -->
+<section class="variant" id="c">
+  <div class="vhead">
+    <h2 class="tag">C · 石青山河</h2>
+    <span class="badge q">石青 · 地图优先</span>
+  </div>
+  <p class="vsub">冷石纸 + 石青 wash，去掉右栏：底部通栏「山河带」横陈天下，地图占幅最大。</p>
+
+  <figure>
+    <img class="shot" src="shots/c-shiqing-1536x1024.png" alt="C 石青山河 1536×1024">
+    <figcaption>1536×1024 — 完整形态：左栏条目式行动（带成本）+ 地方状态 + 驻军，底部山河带七格 + 政事六条。</figcaption>
+    <img class="shot small" src="shots/c-shiqing-1280x800.png" alt="C 石青山河 1280×800">
+    <figcaption>1280×800 — 隐藏定位语与驻军，政事压缩到 11px 行距，山河带与导航仍完整。</figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="card q">
+      <h3>核心视觉决策</h3>
+      <ul>
+        <li>纸底 <b>#eef1f0</b> + 石青 <b>#204a56</b> wash，水系/选中态统一走石青，朱砂仅主行动与选中框。</li>
+        <li>地图下压一条<b>通栏山河带</b>，用横线与纸底把「天下」从舆图里提出来。</li>
+        <li>左栏行动做成<b>条目式 + 右侧成本</b>（银 5 · 粮 2），取舍感强于按钮组。</li>
+        <li>导航独立成一条，不再与内容争高，视觉上更接近现代策略游戏 HUD。</li>
+      </ul>
+    </div>
+    <div class="card q">
+      <h3>信息层级</h3>
+      <ul>
+        <li><b>左栏</b>：行动（条目式）→ 占领 → 地方状态 → 驻军，任务流最短。</li>
+        <li><b>中</b>：舆图最高最宽，山河带作为第二视觉锚点。</li>
+        <li><b>底部</b>：天下大势 7 格横排（并置比较）+ 政事记要 3×2。</li>
+        <li>没有右栏，「切区域 → 看左栏」的动线取代 A 的「看右栏」。</li>
+      </ul>
+    </div>
+    <div class="card q">
+      <h3>适合与不足</h3>
+      <ul>
+        <li><b>适合</b>：地图是核心玩法时的首选，横向比较七雄兵员最直观。</li>
+        <li><b>不足</b>：800 高度下政事文字被压到 11px，接近可读下限。</li>
+        <li><b>不足</b>：缺少右栏常驻详情，切换区域需回看左栏，多一步确认。</li>
+        <li><b>风险</b>：山河带吃掉约 200px 高度，未来加内容只能向左栏要空间。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── 共同项 ───────────── -->
+<section class="notes" id="n">
+  <h2>共同项与验收</h2>
+
+  <h3>三版都具备（对照生产页清单）</h3>
+  <p>顶栏<b>国家级资源严格四项</b>：<b>银两 480 万 / 粮仓 400 万石 / 兵力 23.5 万 / 名望 65</b> + 行动点 3/5（民心、动乱、城防等只出现在区域详情的<b>地方状态</b>，不占资源栏）；
+     纪年为<b>预览占位</b>「战国 · 秦 · 元年 · 春」，不锁定具体历史年份；玩家首版固定<b>秦</b>；
+      真实地图（<code>../../无错.png</code> + <code>map-mask.js</code> + <code>map-borders.js</code>，朱线为国界；<b>原位图与图内竖题款「春秋争霸」像素未改动</b>，界面另置 <b>群雄争霸</b> 标题）；
+      默认选中<b>秦</b>并同步左栏；天下大势七雄（兵员排序）；政事记要六条（战国·秦 语境）；底部 10 导航 + 存档 / 乐·开 / 图例；
+      点击疆域同步左栏、选中行高亮、聚光高亮；<b>初始视图为完整原图</b>（<code>meet</code>，四边与题款均在视口内）。三版之间<b>共享 ink-data.js 与 ink-core.js</b>，只换 HTML/CSS。</p>
+
+  <h3>地基对齐（按 docs/FOUNDATION.md 修订）</h3>
+  <ul>
+    <li><b>四资源</b>：顶栏只保留 银两 / 粮仓 / 兵力 / 名望，去掉原六项（帑藏、内帑、粮储、兵马、威望、人心）；地方民心、动乱、城防降级为区域详情的「地方状态」。</li> <!-- scan-allow: 文档示例词 -->
+    <li><b>语境</b>：大明·崇祯 → <b>战国 · 秦 · 元年 · 春</b>（占位，非史实纪年）；政事记要与导航词全部改为战国群雄/秦语境（原辽饷、九边、户部、司礼监、厂卫、市舶等明代表述已清除）。</li> <!-- scan-allow: 文档示例词 -->
+    <li><b>导航</b>：10 项数量不变，词项调整为 大朝会 / 官员 / 后宫 / 邦交 / 好感 / 军备 / 军务 / 关市 / 新政 / 季末结算。</li>
+    <li><b>静态核验</b>：验收不只数截图 —— <code>shoot.js</code> 会对三版 HTML、<code>ink-data.js</code>、本页与 <code>README.md</code> 做<b>旧文案 + 六资源词</b>全文扫描（命中即 fail），并在运行时校验顶栏恰为四项且名称准确、默认选中秦、资源栏无溢出。</li>
+  </ul>
+
+  <h3>验收判据（shoot.js 强制项）</h3>
+  <table>
+    <tr><th>检查项</th><th>要求</th><th>结果</th></tr>
+    <tr><td>console 错误</td><td>0</td><td class="ok">通过</td></tr>
+    <tr><td>就绪标志</td><td><code>__inkReady === true</code></td><td class="ok">通过</td></tr>
+    <tr><td>静态文案扫描</td><td>旧朝代/六资源/明代机构词 0 命中（三版 + ink-data + index + README）</td><td class="ok">通过（0 处命中）</td></tr>
+    <tr><td>国家级资源栏</td><td>恰 4 项，名称 = 银两/粮仓/兵力/名望，且不溢出</td><td class="ok">通过（6/6）</td></tr>
+    <tr><td>默认选中</td><td>默认势力 = 秦（左栏 + 天下大势高亮行）</td><td class="ok">通过</td></tr>
+    <tr><td>视口溢出</td><td>页面无横向/纵向溢出</td><td class="ok">通过（6/6）</td></tr>
+    <tr><td>元素裁切</td><td>任意 <code>overflow-y</code> 元素 <code>scrollHeight ≤ clientHeight+1</code></td><td class="ok">通过（0 处裁切）</td></tr>
+    <tr><td>文字对比度</td><td>抽样正文 ≥ 4.5:1</td><td class="ok">通过（0 处失败）</td></tr>
+    <tr><td>地图资源</td><td>国界 2 条 path、底图加载含 无错.png，且 sha256 记录于报告（原图未改）</td><td class="ok">通过</td></tr>
+    <tr><td>全图展示</td><td><code>preserveAspectRatio = xMidYMid meet</code>；位图矩形落在地图框与视口内，宽高比 ≈1.5，裁切量 ≥0（1536/1024 与 1280/800 两档）</td><td class="ok">通过（6/6）</td></tr>
+    <tr><td>竖题款可见</td><td>原位图 (15..87, 13..244) 经 <code>getScreenCTM()</code> 映射后落在地图框与视口内</td><td class="ok">通过（6/6）</td></tr>
+    <tr><td>衬底不刺眼</td><td>空余带底色 alpha ≥0.5、亮度 &lt;0.93、含纹理 <code>background-image</code>（非纯白留白）</td><td class="ok">通过（6/6，纸/夜墨/石青）</td></tr>
+    <tr><td>UI 标题</td><td>顶栏 <code>.brand</code> 文本 = 群雄争霸，且在视口内可见</td><td class="ok">通过（6/6）</td></tr>
+    <tr><td>地图点击命中</td><td>换选他国 → 衬底带点选不误命中 → 回点原区域像素选回 <b>秦</b>（验证 meet 下 CTM 换算）</td><td class="ok">通过（6/6）</td></tr>
+    <tr><td>数据渲染</td><td>prow=7、nav=10</td><td class="ok">通过</td></tr>
+    <tr><td>聚光高亮</td><td>角落/中心 alpha 分层、选中处白光</td><td class="ok">取样通过（角落≈62 / 中心≈31）</td></tr>
+  </table>
+
+  <h3>尺寸矩阵</h3>
+  <p>三版 × 两档分辨率 = 6 组合全部全绿；截图见 <code>shots/</code>，机器可读报告见 <code>verify-report.json</code>。
+     高度媒体查询：<code>max-height:1040/900/830px</code>（A/B）与 <code>1040/900/820px</code>（C）逐级收纳，
+     原则是<b>先隐描述与驻军，再压行距，绝不出现滚动条</b>。</p>
+
+  <h3>取舍说明</h3>
+  <ul>
+    <li>地图预览改用 <code>xMidYMid meet</code>：完整展示原图四边与左上竖题款，代价是竖幅下图片上下留出衬底带（约占框高 1/3，A/B）或左右留带（C）；生产 <code>game-shell.html</code> 仍为 <code>slice</code> 满幅，这是按「全图可见」要求的显式差异。</li>
+    <li>衬底带一律用主题墨底（A 宣纸 / B 夜墨 / C 石青）+ 7px 细纹理，避免大面积纯白留白与蓝底抢眼；图内「春秋争霸」竖题款为原图像素，未改字，与界面「群雄争霸」标题并存。</li>
+    <li>沙盘地图为多色块，水墨感靠界面纸/墨/石青承担，地图本身不做去饱和（保辨识度）。</li>
+    <li>800 高度下三版都会牺牲次要信息（描述/驻军/部分行距），这是密度与完整性的显式取舍，已在各版「适合与不足」中列出。</li>
+  </ul>
+</section>
+
+<footer>
+  design-previews/ink-main · 只读预览，未改动 game-shell.html 及任何生产 css/js/地图数据 ·
+  复验：在本目录执行 <code>node shoot.js</code>（需 CDP 端口 9455 的 Edge）与 <code>node hlcheck.js</code>
+</footer>
+
+</div>
+</body>
+</html>

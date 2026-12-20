@@ -1,0 +1,280 @@
+/* ══════════════════════════════════════════════════════════════════════
+   v6-buttons-complete.css —— **完整按钮位图**样例的专属样式
+   ─────────────────────────────────────────────────────────────────────
+   职责边界（刻意很小）：**只管两个 selector**
+     ① .nav-item[data-panel="settle"]  底栏「季末结算」  primary
+     ② #btn-save                       底栏「存档」      secondary
+   独立成文件的原因：之前把样例规则塞进 v6-btnsrc.css 时，插入点落进了
+   另一段的注释中间，产出**没有 `/*` 开头的孤立注释尾**，把后面的
+   `:root` 变量解析掉了（主按钮一度 `bgImg:none` / 宽 0）。
+   所以样例样式单独成文件、只含这两个 selector，避免再次污染大文件。
+
+   本文件只做**结构**：
+     · 整幅 PNG 背景（contain 等比，不裁透明边、不变形）
+     · 杀掉这两个按钮上的**旧框/切片/材质阴影/侧耳**：
+         实测来源 —— `.plaque::before`（content:""，尺寸=整按钮，
+           4 层 inset box-shadow：暗铜/亮铜/斜面/朱砂线）→ 就是完整图外面那个矩形框
+         `.plaque::after`（content:""，6px×30%，linear-gradient 侧耳）
+         以及按钮自身残留的 border-radius
+     · 保留底栏**整体面板框**（nav#navbar 的 border-top/inset/渐变、
+       .nav-tools 的 border-left 分隔线）—— 那是面板，不属于按钮，不删
+   **不碰材质素材、不重估内腔、不裁切、不用代码外观冒充缺失的五态位图。**
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root, html[data-v6="on"]:root {
+  --btn-primary-normal: url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/primary-normal-v1.png");
+  --btn-primary-hover:  url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/primary-hover-v1.png");
+  --btn-primary-pressed: url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/primary-pressed-v1.png");
+  --btn-primary-focus:   url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/primary-focus-v1.png");
+  --btn-primary-disabled: url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/primary-disabled-v1.png");
+  --btn-primary-ar: 2164 / 727;          /* 整幅 2.9766 —— 唯一允许的显示比例 */
+  --btn-primary-pad-t: 13.9%;            /* 整幅上透明边 */
+  --btn-primary-solid-h: 77.5%;
+  --btn-primary-face-x: 10.8%;           /* 实体左右各内收 7%（整幅口径） */
+
+  --btn-secondary-normal: url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/secondary-normal-v1.png");
+  --btn-secondary-hover:  url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/secondary-hover-v1.png");
+  --btn-secondary-pressed: url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/secondary-pressed-v1.png");
+  --btn-secondary-focus:   url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/secondary-focus-v1.png");
+  --btn-secondary-disabled: url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/button-complete/secondary-disabled-v1.png");
+  --btn-secondary-ar: 1774 / 887;        /* 整幅 2.0000 */
+  --btn-secondary-face-top: 25.6%;
+  --btn-secondary-face-h: 54.9%;
+  --btn-secondary-face-x: 10.95%;
+}
+
+/* ── 共用：清掉旧框/切片/材质阴影/侧耳 ───────────────────────────── */
+html[data-v6="on"] .nav-item[data-panel="settle"],
+html[data-v6="on"] #btn-save {
+  /* 旧 .plaque 三段切片（端帽+1px中段）在本文件被整幅图取代 */
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+/* 关键：旧矩形框就画在这两个伪元素上 */
+html[data-v6="on"] .nav-item[data-panel="settle"]::before,
+html[data-v6="on"] .nav-item[data-panel="settle"]::after,
+html[data-v6="on"] #btn-save::before,
+html[data-v6="on"] #btn-save::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  width: auto !important; height: auto !important;
+  inset: auto !important; position: static !important;
+  transform: none !important;
+}
+/* 旧 .plaque-face 铜面也清空，改为承载 DOM 文字 */
+html[data-v6="on"] .nav-item[data-panel="settle"] > .plaque-face,
+html[data-v6="on"] #btn-save > .plaque-face {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #f6ecd8 !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .45) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ── ① primary：底栏「季末结算」 ─────────────────────────────────── */
+html[data-v6="on"] .nav-item[data-panel="settle"] {
+  position: relative !important;
+  flex: 0 0 auto !important;          /* 禁被 dock flex 压缩 */
+  /* 不要写 min-width：它在窄屏会把宽度顶到最小值、与 aspect-ratio 推导的宽度打架
+     （实测 768 变成 108/28.8 = AR 3.75，破坏锁定的 2.9766）。
+     之前"宽 0"的真因是 CSS 解析被孤立注释尾破坏，不是 flex 压缩。 */
+  height: 31px !important;
+  aspect-ratio: var(--btn-primary-ar) !important;
+  width: auto !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background-image: var(--btn-primary-normal) !important;
+  background-size: contain !important;
+  background-position: center !important;
+}
+html[data-v6="on"] .nav-item[data-panel="settle"] > .plaque-face {
+  position: absolute !important;
+  top: var(--btn-primary-pad-t) !important;
+  left: var(--btn-primary-face-x) !important; right: var(--btn-primary-face-x) !important;
+  height: var(--btn-primary-solid-h) !important;
+}
+@media (min-width: 1200px) { html[data-v6="on"] .nav-item[data-panel="settle"] { height: 36.5px !important; } }
+@media (max-width: 820px)  { html[data-v6="on"] .nav-item[data-panel="settle"] { height: 28.8px !important; } }
+
+/* ── ② secondary：底栏「存档」 ───────────────────────────────────── */
+html[data-v6="on"] #btn-save {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  height: 34px !important;
+  aspect-ratio: var(--btn-secondary-ar) !important;
+  width: auto !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background-image: var(--btn-secondary-normal) !important;
+  background-size: contain !important;
+  background-position: center !important;
+}
+html[data-v6="on"] #btn-save > .plaque-face {
+  position: absolute !important;
+  top: var(--btn-secondary-face-top) !important;
+  left: var(--btn-secondary-face-x) !important; right: var(--btn-secondary-face-x) !important;
+  height: var(--btn-secondary-face-h) !important;
+}
+
+/* ── 状态 ────────────────────────────────────────────────────────────
+   只有 primary:hover 有**专用完整图**（primary-hover-v1.png）。
+   pressed / focus-visible / disabled 的整幅位图 **Codex 尚未提供**，
+   按"所有状态都用完整位图"的要求，这里**不再用 CSS 材质仿态**：
+     · 删掉 filter: brightness()/saturate()  → 不再用亮度假装 pressed
+     · 删掉 transform: translateY()          → 不再用位移假装 pressed
+   仅保留**真实焦点可达语义**：元素仍可 Tab 抵达、`:focus-visible` 仍有可见指示，
+   这只是可达性 affordance，**不作为"焦点状态已完成"**（完整图待 Codex 提供）。 */
+html[data-v6="on"] .nav-item[data-panel="settle"]:hover {
+  background-image: var(--btn-primary-hover) !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+  transform: none !important;
+}
+/* :focus-visible —— **专用完整图**，取代上一轮的临时代码 outline。
+   优先级顺序：base(normal) → :hover → :focus-visible → :active
+   · focused + hover → 焦点图必须仍然可见（focus 写在 hover 之后）
+   · focused + 按下 → pressed 最高（active 写在最后）
+   · **不叠任何 CSS 框/阴影/滤镜**，不裁切、不为对齐缩放
+   · disabled 仍缺位图 → 不做代码仿态 */
+html[data-v6="on"] .nav-item[data-panel="settle"]:focus-visible {
+  background-image: var(--btn-primary-focus) !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  outline: none !important;             /* 临时代码 outline 撤掉，外观只来自整图 */
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+/* :active **必须排在 :hover / :focus-visible 之后** —— 按下时 hover 与 focus 仍可能成立，
+   同优先级下后写的赢，才能做到"按下=pressed 图优先"。
+   顺序：base → :hover → :focus-visible → :active；松开且仍悬停 → 回到 hover/focus；移开 → normal。
+   盒子/比例/DOM 文字完全不动，pressed 图同样 contain 等比、不裁透明边。 */
+html[data-v6="on"] .nav-item[data-panel="settle"]:active {
+  background-image: var(--btn-primary-pressed) !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+  transform: none !important;          /* 不用位移假装按下 */
+}
+/* :disabled —— **专用完整图，最高优先**。
+   排在文件最后；且原生 disabled 按钮不会匹配 :hover/:focus/:active，三者互斥。
+   不叠任何代码 filter/阴影/描边，不裁切、不为对齐缩放；外观只来自整图。
+   ⚠ 正常业务下**不擅自造永久 disabled** —— 是否禁用由生产逻辑决定；
+     QA 验证时是**隔离模拟**（设置原生 disabled，finally 恢复）。 */
+html[data-v6="on"] .nav-item[data-panel="settle"]:disabled {
+  background-image: var(--btn-primary-disabled) !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+/* secondary hover —— **专用完整图**，取代原先的 filter 亮度仿态。
+   素材实测（v6-alpha-bbox.py）：secondary-hover-v1.png **1774×887**，与 secondary-normal
+   **同尺寸**、AR 差 **+0.00000%**；alpha bbox 差 +0/−3/+3/+4，实体 −1/−2/+4/+2。
+   → 盒子的 2.0 锁定比例与两张图天然一致，`contain` 等比居中即可，
+     **不裁透明边、不对齐重采样、不拼接、不叠代码框/阴影/滤镜**。 */
+html[data-v6="on"] #btn-save:hover {
+  background-image: var(--btn-secondary-hover) !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+  transform: none !important;
+}
+/* secondary :focus-visible —— **专用整幅图**，取代上一轮的临时 outline。
+   素材实测：secondary-focus-v1.png **1774×887**，与 secondary-normal 同尺寸、AR 差 +0.00000%；
+   alpha bbox 差 +0/−3/+3/+4、实体 −2/−3/+5/+3 → 盒子锁 2.0 天然匹配，contain 等比居中。
+   ⚠ 必须排在 :hover **之后**、:active **之前**：
+     focus+hover → 焦点图必须仍可见（focus 压 hover）；但 :active 优先级最高。
+   outline:none / box-shadow:none / filter:none / transform:none —— 不叠任何代码框、滤镜、阴影材质。 */
+html[data-v6="on"] #btn-save:focus-visible {
+  background-image: var(--btn-secondary-focus) !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+/* secondary :active —— **专用整幅图**，排在 :focus-visible 之后 → 按下时 pressed 优先级最高。
+   素材实测：三张 secondary 都是 **1774×887**、AR 差 **+0.00000%**（与 normal 同尺寸），
+   alpha bbox 差 +1/−2/+1/+2、实体 +0/−2/+2/+1 → 盒子锁 2.0 天然匹配，contain 等比居中即可。
+   松开后回到正确态（仍悬停→hover / 面板打开遮住→normal），**不阻止真实 click**。
+   不裁切、不拼接、不对齐重采样、不用 filter/transform 仿材质、不加代码阴影。 */
+html[data-v6="on"] #btn-save:active {
+  background-image: var(--btn-secondary-pressed) !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+  transform: none !important;
+}
+/* ↑ 旧的「secondary 仍缺 focus → 临时 outline」已删除：
+   secondary-focus 整幅图已接入，outline 必须让位，否则它会因排在 :active 之后
+   而把 pressed 图盖掉、并在屏幕上多画一道代码外框。 */
+/* secondary :disabled —— **专用整幅图，最高优先**，排在文件最后。
+   素材实测：secondary-disabled-v1.png **1774×887**，与 secondary-normal 同尺寸、AR 差 +0.00000%；
+   alpha bbox 差 +0/−3/+3/+4、实体 −1/−4/+4/+4 → 盒子锁 2.0 天然匹配，contain 等比居中。
+   原生 disabled 与 :hover/:focus-visible/:active 互斥，故互不打架。
+   ⚠ 业务当前**无禁用**；QA 验证是**隔离模拟**（临时设原生 disabled、finally 还原），
+     **禁止**为此新增永久禁用规则。 */
+html[data-v6="on"] #btn-save:disabled {
+  background-image: var(--btn-secondary-disabled) !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  outline: none !important;
+  box-shadow: none !important;
+  filter: none !important;              /* 不用 desaturate/brightness 仿禁用材质 */
+  transform: none !important;
+}
+/* 角标仍是 DOM 文字，不是材质 */
+html[data-v6="on"] .nav-item[data-panel="settle"] > .plaque-face .bdg {
+  background: none !important; box-shadow: none !important; border: 0 !important;
+  color: inherit !important; padding: 0 0 0 4px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   季末结算 · **带文字成品图**（Codex 生成并独立核过四字完整；原始 exec-68cb9868-237c-4d2d-8af3-8fa010e241fb.png）
+   来源：materials/finished-text-20261001/season-end-finished-v1.png
+   2014×781、AR 2.5787、透明角(alpha 0)、alpha 实体 (78,148)-(1932,602) = 1855×455（占画布 92.1%×58.3%）
+   **视觉文字只来自图片**：DOM 保留原「? + 季末结算」文本节点（无障碍名与业务探针仍可读 textContent），
+   以 color:transparent 使其**不可见**，不再可见叠字/图标；::before/::after 关闭以免重复旧框。
+   整幅 contain、不裁切/不拼接/不仿画/无 CSS 滤镜/阴影/材质。父盒与其它按钮一律不动。
+   **各态目前共用同一张成品图**（尚无不同态成品）⇒ 如实标注，不冒充完整五态。
+   本 selector 不改动与 #btn-save 合写的既有规则。
+   ══════════════════════════════════════════════════════════════════════ */
+html[data-v6="on"] .nav-item[data-panel="settle"] {
+  background-image: url("../bitmaps/main-ui-aesthetic-20260930/materials/finished-text-20261001/season-end-finished-v1.png") !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+html[data-v6="on"] .nav-item[data-panel="settle"]::before,
+html[data-v6="on"] .nav-item[data-panel="settle"]::after { content: none !important; display: none !important; }

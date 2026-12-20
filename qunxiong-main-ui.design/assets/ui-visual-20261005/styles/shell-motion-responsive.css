@@ -1,0 +1,64 @@
+/* qx · 模块化拆分 · styles/shell-motion-responsive.css
+ * 职责：prefers-reduced-motion 降级 + 四档响应式断点（1340/1200/1100/899/820）
+ * 逐字来源：preview/ui-map-nav-parity-20261004/index.html L2153–L2210（原内联 <style> 的内容区；该元素在原位替换为 <link>）
+ * 除本说明注释外内容逐字未改：原始缩进、原始行尾、原始规则顺序全部保留。
+ * 本页保留 <base href=".../pages/">，相对 URL 会解析到 pages/，故 href 必须写绝对 file:///。
+ */
+/* ── 动效降级：只做反馈，不做强调（PRODUCT.md 支持 prefers-reduced-motion） ── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* 响应：底栏改两行（导航入口不再被工具条挤出可视区） */
+@media (max-width:1340px){
+  :root{--navbar-h:80px}
+  .navbar{
+    flex-wrap:wrap;align-content:center;gap:4px 6px;
+    padding:6px 10px;overflow-x:hidden;
+  }
+  /* 第 1 行：十个面板入口（内容仍超宽时 safe center 自动退回起始端） */
+  #navItems{flex:1 1 100%;gap:4px;padding:1px 0}
+  /* 第 2 行：工具入口（存/读/消息/图例/主题…），始终可横向滚到 */
+  .nav-tools{
+    flex:1 1 100%;margin-left:0;border-left:none;padding-left:0;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .nav-tools::-webkit-scrollbar{display:none}
+  .nav-item{padding:6px 12px 5px 14px;letter-spacing:2px;gap:5px}
+  .nav-item .ico{font-size:16px}
+}
+@media (max-width:1200px){
+  :root{--right-w:0px;--left-w:240px}
+  .right{display:none}
+  .nav-tool.is-narrow-only{display:inline-block}
+}
+/* 中窄屏：10 个入口要一屏排得下 → 导航收敛为纯文字标签 */
+@media (max-width:1100px){
+  .nav-item .ico{display:none}
+}
+/* 更窄：资源栏换行到第二行，避免被 overflow:hidden 截断 */
+@media (max-width:899px){
+  :root{--topbar-h:auto}
+  .topbar{flex-wrap:wrap;padding:6px 10px 7px;row-gap:5px}
+  .res{
+    flex:1 1 100%;order:3;padding:2px 0 0;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .res::-webkit-scrollbar{display:none}
+}
+@media (max-width:820px){
+  :root{--left-w:0px;--topbar-h:auto}
+  /* 窄屏：左栏仍保留窄态以查看选中信息，可手动展开 */
+  .left{display:flex}
+  #app.is-left-wide{ --left-w:260px }
+  /* 窄屏题名仍四字完整，仅收紧字距与字号 */
+  .brand{font-size:15px;letter-spacing:2px;padding-right:10px;margin-right:5px}
+  /* 导航 10 项必须一屏可点：去图标、收紧字距与内边距 */
+  .nav-item{font-size:13px;letter-spacing:1px;padding:6px 9px 5px 10px;gap:4px}
+  .nav-item .ico{display:none}
+}

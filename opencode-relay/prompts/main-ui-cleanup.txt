@@ -1,0 +1,11 @@
+用户已明确更改项目主入口：C:\Users\Administrator\Desktop\qunxiong\qunxiong-main-ui.design\pages\game-shell.html。请在这个新 OpenCode 会话里完成项目旧游戏文件清理，不要只出计划。
+
+先完整阅读 _AGENT_SYNC.md、FILE_INDEX.md、README.md，再按协作规则登记。旧文档中“根目录 game-shell.html 为主、index.html 必须留在根目录”的历史决定已被本次用户指示取代；但涉及实际依赖和地图可再生成能力时需保留，不得把历史文字当成删除依据。
+
+先建立可核对的依赖清单：以新主页面为入口，解析本地 script、image、CSS、URL 和动态资源路径；确认 design 目录内 assets/无错.png、map-mask.js、map-borders.js 的加载及地图交互。列出根目录旧 game-shell.html、index.html、map-demo.html、theme-picker.html、css/、js/、design-previews/、shots/、_seed-tmp/、地图生成脚本及产物、日月将沉-ref/、docs/、opencode-relay/ 各自用途和引用。注意近期其他 OpenCode 会话可能仍读旧项目文件，先查看会话和活动进程，避免移动正在写入/运行的目标。
+
+实施清理：把经证据确认不再作为现行主游戏运行依赖的旧入口、旧 UI 专属文件、过期预览/截图等，按类别移到项目内 _archive/legacy-game-2026-09-26/（保留原相对路径、写清单和恢复办法）；这就是本轮可逆的实际清理。不要永久删除或覆盖用户作品。保留新主页面及其 assets 原位。保留地图原图、mask、边界数据和可再生成的源脚本/中间源文件，保留 docs、_AGENT_SYNC.md、FILE_INDEX.md、README.md、opencode-relay/、日月将沉-ref/，除非能证明某个文件确实是无用临时副本且不影响任何在途会话；不确定的文件宁可在清单标注待定而不移动。不要修改原始地图美术或主页面游戏设计。
+
+更新 README.md、FILE_INDEX.md 和 _AGENT_SYNC.md 顶部主入口/目录说明，明确新主页面绝对路径、旧页面归档位置、地图生成链所在位置与恢复方式。把每个实际移动的路径记录为机器可读清单（原路径、归档路径、理由、引用核查）。注意整个仓库 git 根可能是 C:\Users\Administrator，不能用大范围 git clean/reset。
+
+验收：直接以 file:// 打开新主页面，验证地图原图四边和左上题款完整、国界/点击高亮、秦国四资源、无本地资源 404 或 JS 异常；检查归档后新主页面全部本地引用存在。检查项目根目录不再混杂已淘汰的旧入口，同时生产地图源链未断。提交明确的“已移动清单、保留清单、待定项、测试结果”；如遇会话冲突先停对应文件移动并报告，不要强行删除。不要创建另一个 OpenCode 会话。

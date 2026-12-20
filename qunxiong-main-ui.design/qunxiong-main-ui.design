@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": "page-game-shell",
+      "title": "游戏主界面 · 鎏金",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1758830500000,
+      "updatedAt": 1758830500000,
+      "canvasData": {
+        "x": 324,
+        "y": 132,
+        "group": 0,
+        "layoutSnapshot": {
+          "version": 1,
+          "contentHeight": 1231,
+          "viewportWidth": 1851,
+          "sourceHash": "fnv1a-9f231999",
+          "measuredAt": 1790382292932
+        },
+        "deviceType": "freeSize",
+        "windowSize": {
+          "width": 1851,
+          "height": 1231
+        }
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/game-shell.html",
+        "viewportMode": "app-shell",
+        "interactions": []
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "战国舆图底图",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1758830600000,
+      "updatedAt": 1758830600000,
+      "canvasData": {
+        "x": 384,
+        "y": 156,
+        "deviceType": "freeSize",
+        "naturalSize": {
+          "width": 1536,
+          "height": 1024
+        }
+      },
+      "devMetadata": {
+        "imageSrc": "assets/无错.png"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": false,
+    "deviceType": "desktop",
+    "projectName": "群雄主界面"
+  }
+}

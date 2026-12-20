@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-10-17",
+  "session": "AGENT_SYNC_REPAIR_20261017",
+  "actor": "opencode",
+  "target_rel": "_AGENT_SYNC.md",
+  "target_broken_sha256": "843D57632F398ADEF6D79DC2492F3D496DE97E98E6616FCCBEBE4A1C35FB147A",
+  "target_broken_bytes": 886331,
+  "target_broken_lines": 6953,
+  "target_fixed_sha256": "75F562694703A0FA0C27914AFDDC8913D0750022D4723D66C88CB77917C510F9",
+  "target_fixed_bytes": 875764,
+  "target_fixed_lines": 6937,
+  "files": [
+    {
+      "backup_rel": "_AGENT_SYNC.md.before",
+      "target_rel": "_AGENT_SYNC.md",
+      "bytes": 886331,
+      "sha256": "843D57632F398ADEF6D79DC2492F3D496DE97E98E6616FCCBEBE4A1C35FB147A",
+      "action": "OVERWRITE"
+    },
+    {
+      "backup_rel": "SALVAGE.md",
+      "target_rel": "preview/agent-sync-repair-20261017/SALVAGE.md",
+      "bytes": 17059,
+      "sha256": "D20C588B3889DF7FD39465D19423604B1C2B0A2AF0FBE9745AE97D41F6D924AF",
+      "action": "CREATE"
+    }
+  ],
+  "damage": {
+    "replacement_char": "U+FFFD",
+    "total_chars": 2155,
+    "damaged_lines": 21,
+    "heavy_lines_deleted": [
+      "6601",
+      "6603",
+      "6604",
+      "6605",
+      "6606",
+      "6607",
+      "6608",
+      "6609",
+      "6610",
+      "6611",
+      "6612",
+      "6613",
+      "6614",
+      "6615",
+      "6616",
+      "6617"
+    ],
+    "light_lines_cleaned": [
+      "2803",
+      "3094",
+      "3815",
+      "5495",
+      "5546"
+    ],
+    "untouched_lines_verified": 6932,
+    "note": "U+FFFD means bytes were lost - NOT recoverable by re-decoding"
+  },
+  "restore": {
+    "script": "RESTORE.ps1",
+    "self_locating": true,
+    "default": "dry-run, writes nothing",
+    "apply": "add -Apply"
+  },
+  "protected_untouched": [
+    "qunxiong-main-ui.design/assets/**",
+    "qunxiong-main-ui.design/pages/**",
+    "tests/**",
+    "verify/**",
+    "qa/**",
+    "docs/**",
+    "_seed-tmp/**",
+    "opencode-relay/**"
+  ]
+}

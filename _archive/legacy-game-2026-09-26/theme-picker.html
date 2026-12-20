@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群雄 · 配色方案选型</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0e1012;
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:#e8dcc8}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+
+.page{max-width:1180px;margin:0 auto;padding:36px 24px 64px}
+h1{font-weight:normal;font-size:28px;letter-spacing:10px;margin:0 0 8px;
+  font-family:"Songti SC","STSong","SimSun",serif}
+.sub{font-size:13px;letter-spacing:2px;color:#a09888;margin-bottom:28px;line-height:1.7}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+
+.card{
+  background:#161a1e;border:1px solid #2a343e;border-radius:8px;
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:border-color .15s ease-out,box-shadow .15s ease-out;
+}
+.card:hover{border-color:#5a6a78;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.card.on{border-color:#c23a28;box-shadow:0 0 0 2px rgba(194,58,40,.35),0 8px 28px rgba(0,0,0,.45)}
+
+.swatch{height:88px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr}
+.swatch i{display:block}
+
+.meta{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
+.name{font-size:18px;letter-spacing:6px;color:#f0e8d8;
+  font-family:"Songti SC","STSong","SimSun",serif}
+.en{font-size:10px;letter-spacing:3px;color:#6a6458;font-family:system-ui,sans-serif;text-transform:uppercase}
+.desc{font-size:12px;line-height:1.7;color:#a09888;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{
+  font-size:11px;letter-spacing:1px;padding:2px 7px;
+  border:1px solid #3a4550;border-radius:3px;color:#b8b0a0;
+}
+.tag.hot{border-color:#c23a28;color:#e07060}
+
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{
+  font-size:13px;letter-spacing:3px;padding:8px 16px 7px;
+  border-radius:3px;border:1px solid #5a6a78;
+  background:#1e262e;color:#d8d0c4;
+}
+.btn:hover{filter:brightness(1.15);color:#f0e8d8}
+.btn.primary{
+  background:linear-gradient(180deg,#c23a28,#a02818);
+  border-color:#e07060;color:#fff0e8;
+}
+.btn.ghost{background:transparent}
+
+.how{
+  margin-top:32px;padding:16px 18px;
+  background:#12161a;border:1px solid #2a343e;border-radius:8px;
+  font-size:13px;line-height:2;color:#a09888;
+}
+.how b{color:#e8dcc8;font-weight:normal;letter-spacing:2px}
+.how code{
+  font-family:ui-monospace,Consolas,monospace;font-size:12px;
+  background:#1a2026;padding:1px 6px;border-radius:3px;color:#7ec8b0;
+}
+
+.foot{margin-top:20px;font-size:11px;color:#6a6458;letter-spacing:1px;line-height:1.8}
+.foot a{color:#a09888}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>配色方案选型</h1>
+  <p class="sub">game-shell 主框架 · 五套主题 · 点「应用」预览，选定后告诉我编号（A–E）</p>
+
+  <div class="grid">
+
+    <!-- A -->
+    <article class="card" data-id="xuan" id="card-xuan">
+      <div class="swatch" aria-hidden="true">
+        <i style="background:#0e1012"></i>
+        <i style="background:#1a2026"></i>
+        <i style="background:#c23a28"></i>
+        <i style="background:#c4b49a"></i>
+        <i style="background:#5a6a78"></i>
+      </div>
+      <div class="meta">
+        <div class="name">A · 玄墨</div>
+        <div class="en">Ink Restrained · 品牌推荐</div>
+        <p class="desc">深墨中性底 + 单一朱砂印（≤10%）。冷峻、克制，贴合 DESIGN.md「宣纸上的棋局」；信息密度高时最不抢戏。</p>
+        <div class="tags">
+          <span class="tag hot">对齐设计系统</span>
+          <span class="tag">水墨</span>
+          <span class="tag">冷峻</span>
+          <span class="tag">暗色</span>
+        </div>
+        <div class="row">
+          <button class="btn primary" data-apply="xuan">应用预览</button>
+          <button class="btn" data-open="xuan">新窗口打开</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- B -->
+    <article class="card" data-id="jin" id="card-jin">
+      <div class="swatch" aria-hidden="true">
+        <i style="background:#120c06"></i>
+        <i style="background:#322012"></i>
+        <i style="background:#b04828"></i>
+        <i style="background:#d4a85a"></i>
+        <i style="background:#4a3018"></i>
+      </div>
+      <div class="meta">
+        <div class="name">B · 鎏金</div>
+        <div class="en">Gilded Chamber · 备选稿</div>
+        <p class="desc">深褐鎏金 + 朱红强调，日月将沉式密信息氛围。暖、重、有历史戏感；金红占比偏页游边缘，需靠字体压住。</p>
+        <div class="tags">
+          <span class="tag">鎏金</span>
+          <span class="tag">暖色</span>
+          <span class="tag">暗色</span>
+        </div>
+        <div class="row">
+          <button class="btn primary" data-apply="jin">应用预览</button>
+          <button class="btn" data-open="jin">新窗口打开</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- C -->
+    <article class="card" data-id="qing" id="card-qing">
+      <div class="swatch" aria-hidden="true">
+        <i style="background:#0a1418"></i>
+        <i style="background:#143038"></i>
+        <i style="background:#c45a40"></i>
+        <i style="background:#7ec8b0"></i>
+        <i style="background:#2a5a68"></i>
+      </div>
+      <div class="meta">
+        <div class="name">C · 石青</div>
+        <div class="en">Mineral Azure · 界画青绿</div>
+        <p class="desc">石青/石绿矿物色 + 朱砂点缀。清朗、偏冷、有青绿山水感；与绢帛地图底色同调，界面更「透」。</p>
+        <div class="tags">
+          <span class="tag">青绿山水</span>
+          <span class="tag">冷青</span>
+          <span class="tag">清朗</span>
+          <span class="tag">暗色</span>
+        </div>
+        <div class="row">
+          <button class="btn primary" data-apply="qing">应用预览</button>
+          <button class="btn" data-open="qing">新窗口打开</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- D -->
+    <article class="card" data-id="zhu" id="card-zhu">
+      <div class="swatch" aria-hidden="true">
+        <i style="background:#140c0c"></i>
+        <i style="background:#2a1814"></i>
+        <i style="background:#c23a28"></i>
+        <i style="background:#d4a070"></i>
+        <i style="background:#6a3a32"></i>
+      </div>
+      <div class="meta">
+        <div class="name">D · 赭朱</div>
+        <div class="en">Palace Vermilion · 宫墙</div>
+        <p class="desc">赭石宫墙 + 朱印强化。权威、厚重、偏叙事演出；红感强于 B，适合强调「权力/危机」的剧本气质。</p>
+        <div class="tags">
+          <span class="tag">宫墙赭朱</span>
+          <span class="tag">权威</span>
+          <span class="tag">暖重</span>
+          <span class="tag">暗色</span>
+        </div>
+        <div class="row">
+          <button class="btn primary" data-apply="zhu">应用预览</button>
+          <button class="btn" data-open="zhu">新窗口打开</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- E -->
+    <article class="card on" data-id="xuan-light" id="card-xuan-light">
+      <div class="swatch" aria-hidden="true">
+        <i style="background:#f5f4f0"></i>
+        <i style="background:#1a1a1a"></i>
+        <i style="background:#c23b22"></i>
+        <i style="background:#6b6b6b"></i>
+        <i style="background:#8a8a8a"></i>
+      </div>
+      <div class="meta">
+        <div class="name">E · 素宣水墨</div>
+        <div class="en">Xuan Ink Wash · 当前默认</div>
+        <p class="desc">宣纸暖底 + 全阶墨色层次 + 唯一朱砂印（≤10%）。参考 Ink Wash / Kami / 水墨UI：淡墨发丝线、墨笔主按钮、朱印强调、宣纸纤维颗粒、双墨线装裱地图。对齐 DESIGN.md「宣纸上的棋局」。</p>
+        <div class="tags">
+          <span class="tag hot">当前默认 · 已深化</span>
+          <span class="tag">水墨</span>
+          <span class="tag">宣纸</span>
+          <span class="tag">朱砂印</span>
+          <span class="tag">浅色</span>
+        </div>
+        <div class="row">
+          <button class="btn primary" data-apply="xuan-light">应用预览</button>
+          <button class="btn" data-open="xuan-light">新窗口打开</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="how">
+    <div><b>用法</b></div>
+    <div>预览：打开 <code>game-shell.html?theme=编号</code></div>
+    <div>写入存档：在 shell 工具条点「主题」循环，或手动 <code>localStorage.setItem('qx-theme','xuan-light')</code></div>
+    <div>当前默认：<b>E 素宣水墨</b>；可切换 A 玄墨 / B 鎏金 / C 石青 / D 赭朱</div>
+  </div>
+
+  <p class="foot">
+    数据文件与国界 path 不随主题变；地图染色四视图色谱独立。<br>
+    协作登记见 <a href="_AGENT_SYNC.md">_AGENT_SYNC.md</a> ·
+    当前 shell：<a href="game-shell.html">game-shell.html</a>
+  </p>
+</div>
+
+<script>
+const THEMES=["xuan","jin","qing","zhu","xuan-light"];
+const KEY="qx-theme";
+
+function applyTheme(id,persist){
+  document.documentElement.setAttribute("data-theme",id);
+  document.body.setAttribute("data-theme",id);
+  document.querySelectorAll(".card").forEach(c=>{
+    c.classList.toggle("on",c.dataset.id===id);
+  });
+  if(persist){
+    try{localStorage.setItem(KEY,id)}catch(e){}
+    /* 同步打开中的 shell 标签页 */
+    try{
+      if(window._shellWin&&!window._shellWin.closed){
+        window._shellWin.postMessage({qxTheme:id},"*");
+      }
+    }catch(e){}
+  }
+}
+
+document.querySelectorAll("[data-apply]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    applyTheme(btn.dataset.apply,true);
+    /* 若已打开 shell，尝试 postMessage */
+    try{
+      localStorage.setItem("qx-theme-preview",btn.dataset.apply);
+      window.dispatchEvent(new StorageEvent("storage",{key:KEY,newValue:btn.dataset.apply}));
+    }catch(e){}
+    toast("已应用：" + btn.closest(".card").querySelector(".name").textContent);
+  });
+});
+
+document.querySelectorAll("[data-open]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const id=btn.dataset.open;
+    try{localStorage.setItem(KEY,id)}catch(e){}
+    window.open("game-shell.html?theme="+encodeURIComponent(id),"_blank");
+  });
+});
+
+function toast(msg){
+  let t=document.createElement("div");
+  t.textContent=msg;
+  Object.assign(t.style,{
+    position:"fixed",left:"50%",bottom:"28px",transform:"translateX(-50%)",
+    background:"rgba(22,26,30,.95)",color:"#e8dcc8",border:"1px solid #5a6a78",
+    padding:"8px 18px",borderRadius:"4px",fontSize:"13px",letterSpacing:"2px",
+    zIndex:99,boxShadow:"0 6px 20px rgba(0,0,0,.5)",fontFamily:"inherit"
+  });
+  document.body.appendChild(t);
+  setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .3s";
+    setTimeout(()=>t.remove(),320);},1600);
+}
+
+/* 初始化：URL > localStorage > xuan-light */
+(function init(){
+  const q=new URLSearchParams(location.search).get("theme");
+  let id=q||null;
+  if(!id){try{id=localStorage.getItem(KEY)}catch(e){}}
+  if(!id||THEMES.indexOf(id)<0)id="xuan-light";
+  applyTheme(id,false);
+})();
+
+/* 供 shell iframe/同源接收 */
+window.addEventListener("message",e=>{
+  if(e.data&&e.data.qxTheme)applyTheme(e.data.qxTheme,true);
+});
+</script>
+</body>
+</html>

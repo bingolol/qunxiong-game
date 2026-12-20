@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="A pelican riding a bicycle">
+<title>鹈鹕骑自行车</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#CDEBF7"/><stop offset="100%" stop-color="#EEF9FD"/>
+</linearGradient>
+<radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#FFE9A8"/><stop offset="100%" stop-color="#FFD166"/>
+</radialGradient>
+</defs>
+<style>
+.cloud1{animation:drift 9s ease-in-out infinite alternate}
+.cloud2{animation:drift 13s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(30px)}to{transform:translateX(-60px)}}
+.speed1{animation:wind 1s linear infinite}
+.speed2{animation:wind 1s linear infinite .33s}
+.speed3{animation:wind 1s linear infinite .66s}
+@keyframes wind{0%{transform:translateX(90px);opacity:0}25%{opacity:.85}75%{opacity:.55}100%{transform:translateX(-90px);opacity:0}}
+.roadline{animation:road .45s linear infinite}
+@keyframes road{from{stroke-dashoffset:0}to{stroke-dashoffset:-80}}
+#sunG{animation:pulse 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#eyeG{transform-box:fill-box;transform-origin:center}
+</style>
+
+<rect width="800" height="600" fill="url(#sky)"/>
+
+<g id="sunG">
+<circle cx="712" cy="86" r="44" fill="url(#sunG)"/>
+<g stroke="#FFD166" stroke-width="6" stroke-linecap="round">
+<line x1="712" y1="18" x2="712" y2="2"/><line x1="770" y1="42" x2="782" y2="30"/>
+<line x1="770" y1="130" x2="784" y2="142"/><line x1="654" y1="42" x2="642" y2="30"/>
+<line x1="654" y1="130" x2="640" y2="142"/>
+</g>
+</g>
+
+<g class="cloud1" fill="#FFFFFF" opacity="0.9">
+<circle cx="132" cy="104" r="26"/><circle cx="168" cy="92" r="32"/><circle cx="204" cy="106" r="24"/>
+</g>
+<g class="cloud2" fill="#FFFFFF" opacity="0.85">
+<circle cx="330" cy="66" r="20"/><circle cx="358" cy="56" r="26"/><circle cx="388" cy="68" r="18"/>
+</g>
+
+<g stroke="#9FB8C8" stroke-width="7" stroke-linecap="round">
+<line class="speed1" x1="30" y1="300" x2="140" y2="300"/>
+<line class="speed2" x1="58" y1="382" x2="176" y2="382"/>
+<line class="speed3" x1="22" y1="462" x2="132" y2="462"/>
+</g>
+
+<rect y="548" width="800" height="26" fill="#C9BBA4"/>
+<line class="roadline" x1="0" y1="561" x2="800" y2="561" stroke="#FFF1CE" stroke-width="5" stroke-dasharray="40 40" opacity="0.85"/>
+<rect y="574" width="800" height="26" fill="#A9D69C"/>
+<ellipse cx="400" cy="556" rx="250" ry="14" fill="#000" opacity="0.12"/>
+
+<g id="bike">
+<g id="wheelRear">
+<circle cx="250" cy="470" r="85" fill="none" stroke="#2B2B2B" stroke-width="10"/>
+<circle cx="250" cy="470" r="76" fill="none" stroke="#B8C1CC" stroke-width="5"/>
+<g stroke="#9AA5B1" stroke-width="3">
+<line x1="335" y1="470" x2="165" y2="470"/><line x1="323.6" y1="512.5" x2="176.4" y2="427.5"/>
+<line x1="292.5" y1="543.6" x2="207.5" y2="396.4"/><line x1="250" y1="555" x2="250" y2="385"/>
+<line x1="207.5" y1="543.6" x2="292.5" y2="396.4"/><line x1="176.4" y1="512.5" x2="323.6" y2="427.5"/>
+</g>
+<circle cx="250" cy="470" r="7" fill="#8A939C"/>
+</g>
+<g id="wheelFront">
+<circle cx="550" cy="470" r="85" fill="none" stroke="#2B2B2B" stroke-width="10"/>
+<circle cx="550" cy="470" r="76" fill="none" stroke="#B8C1CC" stroke-width="5"/>
+<g stroke="#9AA5B1" stroke-width="3">
+<line x1="635" y1="470" x2="465" y2="470"/><line x1="623.6" y1="512.5" x2="476.4" y2="427.5"/>
+<line x1="592.5" y1="543.6" x2="507.5" y2="396.4"/><line x1="550" y1="555" x2="550" y2="385"/>
+<line x1="507.5" y1="543.6" x2="592.5" y2="396.4"/><line x1="476.4" y1="512.5" x2="623.6" y2="427.5"/>
+</g>
+<circle cx="550" cy="470" r="7" fill="#8A939C"/>
+</g>
+
+<g stroke="#555" stroke-width="4" fill="none">
+<line x1="400" y1="443" x2="250" y2="457"/><line x1="400" y1="497" x2="250" y2="483"/>
+<circle cx="250" cy="470" r="13"/>
+</g>
+
+<g stroke="#1B998B" stroke-width="9" stroke-linecap="round" fill="none">
+<line x1="250" y1="470" x2="400" y2="470"/><line x1="250" y1="470" x2="335" y2="335"/>
+<line x1="400" y1="470" x2="335" y2="335"/><line x1="400" y1="470" x2="535" y2="362"/>
+<line x1="335" y1="335" x2="517" y2="330"/>
+</g>
+<path d="M513,326 L540,372" stroke="#1B998B" stroke-width="13" stroke-linecap="round" fill="none"/>
+<path d="M540,372 L550,470" stroke="#1B998B" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+<path d="M278,336 C294,324 352,317 372,325 C356,338 300,344 278,336 Z" fill="#2F3437"/>
+
+<path d="M515,326 L505,300" stroke="#1B998B" stroke-width="8" stroke-linecap="round" fill="none"/>
+<g stroke="#2F3437" stroke-width="8" stroke-linecap="round" fill="none">
+<path d="M455,298 L545,298"/><path d="M455,298 C442,300 440,315 450,323"/>
+</g>
+
+<g id="crankFar">
+<line x1="400" y1="470" x2="357" y2="435" stroke="#555" stroke-width="10" stroke-linecap="round"/>
+<rect x="340" y="431" width="34" height="9" rx="3" fill="#222"/>
+</g>
+<g id="crankNear">
+<line x1="400" y1="470" x2="443" y2="505" stroke="#444" stroke-width="10" stroke-linecap="round"/>
+<rect x="426" y="501" width="34" height="9" rx="3" fill="#222"/>
+</g>
+<circle cx="400" cy="470" r="27" fill="none" stroke="#666" stroke-width="4"/>
+<circle cx="400" cy="470" r="10" fill="#444"/>
+</g>
+
+<g id="pelican">
+<path d="M330,255 C300,275 295,312 316,332 C337,316 347,286 347,262 Z" fill="#EDF1F4"/>
+<path d="M300,302 L238,302 L260,326 L304,322 Z" fill="#F1F3F5" stroke="#E1E6EA" stroke-width="3" stroke-linejoin="round"/>
+
+<g stroke="#F08C1E" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path id="thighFar" d="M350,326 L449,374"/>
+<path id="shinFar" d="M449,374 L357,435"/>
+</g>
+<g id="footFarG" transform="translate(357,435)">
+<ellipse cx="0" cy="0" rx="20" ry="8" fill="#F08C1E"/>
+<g stroke="#E8890F" stroke-width="3" stroke-linecap="round">
+<line x1="16" y1="-4" x2="26" y2="-6"/><line x1="17" y1="0" x2="27" y2="0"/><line x1="16" y1="4" x2="26" y2="7"/>
+</g>
+</g>
+
+<path d="M372,258 C392,208 420,166 462,166" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" fill="none"/>
+
+<ellipse cx="352" cy="280" rx="68" ry="50" transform="rotate(-12 352 280)" fill="#FFFFFF" stroke="#E1E6EA" stroke-width="3"/>
+
+<g stroke="#FF9F1C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path id="thighNear" d="M362,318 L440,395"/>
+<path id="shinNear" d="M440,395 L443,505"/>
+</g>
+<g id="footNearG" transform="translate(443,505)">
+<ellipse cx="0" cy="0" rx="22" ry="9" fill="#FF9F1C"/>
+<g stroke="#E8890F" stroke-width="3" stroke-linecap="round">
+<line x1="18" y1="-5" x2="30" y2="-7"/><line x1="19" y1="0" x2="31" y2="0"/><line x1="18" y1="5" x2="30" y2="9"/>
+</g>
+</g>
+
+<circle cx="475" cy="170" r="34" fill="#FFFFFF" stroke="#E1E6EA" stroke-width="3"/>
+
+<path d="M503,198 C540,262 605,252 658,216 C620,226 558,214 505,206 Z" fill="#FF9F1C"/>
+<path d="M500,172 C555,172 615,192 660,212 C618,224 556,212 502,204 Z" fill="#FFC94D"/>
+<path d="M505,190 C560,194 615,206 657,214" stroke="#E8A200" stroke-width="3" fill="none"/>
+<circle cx="524" cy="184" r="3.5" fill="#E8A200"/>
+
+<path d="M438,178 C438,140 466,131 486,134 C509,137 517,156 512,178 Z" fill="#1B998B"/>
+<g stroke="#147F74" stroke-width="4" stroke-linecap="round">
+<line x1="455" y1="146" x2="461" y2="166"/><line x1="475" y1="140" x2="478" y2="162"/>
+<line x1="495" y1="146" x2="495" y2="166"/>
+</g>
+<path d="M441,177 L441,193" stroke="#8A939C" stroke-width="3" stroke-linecap="round"/>
+
+<g id="eyeG">
+<circle cx="492" cy="186" r="6.5" fill="#222"/>
+<circle cx="494.5" cy="183.5" r="2.2" fill="#FFFFFF"/>
+</g>
+
+<path d="M360,244 C418,232 468,256 494,300 C472,314 432,302 402,308 C372,314 350,286 360,244 Z" fill="#FFFFFF" stroke="#E1E6EA" stroke-width="3"/>
+<g stroke="#E4E9ED" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M382,270 C412,268 452,282 476,300"/>
+<path d="M376,288 C404,290 440,296 466,304"/>
+</g>
+<circle cx="494" cy="300" r="11" fill="#FFFFFF" stroke="#E1E6EA" stroke-width="3"/>
+</g>
+
+<script><![CDATA[
+const $=id=>document.getElementById(id);
+const wheelRear=$('wheelRear'),wheelFront=$('wheelFront'),crankNear=$('crankNear'),crankFar=$('crankFar'),pelican=$('pelican');
+const thighNear=$('thighNear'),shinNear=$('shinNear'),footNearG=$('footNearG');
+const thighFar=$('thighFar'),shinFar=$('shinFar'),footFarG=$('footFarG'),eyeG=$('eyeG');
+const BB={x:400,y:470},R=Math.hypot(43,35),P0=Math.atan2(35,43);
+const HN={x:362,y:318},HF={x:350,y:326},L=110;
+function ik(H,F){
+  const dx=F.x-H.x,dy=F.y-H.y;
+  const d=Math.min(Math.hypot(dx,dy),2*L-0.01);
+  const ux=dx/d,uy=dy/d,a=d/2,h=Math.sqrt(Math.max(L*L-a*a,0));
+  return{x:H.x+a*ux+h*uy,y:H.y+a*uy-h*ux};
+}
+const t0=performance.now();
+function frame(now){
+  const t=(now-t0)/1000;
+  const w=3*Math.PI*t;
+  const deg=w*180/Math.PI;
+  wheelRear.setAttribute('transform','rotate('+(deg/2)+' 250 470)');
+  wheelFront.setAttribute('transform','rotate('+(deg/2)+' 550 470)');
+  crankNear.setAttribute('transform','rotate('+deg+' 400 470)');
+  crankFar.setAttribute('transform','rotate('+(deg+180)+' 400 470)');
+  const bob=Math.sin(w)*3;
+  pelican.setAttribute('transform','translate(0 '+bob.toFixed(2)+')');
+  const c=Math.cos(P0+w),s=Math.sin(P0+w);
+  const Fn={x:BB.x+R*c,y:BB.y+R*s},Ff={x:BB.x-R*c,y:BB.y-R*s};
+  const kn=ik({x:HN.x,y:HN.y+bob},Fn);
+  thighNear.setAttribute('d','M'+HN.x+','+(HN.y+bob)+' L'+kn.x.toFixed(1)+','+kn.y.toFixed(1));
+  shinNear.setAttribute('d','M'+kn.x.toFixed(1)+','+kn.y.toFixed(1)+' L'+Fn.x.toFixed(1)+','+Fn.y.toFixed(1));
+  footNearG.setAttribute('transform','translate('+Fn.x.toFixed(1)+','+Fn.y.toFixed(1)+')');
+  const kf=ik({x:HF.x,y:HF.y+bob},Ff);
+  thighFar.setAttribute('d','M'+HF.x+','+(HF.y+bob)+' L'+kf.x.toFixed(1)+','+kf.y.toFixed(1));
+  shinFar.setAttribute('d','M'+kf.x.toFixed(1)+','+kf.y.toFixed(1)+' L'+Ff.x.toFixed(1)+','+Ff.y.toFixed(1));
+  footFarG.setAttribute('transform','translate('+Ff.x.toFixed(1)+','+Ff.y.toFixed(1)+')');
+  const ph=t%4.5,sc=ph<0.16?1-0.92*Math.sin(ph/0.16*Math.PI):1;
+  eyeG.style.transform='scale(1,'+sc.toFixed(3)+')';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+]]></script>
+</svg>

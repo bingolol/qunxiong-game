@@ -1,0 +1,2207 @@
+{
+  "browser": "Edg/153.0.4234.48",
+  "when": "2026-09-25T13:25:01.931Z",
+  "static": {
+    "dupIds": {},
+    "missingRefs": [],
+    "okRefs": [
+      "a-suxuan.html -> ../../无错.png",
+      "a-suxuan.html -> ../../map-mask.js",
+      "a-suxuan.html -> ../../map-borders.js",
+      "b-xuanmo.html -> ../../无错.png",
+      "b-xuanmo.html -> ../../map-mask.js",
+      "b-xuanmo.html -> ../../map-borders.js",
+      "c-shiqing.html -> ../../无错.png",
+      "c-shiqing.html -> ../../map-mask.js",
+      "c-shiqing.html -> ../../map-borders.js"
+    ],
+    "par": {
+      "a-suxuan.html": "xMidYMid meet",
+      "b-xuanmo.html": "xMidYMid meet",
+      "c-shiqing.html": "xMidYMid meet"
+    }
+  },
+  "scan": {
+    "hits": [],
+    "perFile": {
+      "a-suxuan.html": 0,
+      "b-xuanmo.html": 0,
+      "c-shiqing.html": 0,
+      "ink-data.js": 0,
+      "index.html": 0,
+      "README.md": 0
+    },
+    "files": 6,
+    "banned": 28
+  },
+  "mapAsset": {
+    "path": "无错.png",
+    "bytes": 2310714,
+    "mtime": "2026-09-24T16:23:43.077Z",
+    "sha256": "a7d361b97ae98aa802086ebc9f9745bd2b8aa7ede3f6554ab14b4c2e7c4b2eff"
+  },
+  "results": [
+    {
+      "page": "a-suxuan.html",
+      "size": "1536x1024",
+      "shot": "shots/a-suxuan-1536x1024.png",
+      "ready": true,
+      "consoleErrs": [],
+      "counts": {
+        "nav": 10,
+        "power": 7,
+        "affairs": 6,
+        "paths": 2,
+        "res": 4,
+        "acts": 8,
+        "mapHref": "../../无错.png",
+        "hl": true,
+        "pName": "秦"
+      },
+      "overflow": {
+        "docX": 0,
+        "docY": 0
+      },
+      "panels": {
+        ".topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1536,
+          "h": 46,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left": {
+          "x": 0,
+          "y": 46,
+          "w": 316,
+          "h": 932,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".right": {
+          "x": 1232,
+          "y": 46,
+          "w": 304,
+          "h": 932,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-pane": {
+          "x": 316,
+          "y": 46,
+          "w": 916,
+          "h": 932,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-frame": {
+          "x": 332,
+          "y": 62,
+          "w": 884,
+          "h": 900,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".navbar": {
+          "x": 0,
+          "y": 978,
+          "w": 1536,
+          "h": 46,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".power": {
+          "x": 1233,
+          "y": 46,
+          "w": 303,
+          "h": 392,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".affairs": {
+          "x": 1233,
+          "y": 438,
+          "w": 303,
+          "h": 540,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-scroll": {
+          "x": 0,
+          "y": 91,
+          "w": 315,
+          "h": 830,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-spine": "absent",
+        "#toasts": {
+          "x": 768,
+          "y": 74,
+          "w": 0,
+          "h": 0,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        }
+      },
+      "clipped": [],
+      "res": {
+        "count": 4,
+        "names": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "titles": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "overflow": 0
+      },
+      "era": "战国·秦元年 · 春",
+      "selPower": "秦",
+      "apOverflow": 0,
+      "text": [
+        {
+          "label": "左栏描述",
+          "sel": ".blurb",
+          "fg": "rgb(55, 53, 47)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 11.64,
+          "pass": true
+        },
+        {
+          "label": "属性数值",
+          "sel": ".kv .v",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "属性标签",
+          "sel": ".kv .k",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "政事正文",
+          "sel": ".af-text",
+          "fg": "rgb(55, 53, 47)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 11.64,
+          "pass": true
+        },
+        {
+          "label": "政事标签",
+          "sel": ".af-tag",
+          "fg": "rgb(168, 47, 24)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.46,
+          "pass": true
+        },
+        {
+          "label": "大势势力名",
+          "sel": ".pname",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "大势数值",
+          "sel": ".pval",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "导航",
+          "sel": ".nav-item",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "资源数字",
+          "sel": ".res-item b",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "资源标签",
+          "sel": ".res-item",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "行动提示",
+          "sel": ".act-hint",
+          "fg": "rgb(107, 104, 97)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 5.28,
+          "pass": true
+        },
+        {
+          "label": "驻军名",
+          "sel": ".force .fn",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "分区标题",
+          "sel": ".sec",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "省副标题",
+          "sel": ".prov-sub",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "地图注记",
+          "sel": ".map-note",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "大势脚注",
+          "sel": ".power-foot",
+          "fg": "rgb(107, 104, 97)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 5.28,
+          "pass": true
+        },
+        {
+          "label": "栏头标签",
+          "sel": ".lh-label",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(239,238,231)",
+          "ratio": 5.65,
+          "pass": true
+        }
+      ],
+      "mapFull": {
+        "par": "xMidYMid meet",
+        "x": 332,
+        "y": 217.3333282470703,
+        "w": 884,
+        "h": 589.3333740234375,
+        "frame": {
+          "x": 332,
+          "y": 62,
+          "w": 884,
+          "h": 900
+        },
+        "insideFrame": true,
+        "insideViewport": true,
+        "aspectRatio": 1.4999998964335655,
+        "aspectOk": true,
+        "gapX": 0,
+        "gapY": 311,
+        "scale": 0.5755208333333334
+      },
+      "inscription": {
+        "p1": [
+          341,
+          225
+        ],
+        "p2": [
+          382,
+          358
+        ],
+        "visible": true
+      },
+      "backdrop": {
+        "color": "rgb(238, 234, 222)",
+        "image": "repeating-linear-gradient(0deg, rgba(20, 20, 18, 0.05) 0px, rgba(20, 2",
+        "alpha": 1,
+        "lum": 0.823,
+        "opaque": true,
+        "hasTexture": true,
+        "notGlaring": true
+      },
+      "brand": {
+        "text": "群雄争霸",
+        "ok": true
+      },
+      "hitProbe": {
+        "phase": "decode",
+        "ring": 705,
+        "cands": 11,
+        "ok": true,
+        "tries": [
+          {
+            "bx": 639,
+            "by": 413,
+            "sx": 700,
+            "sy": 455,
+            "n": "秦"
+          }
+        ],
+        "afterRow": "楚",
+        "afterBand": "楚",
+        "afterMap": "秦"
+      },
+      "contrastFails": [],
+      "viewportFails": [],
+      "resources": [
+        {
+          "url": "map-mask.js",
+          "type": "Script"
+        },
+        {
+          "url": "map-borders.js",
+          "type": "Script"
+        },
+        {
+          "url": "+3XTA4AAAAGSURBVAMA5Rc4hcTnpMUAAAAASUVORK5CYII=",
+          "type": "Image"
+        },
+        {
+          "url": "ink-data.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-core.js",
+          "type": "Script"
+        },
+        {
+          "url": "无错.png",
+          "type": "Image"
+        },
+        {
+          "url": "wOtP968iFdHTwAAAABJRU5ErkJggg==",
+          "type": "Image"
+        },
+        {
+          "url": "9vr3kYAAAABklEQVQDAJV6CAHaRC3gAAAAAElFTkSuQmCC",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "page": "a-suxuan.html",
+      "size": "1280x800",
+      "shot": "shots/a-suxuan-1280x800.png",
+      "ready": true,
+      "consoleErrs": [],
+      "counts": {
+        "nav": 10,
+        "power": 7,
+        "affairs": 6,
+        "paths": 2,
+        "res": 4,
+        "acts": 8,
+        "mapHref": "../../无错.png",
+        "hl": true,
+        "pName": "秦"
+      },
+      "overflow": {
+        "docX": 0,
+        "docY": 0
+      },
+      "panels": {
+        ".topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 46,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left": {
+          "x": 0,
+          "y": 46,
+          "w": 300,
+          "h": 708,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".right": {
+          "x": 992,
+          "y": 46,
+          "w": 288,
+          "h": 708,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-pane": {
+          "x": 300,
+          "y": 46,
+          "w": 692,
+          "h": 708,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-frame": {
+          "x": 316,
+          "y": 62,
+          "w": 660,
+          "h": 676,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".navbar": {
+          "x": 0,
+          "y": 754,
+          "w": 1280,
+          "h": 46,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".power": {
+          "x": 993,
+          "y": 46,
+          "w": 287,
+          "h": 362,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".affairs": {
+          "x": 993,
+          "y": 408,
+          "w": 287,
+          "h": 346,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-scroll": {
+          "x": 0,
+          "y": 91,
+          "w": 299,
+          "h": 606,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-spine": "absent",
+        "#toasts": {
+          "x": 640,
+          "y": 74,
+          "w": 0,
+          "h": 0,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        }
+      },
+      "clipped": [],
+      "res": {
+        "count": 4,
+        "names": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "titles": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "overflow": 0
+      },
+      "era": "战国·秦元年 · 春",
+      "selPower": "秦",
+      "apOverflow": 0,
+      "text": [
+        {
+          "label": "左栏描述",
+          "sel": ".blurb",
+          "fg": "rgb(55, 53, 47)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 11.64,
+          "pass": true
+        },
+        {
+          "label": "属性数值",
+          "sel": ".kv .v",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "属性标签",
+          "sel": ".kv .k",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "政事正文",
+          "sel": ".af-text",
+          "fg": "rgb(55, 53, 47)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 11.64,
+          "pass": true
+        },
+        {
+          "label": "政事标签",
+          "sel": ".af-tag",
+          "fg": "rgb(168, 47, 24)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.46,
+          "pass": true
+        },
+        {
+          "label": "大势势力名",
+          "sel": ".pname",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "大势数值",
+          "sel": ".pval",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "导航",
+          "sel": ".nav-item",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "资源数字",
+          "sel": ".res-item b",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "资源标签",
+          "sel": ".res-item",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "行动提示",
+          "sel": ".act-hint",
+          "fg": "rgb(107, 104, 97)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 5.28,
+          "pass": true
+        },
+        {
+          "label": "驻军名",
+          "sel": ".force .fn",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "分区标题",
+          "sel": ".sec",
+          "fg": "rgb(20, 20, 18)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 17.51,
+          "pass": true
+        },
+        {
+          "label": "省副标题",
+          "sel": ".prov-sub",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "地图注记",
+          "sel": ".map-note",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 6.23,
+          "pass": true
+        },
+        {
+          "label": "大势脚注",
+          "sel": ".power-foot",
+          "fg": "rgb(107, 104, 97)",
+          "bg": "rgb(250,249,245)",
+          "ratio": 5.28,
+          "pass": true
+        },
+        {
+          "label": "栏头标签",
+          "sel": ".lh-label",
+          "fg": "rgb(96, 93, 86)",
+          "bg": "rgb(239,238,231)",
+          "ratio": 5.65,
+          "pass": true
+        }
+      ],
+      "mapFull": {
+        "par": "xMidYMid meet",
+        "x": 316,
+        "y": 180,
+        "w": 660,
+        "h": 440,
+        "frame": {
+          "x": 316,
+          "y": 62,
+          "w": 660,
+          "h": 676
+        },
+        "insideFrame": true,
+        "insideViewport": true,
+        "aspectRatio": 1.5,
+        "aspectOk": true,
+        "gapX": 0,
+        "gapY": 236,
+        "scale": 0.4296875
+      },
+      "inscription": {
+        "p1": [
+          322,
+          186
+        ],
+        "p2": [
+          353,
+          285
+        ],
+        "visible": true
+      },
+      "backdrop": {
+        "color": "rgb(238, 234, 222)",
+        "image": "repeating-linear-gradient(0deg, rgba(20, 20, 18, 0.05) 0px, rgba(20, 2",
+        "alpha": 1,
+        "lum": 0.823,
+        "opaque": true,
+        "hasTexture": true,
+        "notGlaring": true
+      },
+      "brand": {
+        "text": "群雄争霸",
+        "ok": true
+      },
+      "hitProbe": {
+        "phase": "decode",
+        "ring": 705,
+        "cands": 11,
+        "ok": true,
+        "tries": [
+          {
+            "bx": 639,
+            "by": 413,
+            "sx": 591,
+            "sy": 357,
+            "n": "秦"
+          }
+        ],
+        "afterRow": "楚",
+        "afterBand": "楚",
+        "afterMap": "秦"
+      },
+      "contrastFails": [],
+      "viewportFails": [],
+      "resources": [
+        {
+          "url": "map-mask.js",
+          "type": "Script"
+        },
+        {
+          "url": "map-borders.js",
+          "type": "Script"
+        },
+        {
+          "url": "+3XTA4AAAAGSURBVAMA5Rc4hcTnpMUAAAAASUVORK5CYII=",
+          "type": "Image"
+        },
+        {
+          "url": "ink-data.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-core.js",
+          "type": "Script"
+        },
+        {
+          "url": "无错.png",
+          "type": "Image"
+        },
+        {
+          "url": "wOtP968iFdHTwAAAABJRU5ErkJggg==",
+          "type": "Image"
+        },
+        {
+          "url": "9vr3kYAAAABklEQVQDAJV6CAHaRC3gAAAAAElFTkSuQmCC",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "page": "b-xuanmo.html",
+      "size": "1536x1024",
+      "shot": "shots/b-xuanmo-1536x1024.png",
+      "ready": true,
+      "consoleErrs": [],
+      "counts": {
+        "nav": 10,
+        "power": 7,
+        "affairs": 6,
+        "paths": 2,
+        "res": 4,
+        "acts": 6,
+        "mapHref": "../../无错.png",
+        "hl": true,
+        "pName": "秦"
+      },
+      "overflow": {
+        "docX": 0,
+        "docY": 0
+      },
+      "panels": {
+        ".topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1536,
+          "h": 44,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left": {
+          "x": 1210,
+          "y": 44,
+          "w": 326,
+          "h": 936,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".right": {
+          "x": 0,
+          "y": 44,
+          "w": 302,
+          "h": 936,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-pane": {
+          "x": 302,
+          "y": 44,
+          "w": 908,
+          "h": 936,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-frame": {
+          "x": 314,
+          "y": 56,
+          "w": 884,
+          "h": 912,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".navbar": {
+          "x": 0,
+          "y": 980,
+          "w": 1536,
+          "h": 44,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".power": {
+          "x": 0,
+          "y": 44,
+          "w": 301,
+          "h": 434,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".affairs": {
+          "x": 0,
+          "y": 478,
+          "w": 301,
+          "h": 502,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-scroll": {
+          "x": 1211,
+          "y": 78,
+          "w": 279,
+          "h": 850,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-spine": {
+          "x": 1490,
+          "y": 44,
+          "w": 46,
+          "h": 936,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        "#toasts": {
+          "x": 768,
+          "y": 70,
+          "w": 0,
+          "h": 0,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        }
+      },
+      "clipped": [],
+      "res": {
+        "count": 4,
+        "names": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "titles": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "overflow": 0
+      },
+      "era": "秦 战国·秦元年 · 春",
+      "selPower": "秦",
+      "apOverflow": 0,
+      "text": [
+        {
+          "label": "左栏描述",
+          "sel": ".blurb",
+          "fg": "rgb(220, 218, 211)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 12.47,
+          "pass": true
+        },
+        {
+          "label": "属性数值",
+          "sel": ".kv .v",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 15.42,
+          "pass": true
+        },
+        {
+          "label": "属性标签",
+          "sel": ".kv .k",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 7,
+          "pass": true
+        },
+        {
+          "label": "政事正文",
+          "sel": ".af-text",
+          "fg": "rgb(220, 218, 211)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 12.47,
+          "pass": true
+        },
+        {
+          "label": "政事标签",
+          "sel": ".af-tag",
+          "fg": "rgb(232, 112, 94)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 5.74,
+          "pass": true
+        },
+        {
+          "label": "大势势力名",
+          "sel": ".pname",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 15.42,
+          "pass": true
+        },
+        {
+          "label": "大势数值",
+          "sel": ".pval",
+          "fg": "rgb(220, 218, 211)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 12.47,
+          "pass": true
+        },
+        {
+          "label": "导航",
+          "sel": ".nav-item",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(27,31,37)",
+          "ratio": 14.63,
+          "pass": true
+        },
+        {
+          "label": "资源数字",
+          "sel": ".res-item b",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(16,18,22)",
+          "ratio": 16.58,
+          "pass": true
+        },
+        {
+          "label": "资源标签",
+          "sel": ".res-item",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(16,18,22)",
+          "ratio": 7.53,
+          "pass": true
+        },
+        {
+          "label": "行动提示",
+          "sel": ".act-hint",
+          "fg": "rgb(143, 140, 132)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 5.19,
+          "pass": true
+        },
+        {
+          "label": "驻军名",
+          "sel": ".force .fn",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 7,
+          "pass": true
+        },
+        {
+          "label": "分区标题",
+          "sel": ".sec",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 15.42,
+          "pass": true
+        },
+        {
+          "label": "省副标题",
+          "sel": ".prov-sub",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 7,
+          "pass": true
+        },
+        {
+          "label": "地图注记",
+          "sel": ".map-note",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(12,14,17)",
+          "ratio": 7.76,
+          "pass": true
+        },
+        {
+          "label": "大势脚注",
+          "sel": ".power-foot",
+          "fg": "rgb(143, 140, 132)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 5.19,
+          "pass": true
+        },
+        {
+          "label": "栏头标签",
+          "sel": ".lh-label",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(29,33,39)",
+          "ratio": 6.49,
+          "pass": true
+        }
+      ],
+      "mapFull": {
+        "par": "xMidYMid meet",
+        "x": 314,
+        "y": 217.3333282470703,
+        "w": 884,
+        "h": 589.3333740234375,
+        "frame": {
+          "x": 314,
+          "y": 56,
+          "w": 884,
+          "h": 912
+        },
+        "insideFrame": true,
+        "insideViewport": true,
+        "aspectRatio": 1.4999998964335655,
+        "aspectOk": true,
+        "gapX": 0,
+        "gapY": 323,
+        "scale": 0.5755208333333334
+      },
+      "inscription": {
+        "p1": [
+          323,
+          225
+        ],
+        "p2": [
+          364,
+          358
+        ],
+        "visible": true
+      },
+      "backdrop": {
+        "color": "rgb(26, 32, 41)",
+        "image": "repeating-linear-gradient(0deg, rgba(196, 212, 224, 0.05) 0px, rgba(19",
+        "alpha": 1,
+        "lum": 0.014,
+        "opaque": true,
+        "hasTexture": true,
+        "notGlaring": true
+      },
+      "brand": {
+        "text": "群雄争霸",
+        "ok": true
+      },
+      "hitProbe": {
+        "phase": "decode",
+        "ring": 705,
+        "cands": 11,
+        "ok": true,
+        "tries": [
+          {
+            "bx": 639,
+            "by": 413,
+            "sx": 682,
+            "sy": 455,
+            "n": "秦"
+          }
+        ],
+        "afterRow": "楚",
+        "afterBand": "楚",
+        "afterMap": "秦"
+      },
+      "contrastFails": [],
+      "viewportFails": [],
+      "resources": [
+        {
+          "url": "map-mask.js",
+          "type": "Script"
+        },
+        {
+          "url": "map-borders.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-data.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-core.js",
+          "type": "Script"
+        },
+        {
+          "url": "无错.png",
+          "type": "Image"
+        },
+        {
+          "url": "9RpvLYAAAAGSURBVAMAfyFi+S8btO4AAAAASUVORK5CYII=",
+          "type": "Image"
+        },
+        {
+          "url": "wOtP968iFdHTwAAAABJRU5ErkJggg==",
+          "type": "Image"
+        },
+        {
+          "url": "9vr3kYAAAABklEQVQDAJV6CAHaRC3gAAAAAElFTkSuQmCC",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "page": "b-xuanmo.html",
+      "size": "1280x800",
+      "shot": "shots/b-xuanmo-1280x800.png",
+      "ready": true,
+      "consoleErrs": [],
+      "counts": {
+        "nav": 10,
+        "power": 7,
+        "affairs": 6,
+        "paths": 2,
+        "res": 4,
+        "acts": 6,
+        "mapHref": "../../无错.png",
+        "hl": true,
+        "pName": "秦"
+      },
+      "overflow": {
+        "docX": 0,
+        "docY": 0
+      },
+      "panels": {
+        ".topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 44,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left": {
+          "x": 968,
+          "y": 44,
+          "w": 312,
+          "h": 712,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".right": {
+          "x": 0,
+          "y": 44,
+          "w": 286,
+          "h": 712,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-pane": {
+          "x": 286,
+          "y": 44,
+          "w": 682,
+          "h": 712,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-frame": {
+          "x": 298,
+          "y": 56,
+          "w": 658,
+          "h": 688,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".navbar": {
+          "x": 0,
+          "y": 756,
+          "w": 1280,
+          "h": 44,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".power": {
+          "x": 0,
+          "y": 44,
+          "w": 285,
+          "h": 392,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".affairs": {
+          "x": 0,
+          "y": 436,
+          "w": 285,
+          "h": 320,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-scroll": {
+          "x": 969,
+          "y": 78,
+          "w": 265,
+          "h": 626,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-spine": {
+          "x": 1234,
+          "y": 44,
+          "w": 46,
+          "h": 712,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        "#toasts": {
+          "x": 640,
+          "y": 70,
+          "w": 0,
+          "h": 0,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        }
+      },
+      "clipped": [],
+      "res": {
+        "count": 4,
+        "names": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "titles": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "overflow": 0
+      },
+      "era": "秦 战国·秦元年 · 春",
+      "selPower": "秦",
+      "apOverflow": 0,
+      "text": [
+        {
+          "label": "左栏描述",
+          "sel": ".blurb",
+          "fg": "rgb(220, 218, 211)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 12.47,
+          "pass": true
+        },
+        {
+          "label": "属性数值",
+          "sel": ".kv .v",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 15.42,
+          "pass": true
+        },
+        {
+          "label": "属性标签",
+          "sel": ".kv .k",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 7,
+          "pass": true
+        },
+        {
+          "label": "政事正文",
+          "sel": ".af-text",
+          "fg": "rgb(220, 218, 211)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 12.47,
+          "pass": true
+        },
+        {
+          "label": "政事标签",
+          "sel": ".af-tag",
+          "fg": "rgb(232, 112, 94)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 5.74,
+          "pass": true
+        },
+        {
+          "label": "大势势力名",
+          "sel": ".pname",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 15.42,
+          "pass": true
+        },
+        {
+          "label": "大势数值",
+          "sel": ".pval",
+          "fg": "rgb(220, 218, 211)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 12.47,
+          "pass": true
+        },
+        {
+          "label": "导航",
+          "sel": ".nav-item",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(27,31,37)",
+          "ratio": 14.63,
+          "pass": true
+        },
+        {
+          "label": "资源数字",
+          "sel": ".res-item b",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(16,18,22)",
+          "ratio": 16.58,
+          "pass": true
+        },
+        {
+          "label": "资源标签",
+          "sel": ".res-item",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(16,18,22)",
+          "ratio": 7.53,
+          "pass": true
+        },
+        {
+          "label": "行动提示",
+          "sel": ".act-hint",
+          "fg": "rgb(143, 140, 132)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 5.19,
+          "pass": true
+        },
+        {
+          "label": "驻军名",
+          "sel": ".force .fn",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 7,
+          "pass": true
+        },
+        {
+          "label": "分区标题",
+          "sel": ".sec",
+          "fg": "rgb(242, 241, 236)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 15.42,
+          "pass": true
+        },
+        {
+          "label": "省副标题",
+          "sel": ".prov-sub",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 7,
+          "pass": true
+        },
+        {
+          "label": "地图注记",
+          "sel": ".map-note",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(12,14,17)",
+          "ratio": 7.76,
+          "pass": true
+        },
+        {
+          "label": "大势脚注",
+          "sel": ".power-foot",
+          "fg": "rgb(143, 140, 132)",
+          "bg": "rgb(23,26,31)",
+          "ratio": 5.19,
+          "pass": true
+        },
+        {
+          "label": "栏头标签",
+          "sel": ".lh-label",
+          "fg": "rgb(167, 164, 156)",
+          "bg": "rgb(29,33,39)",
+          "ratio": 6.49,
+          "pass": true
+        }
+      ],
+      "mapFull": {
+        "par": "xMidYMid meet",
+        "x": 298,
+        "y": 180.66665649414062,
+        "w": 658,
+        "h": 438.6666564941406,
+        "frame": {
+          "x": 298,
+          "y": 56,
+          "w": 658,
+          "h": 688
+        },
+        "insideFrame": true,
+        "insideViewport": true,
+        "aspectRatio": 1.5000000347844744,
+        "aspectOk": true,
+        "gapX": 0,
+        "gapY": 249,
+        "scale": 0.4283854166666667
+      },
+      "inscription": {
+        "p1": [
+          304,
+          186
+        ],
+        "p2": [
+          335,
+          285
+        ],
+        "visible": true
+      },
+      "backdrop": {
+        "color": "rgb(26, 32, 41)",
+        "image": "repeating-linear-gradient(0deg, rgba(196, 212, 224, 0.05) 0px, rgba(19",
+        "alpha": 1,
+        "lum": 0.014,
+        "opaque": true,
+        "hasTexture": true,
+        "notGlaring": true
+      },
+      "brand": {
+        "text": "群雄争霸",
+        "ok": true
+      },
+      "hitProbe": {
+        "phase": "decode",
+        "ring": 705,
+        "cands": 11,
+        "ok": true,
+        "tries": [
+          {
+            "bx": 639,
+            "by": 413,
+            "sx": 572,
+            "sy": 358,
+            "n": "秦"
+          }
+        ],
+        "afterRow": "楚",
+        "afterBand": "楚",
+        "afterMap": "秦"
+      },
+      "contrastFails": [],
+      "viewportFails": [],
+      "resources": [
+        {
+          "url": "map-mask.js",
+          "type": "Script"
+        },
+        {
+          "url": "map-borders.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-data.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-core.js",
+          "type": "Script"
+        },
+        {
+          "url": "无错.png",
+          "type": "Image"
+        },
+        {
+          "url": "9RpvLYAAAAGSURBVAMAfyFi+S8btO4AAAAASUVORK5CYII=",
+          "type": "Image"
+        },
+        {
+          "url": "wOtP968iFdHTwAAAABJRU5ErkJggg==",
+          "type": "Image"
+        },
+        {
+          "url": "9vr3kYAAAABklEQVQDAJV6CAHaRC3gAAAAAElFTkSuQmCC",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "page": "c-shiqing.html",
+      "size": "1536x1024",
+      "shot": "shots/c-shiqing-1536x1024.png",
+      "ready": true,
+      "consoleErrs": [],
+      "counts": {
+        "nav": 10,
+        "power": 7,
+        "affairs": 6,
+        "paths": 2,
+        "res": 4,
+        "acts": 8,
+        "mapHref": "../../无错.png",
+        "hl": true,
+        "pName": "秦"
+      },
+      "overflow": {
+        "docX": 0,
+        "docY": 0
+      },
+      "panels": {
+        ".topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1536,
+          "h": 44,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left": {
+          "x": 0,
+          "y": 44,
+          "w": 296,
+          "h": 764,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".right": {
+          "x": 0,
+          "y": 808,
+          "w": 1536,
+          "h": 172,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-pane": {
+          "x": 296,
+          "y": 44,
+          "w": 1240,
+          "h": 764,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-frame": {
+          "x": 308,
+          "y": 56,
+          "w": 1216,
+          "h": 740,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".navbar": {
+          "x": 0,
+          "y": 980,
+          "w": 1536,
+          "h": 44,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".power": {
+          "x": 0,
+          "y": 809,
+          "w": 930,
+          "h": 170,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".affairs": {
+          "x": 930,
+          "y": 809,
+          "w": 606,
+          "h": 170,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-scroll": {
+          "x": 0,
+          "y": 87,
+          "w": 295,
+          "h": 669,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-spine": "absent",
+        "#toasts": {
+          "x": 768,
+          "y": 70,
+          "w": 0,
+          "h": 0,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        }
+      },
+      "clipped": [],
+      "res": {
+        "count": 4,
+        "names": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "titles": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "overflow": 0
+      },
+      "era": "战国·秦元年 · 春",
+      "selPower": "秦",
+      "apOverflow": 0,
+      "text": [
+        {
+          "label": "左栏描述",
+          "sel": ".blurb",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "属性数值",
+          "sel": ".kv .v",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "属性标签",
+          "sel": ".kv .k",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "政事正文",
+          "sel": ".af-text",
+          "fg": "rgb(47, 58, 62)",
+          "bg": "rgb(224,234,236)",
+          "ratio": 9.55,
+          "pass": true
+        },
+        {
+          "label": "政事标签",
+          "sel": ".af-tag",
+          "fg": "rgb(168, 47, 24)",
+          "bg": "rgb(224,234,236)",
+          "ratio": 5.56,
+          "pass": true
+        },
+        {
+          "label": "大势势力名",
+          "sel": ".pname",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "大势数值",
+          "sel": ".pval",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "导航",
+          "sel": ".nav-item",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(231,237,237)",
+          "ratio": 15.27,
+          "pass": true
+        },
+        {
+          "label": "资源数字",
+          "sel": ".res-item b",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "资源标签",
+          "sel": ".res-item",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "驻军名",
+          "sel": ".force .fn",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(224,234,236)",
+          "ratio": 5.66,
+          "pass": true
+        },
+        {
+          "label": "行动成本",
+          "sel": ".act-row .cost",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(194,59,34)",
+          "ratio": 5.33,
+          "pass": true
+        },
+        {
+          "label": "分区标题",
+          "sel": ".sec",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "省副标题",
+          "sel": ".prov-sub",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "地图注记",
+          "sel": ".map-note",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "栏头标签",
+          "sel": ".lh-label",
+          "fg": "rgb(32, 74, 86)",
+          "bg": "rgb(231,237,237)",
+          "ratio": 8.15,
+          "pass": true
+        }
+      ],
+      "mapFull": {
+        "par": "xMidYMid meet",
+        "x": 361,
+        "y": 56,
+        "w": 1110,
+        "h": 740,
+        "frame": {
+          "x": 308,
+          "y": 56,
+          "w": 1216,
+          "h": 740
+        },
+        "insideFrame": true,
+        "insideViewport": true,
+        "aspectRatio": 1.5,
+        "aspectOk": true,
+        "gapX": 106,
+        "gapY": 0,
+        "scale": 0.72265625
+      },
+      "inscription": {
+        "p1": [
+          372,
+          65
+        ],
+        "p2": [
+          424,
+          232
+        ],
+        "visible": true
+      },
+      "backdrop": {
+        "color": "rgb(230, 235, 230)",
+        "image": "repeating-linear-gradient(0deg, rgba(32, 74, 86, 0.055) 0px, rgba(32, ",
+        "alpha": 1,
+        "lum": 0.82,
+        "opaque": true,
+        "hasTexture": true,
+        "notGlaring": true
+      },
+      "brand": {
+        "text": "群雄争霸",
+        "ok": true
+      },
+      "hitProbe": {
+        "phase": "decode",
+        "ring": 705,
+        "cands": 11,
+        "ok": true,
+        "tries": [
+          {
+            "bx": 639,
+            "by": 413,
+            "sx": 823,
+            "sy": 354,
+            "n": "秦"
+          }
+        ],
+        "afterRow": "楚",
+        "afterMap": "秦"
+      },
+      "contrastFails": [],
+      "viewportFails": [],
+      "resources": [
+        {
+          "url": "map-mask.js",
+          "type": "Script"
+        },
+        {
+          "url": "map-borders.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-data.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-core.js",
+          "type": "Script"
+        },
+        {
+          "url": "无错.png",
+          "type": "Image"
+        },
+        {
+          "url": "tblvPAAAABklEQVQDAAYgoEPqlt6RAAAAAElFTkSuQmCC",
+          "type": "Image"
+        },
+        {
+          "url": "wOtP968iFdHTwAAAABJRU5ErkJggg==",
+          "type": "Image"
+        },
+        {
+          "url": "9vr3kYAAAABklEQVQDAJV6CAHaRC3gAAAAAElFTkSuQmCC",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "page": "c-shiqing.html",
+      "size": "1280x800",
+      "shot": "shots/c-shiqing-1280x800.png",
+      "ready": true,
+      "consoleErrs": [],
+      "counts": {
+        "nav": 10,
+        "power": 7,
+        "affairs": 6,
+        "paths": 2,
+        "res": 4,
+        "acts": 8,
+        "mapHref": "../../无错.png",
+        "hl": true,
+        "pName": "秦"
+      },
+      "overflow": {
+        "docX": 0,
+        "docY": 0
+      },
+      "panels": {
+        ".topbar": {
+          "x": 0,
+          "y": 0,
+          "w": 1280,
+          "h": 44,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left": {
+          "x": 0,
+          "y": 44,
+          "w": 284,
+          "h": 560,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".right": {
+          "x": 0,
+          "y": 604,
+          "w": 1280,
+          "h": 152,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-pane": {
+          "x": 284,
+          "y": 44,
+          "w": 996,
+          "h": 560,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".map-frame": {
+          "x": 296,
+          "y": 56,
+          "w": 972,
+          "h": 536,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".navbar": {
+          "x": 0,
+          "y": 756,
+          "w": 1280,
+          "h": 44,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".power": {
+          "x": 0,
+          "y": 605,
+          "w": 779,
+          "h": 150,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".affairs": {
+          "x": 779,
+          "y": 605,
+          "w": 501,
+          "h": 150,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-scroll": {
+          "x": 0,
+          "y": 87,
+          "w": 283,
+          "h": 465,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        },
+        ".left-spine": "absent",
+        "#toasts": {
+          "x": 640,
+          "y": 70,
+          "w": 0,
+          "h": 0,
+          "fitsViewport": true,
+          "scrollHidden": 0
+        }
+      },
+      "clipped": [],
+      "res": {
+        "count": 4,
+        "names": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "titles": [
+          "银两",
+          "粮仓",
+          "兵力",
+          "名望"
+        ],
+        "overflow": 0
+      },
+      "era": "战国·秦元年 · 春",
+      "selPower": "秦",
+      "apOverflow": 0,
+      "text": [
+        {
+          "label": "左栏描述",
+          "sel": ".blurb",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "属性数值",
+          "sel": ".kv .v",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "属性标签",
+          "sel": ".kv .k",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "政事正文",
+          "sel": ".af-text",
+          "fg": "rgb(47, 58, 62)",
+          "bg": "rgb(224,234,236)",
+          "ratio": 9.55,
+          "pass": true
+        },
+        {
+          "label": "政事标签",
+          "sel": ".af-tag",
+          "fg": "rgb(168, 47, 24)",
+          "bg": "rgb(224,234,236)",
+          "ratio": 5.56,
+          "pass": true
+        },
+        {
+          "label": "大势势力名",
+          "sel": ".pname",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "大势数值",
+          "sel": ".pval",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "导航",
+          "sel": ".nav-item",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(231,237,237)",
+          "ratio": 15.27,
+          "pass": true
+        },
+        {
+          "label": "资源数字",
+          "sel": ".res-item b",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "资源标签",
+          "sel": ".res-item",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "驻军名",
+          "sel": ".force .fn",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(224,234,236)",
+          "ratio": 5.66,
+          "pass": true
+        },
+        {
+          "label": "行动成本",
+          "sel": ".act-row .cost",
+          "fg": "rgb(255, 255, 255)",
+          "bg": "rgb(194,59,34)",
+          "ratio": 5.33,
+          "pass": true
+        },
+        {
+          "label": "分区标题",
+          "sel": ".sec",
+          "fg": "rgb(17, 23, 26)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 17.1,
+          "pass": true
+        },
+        {
+          "label": "省副标题",
+          "sel": ".prov-sub",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "地图注记",
+          "sel": ".map-note",
+          "fg": "rgb(79, 92, 96)",
+          "bg": "rgb(247,249,248)",
+          "ratio": 6.55,
+          "pass": true
+        },
+        {
+          "label": "栏头标签",
+          "sel": ".lh-label",
+          "fg": "rgb(32, 74, 86)",
+          "bg": "rgb(231,237,237)",
+          "ratio": 8.15,
+          "pass": true
+        }
+      ],
+      "mapFull": {
+        "par": "xMidYMid meet",
+        "x": 380,
+        "y": 56,
+        "w": 804,
+        "h": 536,
+        "frame": {
+          "x": 296,
+          "y": 56,
+          "w": 972,
+          "h": 536
+        },
+        "insideFrame": true,
+        "insideViewport": true,
+        "aspectRatio": 1.5,
+        "aspectOk": true,
+        "gapX": 168,
+        "gapY": 0,
+        "scale": 0.5234375
+      },
+      "inscription": {
+        "p1": [
+          388,
+          63
+        ],
+        "p2": [
+          426,
+          184
+        ],
+        "visible": true
+      },
+      "backdrop": {
+        "color": "rgb(230, 235, 230)",
+        "image": "repeating-linear-gradient(0deg, rgba(32, 74, 86, 0.055) 0px, rgba(32, ",
+        "alpha": 1,
+        "lum": 0.82,
+        "opaque": true,
+        "hasTexture": true,
+        "notGlaring": true
+      },
+      "brand": {
+        "text": "群雄争霸",
+        "ok": true
+      },
+      "hitProbe": {
+        "phase": "decode",
+        "ring": 705,
+        "cands": 11,
+        "ok": true,
+        "tries": [
+          {
+            "bx": 639,
+            "by": 413,
+            "sx": 714,
+            "sy": 272,
+            "n": "秦"
+          }
+        ],
+        "afterRow": "楚",
+        "afterMap": "秦"
+      },
+      "contrastFails": [],
+      "viewportFails": [],
+      "resources": [
+        {
+          "url": "map-mask.js",
+          "type": "Script"
+        },
+        {
+          "url": "map-borders.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-data.js",
+          "type": "Script"
+        },
+        {
+          "url": "ink-core.js",
+          "type": "Script"
+        },
+        {
+          "url": "无错.png",
+          "type": "Image"
+        },
+        {
+          "url": "tblvPAAAABklEQVQDAAYgoEPqlt6RAAAAAElFTkSuQmCC",
+          "type": "Image"
+        },
+        {
+          "url": "wOtP968iFdHTwAAAABJRU5ErkJggg==",
+          "type": "Image"
+        },
+        {
+          "url": "9vr3kYAAAABklEQVQDAJV6CAHaRC3gAAAAAElFTkSuQmCC",
+          "type": "Image"
+        }
+      ]
+    }
+  ]
+}

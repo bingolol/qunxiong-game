@@ -1,0 +1,96 @@
+/* qx · 模块化拆分 · styles/theme-vars.css
+ * 职责：鎏金主题设计令牌（:root 色/字/间/圆/动 token）
+ * 逐字来源：preview/ui-map-nav-parity-20261004/index.html L51–L140（原内联 <style id="theme-vars"> 的内容区；该元素在原位替换为 <link>）
+ * 除本说明注释外内容逐字未改：原始缩进、原始行尾、原始规则顺序全部保留。
+ * 本页保留 <base href=".../pages/">，相对 URL 会解析到 pages/，故 href 必须写绝对 file:///。
+ */
+/* ═══════════════════════════════════════════
+   群雄主界面 · 鎏金主题设计令牌
+   深褐底 · 鎏金饰 · 朱砂界 · 宋标题 / 黑正文
+   基于 game-shell 鎏金配色体系
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* ─── 色：深褐底 + 鎏金主色 + 朱砂点缀 ─── */
+  --qx-background:    oklch(0.16 0.025 55);    /* 深褐底 */
+  --qx-foreground:    oklch(0.86 0.035 75);    /* 正文金米色 */
+  --qx-muted:         oklch(0.22 0.030 50);    /* 次背景面 */
+  --qx-muted-foreground: oklch(0.70 0.04 65);  /* 次要文字 */
+  --qx-card:          oklch(0.20 0.028 50);    /* 卡片面 */
+  --qx-card-foreground: oklch(0.84 0.035 72);
+  --qx-popover:       oklch(0.18 0.025 48);    /* 浮层面 */
+  --qx-popover-foreground: oklch(0.86 0.035 75);
+  --qx-border:        oklch(0.40 0.045 60);    /* 分隔线（铜色） */
+  --qx-input:         oklch(0.25 0.030 50);    /* 输入框底 */
+  --qx-ring:          oklch(0.72 0.10 70);     /* 聚焦环 · 鎏金 */
+
+  /* 主色：鎏金 — 标题、重要按钮、高亮 */
+  --qx-primary:       oklch(0.76 0.12 70);     /* 鎏金 */
+  --qx-primary-foreground: oklch(0.15 0.03 45);
+
+  /* 状态色 */
+  --qx-success:       oklch(0.68 0.10 150);
+  --qx-warning:       oklch(0.76 0.13 85);
+  --qx-error:         oklch(0.58 0.18 30);     /* 朱砂红 */
+  --qx-info:          oklch(0.65 0.10 230);
+
+  /* 金阶（鎏金层次） */
+  --qx-gold-50:  oklch(0.94 0.04 80);
+  --qx-gold-100: oklch(0.88 0.06 75);
+  --qx-gold-200: oklch(0.78 0.10 72);
+  --qx-gold-300: oklch(0.68 0.12 68);
+  --qx-gold-400: oklch(0.55 0.10 60);
+  --qx-gold-500: oklch(0.42 0.06 55);
+  --qx-gold-600: oklch(0.32 0.04 50);
+  --qx-gold-700: oklch(0.24 0.03 45);
+  --qx-gold-800: oklch(0.18 0.025 40);
+  --qx-gold-900: oklch(0.13 0.020 35);
+
+  /* 朱砂阶（国界 / 危机 / 权力） */
+  --qx-cinnabar-50:  oklch(0.72 0.16 30);
+  --qx-cinnabar-100: oklch(0.62 0.18 28);
+  --qx-cinnabar-200: oklch(0.52 0.18 26);
+  --qx-cinnabar-300: oklch(0.42 0.14 24);
+  --qx-cinnabar-400: oklch(0.32 0.10 22);
+  --qx-cinnabar-500: oklch(0.22 0.07 20);
+
+  /* 势力色（低彩度 · 地图用） */
+  --qx-fac-qin:   oklch(0.35 0.03 140);  /* 秦 · 玄黑 */
+  --qx-fac-qi:    oklch(0.48 0.06 35);   /* 齐 · 朱 */
+  --qx-fac-chu:   oklch(0.45 0.05 100);  /* 楚 · 黄 */
+  --qx-fac-yan:   oklch(0.42 0.05 220);  /* 燕 · 蓝灰 */
+  --qx-fac-zhao:  oklch(0.44 0.05 280);  /* 赵 · 紫灰 */
+
+  /* 地图海洋色 */
+  --qx-map-sea:   oklch(0.20 0.04 220);
+
+  /* ─── 字：宋标题 / 黑正文 ─── */
+  --qx-font-serif: "Songti SC", "STSong", "SimSun", "Noto Serif SC", serif;
+  --qx-font-sans:  "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --qx-font-mono:  "JetBrains Mono", "SF Mono", "Consolas", monospace;
+
+  --qx-fs-xs:   0.75rem;
+  --qx-fs-sm:   0.875rem;
+  --qx-fs-base: 1rem;
+  --qx-fs-lg:   1.125rem;
+  --qx-fs-xl:   1.375rem;
+  --qx-fs-2xl:  1.75rem;
+
+  /* ─── 间：4pt 阶 ─── */
+  --qx-s1: 4px;
+  --qx-s2: 8px;
+  --qx-s3: 12px;
+  --qx-s4: 16px;
+  --qx-s5: 24px;
+  --qx-s6: 32px;
+
+  /* ─── 圆：克制（古意方直） ─── */
+  --qx-radius-sm: 2px;
+  --qx-radius-md: 4px;
+  --qx-radius-lg: 6px;
+
+  /* ─── 动：只做反馈 ─── */
+  --qx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --qx-dur:  200ms;
+}
+

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>群雄 · 架空乱世诸侯模拟</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="shell" id="shell">
+
+  <!-- ═══ 顶栏 ═══ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">齐</span>
+      <div class="brand-text">
+        <h1 class="brand-name">齐 · 临淄</h1>
+        <p class="brand-lord">国主 田承祚</p>
+      </div>
+    </div>
+
+    <div class="turn-block" aria-live="polite">
+      <span class="turn-label">回合</span>
+      <span class="turn-num" id="turn-num">1</span>
+      <span class="ap-label">行动点</span>
+      <span class="ap-pips" id="ap-pips" role="img" aria-label="行动点"></span>
+      <span class="rank-chip" id="rank-chip">公士</span>
+    </div>
+
+    <ul class="res-strip" id="res-strip" aria-label="国力资源">
+      <li class="res-item" data-res="grain">
+        <span class="res-ico" aria-hidden="true">粮</span>
+        <span class="res-meta"><span class="res-name">民食</span><span class="res-val" id="res-grain">0</span></span>
+      </li>
+      <li class="res-item" data-res="gold">
+        <span class="res-ico" aria-hidden="true">金</span>
+        <span class="res-meta"><span class="res-name">府库</span><span class="res-val" id="res-gold">0</span></span>
+      </li>
+      <li class="res-item" data-res="troops">
+        <span class="res-ico" aria-hidden="true">兵</span>
+        <span class="res-meta"><span class="res-name">甲兵</span><span class="res-val" id="res-troops">0</span></span>
+      </li>
+      <li class="res-item" data-res="fame">
+        <span class="res-ico" aria-hidden="true">望</span>
+        <span class="res-meta"><span class="res-name">清望</span><span class="res-val" id="res-fame">0</span></span>
+      </li>
+    </ul>
+
+    <nav class="top-actions" aria-label="次级面板">
+      <button type="button" class="ghost-btn" data-open="county-panel">郡县</button>
+      <button type="button" class="ghost-btn" data-open="school-panel">百家</button>
+      <button type="button" class="ghost-btn" data-open="rank-panel">爵位</button>
+      <button type="button" class="ghost-btn" id="manual-btn">说明书</button>
+    </nav>
+  </header>
+
+  <!-- ═══ 中部：地图 + 侧栏 ═══ -->
+  <main class="mid">
+    <section class="map-pane" id="map-pane" aria-label="天下版图">
+      <svg id="map-svg" viewBox="0 0 960 620" role="img" aria-label="天下舆图 · 省块与海岸">
+        <defs id="map-defs"></defs>
+        <g id="map-sea"></g>
+        <g id="map-land"></g>
+        <g id="map-territories"></g>
+        <g id="map-rivers"></g>
+        <g id="map-mountains"></g>
+        <g id="map-grain"></g>
+        <g id="map-labels"></g>
+      </svg>
+
+      <div class="map-legend" aria-hidden="true">
+        <span class="legend-item"><i class="legend-swatch player"></i>本国</span>
+        <span class="legend-item"><i class="legend-swatch other"></i>诸侯</span>
+        <span class="legend-item">点据点查情报</span>
+      </div>
+
+      <div class="flyout" id="territory-flyout" hidden>
+        <button type="button" class="flyout-close" id="flyout-close" aria-label="关闭">×</button>
+        <div id="flyout-body"></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel npc-panel" id="npc-panel" aria-label="门客">
+        <header class="panel-head">
+          <h2 class="panel-title">门客</h2>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="owned">仕 <span class="tab-badge" id="owned-count">0</span></button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="pool">招 <span class="tab-badge" id="pool-count">0</span></button>
+          </div>
+        </header>
+        <div class="panel-body npc-list" id="npc-list" role="tabpanel"></div>
+      </section>
+
+      <section class="panel event-panel" id="event-panel" aria-label="事件">
+        <header class="panel-head">
+          <h2 class="panel-title">事端</h2>
+          <span class="panel-hint" id="event-hint">朝议未决 · 点击上朝</span>
+        </header>
+        <div class="panel-body event-list" id="event-list" role="tabpanel"></div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ═══ 底栏：内政 + 推进 ═══ -->
+  <footer class="botbar">
+    <div class="actionbar" id="actionbar" aria-label="内政">
+      <button type="button" class="act-btn" data-act="collect" title="征粮：+粮，损名望">
+        <span class="act-ico" aria-hidden="true">征</span>
+        <span class="act-name">征粮</span>
+        <span class="act-cost">1 点</span>
+      </button>
+      <button type="button" class="act-btn" data-act="recruit-troops" title="募兵：耗粮金，增兵">
+        <span class="act-ico" aria-hidden="true">募</span>
+        <span class="act-name">募兵</span>
+        <span class="act-cost">1 点</span>
+      </button>
+      <button type="button" class="act-btn" data-act="talent" title="招贤：切换至招贤池">
+        <span class="act-ico" aria-hidden="true">贤</span>
+        <span class="act-name">招贤</span>
+        <span class="act-cost">开池</span>
+      </button>
+      <button type="button" class="act-btn" data-act="reward" title="赏赐：所选门客好感上升">
+        <span class="act-ico" aria-hidden="true">赏</span>
+        <span class="act-name">赏赐</span>
+        <span class="act-cost">1 点</span>
+      </button>
+      <button type="button" class="act-btn" data-act="build" title="建设：打开郡县面板">
+        <span class="act-ico" aria-hidden="true">建</span>
+        <span class="act-name">建设</span>
+        <span class="act-cost">开池</span>
+      </button>
+    </div>
+
+    <button type="button" class="advance-btn" id="advance-btn">
+      <span class="advance-main">推进回合</span>
+      <span class="advance-sub" id="advance-sub">结算产出 · 触发事件</span>
+    </button>
+  </footer>
+</div>
+
+<!-- ═══ 朝议 ═══ -->
+<div class="overlay" id="court-panel" hidden>
+  <div class="modal modal-court" role="dialog" aria-modal="true" aria-labelledby="court-title">
+    <header class="modal-head">
+      <div class="court-head-title">
+        <span class="court-seal" aria-hidden="true">朝</span>
+        <h2 id="court-title" class="modal-title">朝议</h2>
+        <span class="court-turn" id="court-turn"></span>
+      </div>
+      <button type="button" class="modal-close" data-close aria-label="退朝">×</button>
+    </header>
+    <div class="court-scroll" id="court-scroll">
+      <section class="briefing" id="court-briefing" aria-label="本朝简报"></section>
+      <section class="court-memorials" id="court-memorials" aria-label="众卿请旨"></section>
+    </div>
+    <footer class="court-foot">
+      <span class="court-foot-hint">批红各耗 1 行动点 · 未决者留事端，可再上朝</span>
+      <button type="button" class="primary-btn" data-close>退朝</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══ 郡县面板 ═══ -->
+<div class="overlay" id="county-panel" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="county-title">
+    <header class="modal-head">
+      <h2 id="county-title" class="modal-title">郡县建设</h2>
+      <button type="button" class="modal-close" data-close aria-label="关闭">×</button>
+    </header>
+    <p class="modal-lead">据点类型由你定：国土的形状即是国运的形状。改建耗 <b>200 金 · 1 行动点</b>。</p>
+    <div class="county-list" id="county-list"></div>
+  </div>
+</div>
+
+<!-- ═══ 百家面板 ═══ -->
+<div class="overlay" id="school-panel" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="school-title">
+    <header class="modal-head">
+      <h2 id="school-title" class="modal-title">百家争鸣</h2>
+      <button type="button" class="modal-close" data-close aria-label="关闭">×</button>
+    </header>
+    <p class="modal-lead">立一二家之学，得永久加成。立学之资见各家。</p>
+    <div class="school-grid" id="school-grid"></div>
+  </div>
+</div>
+
+<!-- ═══ 爵位面板 ═══ -->
+<div class="overlay" id="rank-panel" hidden>
+  <div class="modal modal-narrow" role="dialog" aria-modal="true" aria-labelledby="rank-title">
+    <header class="modal-head">
+      <h2 id="rank-title" class="modal-title">秦十三等爵</h2>
+      <button type="button" class="modal-close" data-close aria-label="关闭">×</button>
+    </header>
+    <ol class="rank-list" id="rank-list"></ol>
+    <div class="rank-cta" id="rank-cta"></div>
+  </div>
+</div>
+
+<!-- ═══ 说明书 ═══ -->
+<div class="overlay" id="manual-panel" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="manual-title">
+    <header class="modal-head">
+      <h2 id="manual-title" class="modal-title">说明书</h2>
+      <button type="button" class="modal-close" data-close aria-label="关闭">×</button>
+    </header>
+    <div class="manual-body" id="manual-body"></div>
+    <footer class="modal-foot">
+      <button type="button" class="primary-btn" id="start-tour">开始高亮指引</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══ 高亮引导 ═══ -->
+<div class="tour-layer" id="tour-layer" hidden>
+  <div class="tour-spot" id="tour-spot"></div>
+  <div class="tour-card" id="tour-card">
+    <p class="tour-text" id="tour-text"></p>
+    <div class="tour-ops">
+      <span class="tour-step" id="tour-step"></span>
+      <button type="button" class="ghost-btn" id="tour-exit">退出</button>
+      <button type="button" class="primary-btn" id="tour-next">下一步</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 覆灭终局 ═══ -->
+<div class="overlay end-overlay" id="end-panel" hidden>
+  <div class="end-card" role="dialog" aria-modal="true">
+    <span class="end-seal" aria-hidden="true">亡</span>
+    <h2 class="end-title" id="end-title">社稷倾覆</h2>
+    <p class="end-reason" id="end-reason"></p>
+    <p class="end-stats" id="end-stats"></p>
+    <button type="button" class="primary-btn" id="restart-btn">另起炉灶</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

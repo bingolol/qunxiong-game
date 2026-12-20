@@ -1,0 +1,21 @@
+{
+  "note": "These are authentic qx-core/1 save payloads produced by the pre-migration core.",
+  "coreVersion": "qx-core/1",
+  "generator": "one-shot generator run against qx-core/1 before milestone-2 changes",
+  "files": {
+    "save-v1-newgame.json": {
+      "turn": 1,
+      "phase": "season",
+      "pending": 2
+    },
+    "save-v1-manual-midseason.json": {
+      "turn": 1,
+      "phase": "season",
+      "pending": 0
+    },
+    "save-v1-auto-turn2.json": {
+      "turn": 2,
+      "phase": "season"
+    }
+  }
+}

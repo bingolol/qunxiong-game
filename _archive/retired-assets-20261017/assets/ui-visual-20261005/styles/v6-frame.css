@@ -1,0 +1,304 @@
+/* ══════════════════════════════════════════════════════════════════════
+   v6-frame.css — 按钮/面板的**固定端帽 + 中段**（V6 第二版）
+   ─────────────────────────────────────────────────────────────────────
+   【为什么推翻第一版】
+   第一版把 Codex 给的 1735×617 **整牌**当 border-image 九宫格用：
+   四角 95×95 → 8×8（12 倍降采样），左右端帽 67×316 → 22×44（纵向 7 倍压缩）。
+   结果牌形的云头弧被压成 8px 直边、纹理糊掉 →
+   底栏成了「碎块矩形铜纹贴片 + 直角框」，右栏与朝议仍是浅纸直线卡。
+   **源图比例与按钮比例不同，这不是调参能救的**，故改为：
+     · 按钮 = **固定端帽 + 可延展中段**（铜层 3–5px 实厚，不再靠缩放整牌）
+     · 面板 = **克制角边**（铜层 5–7px，角饰简化，不压字）
+   在 Codex 供上 ①②③④ 之前，这里用 **CSS** 把结构做实（不是"一张纹理贴方框"）：
+   多层 gradient 画出凸缘/亮面/凹槽三层，**每层宽度用 --rim-* 显式控制**，
+   厚度按**屏幕像素**给（3–5px），不随按钮尺寸缩放。
+
+   素材到位后的接法（已留好位置）：
+     ① 端帽左 ② 端帽右 ③ 中段 ④ 面板角+边条 → 改为 background-image 三段拼。
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root, html[data-v6="on"]:root {
+  /* 厚度按屏幕像素给，不等比缩放源图 */
+  --rim-out: 1px;      /* 最外暗铜凸缘 */
+  --rim-lit: 1px;      /* 受光亮铜 */
+  --rim-groove: 2px;   /* 凹槽暗线（含最内侧朱砂细线 1px） */
+  --rim-seal: 1px;
+  --rim-total: 5px;    /* 3–5px 实体包边 */
+  --cap-w: 14px;       /* 端帽宽度（左右各一） */
+  --corner-r: 7px;     /* 小圆角：够"转"，不糊 */
+  --panel-rim: 7px;    /* 面板铜层：比按钮大一号但克制 */
+  --panel-corner-r: 11px;
+}
+
+html[data-v6="on"] .plaque {
+  /* 先把 border-image 彻底关掉（它就是"碎块贴片"的来源） */
+  border: 0 !important;
+  border-image: none !important;
+  background: transparent !important;
+  position: relative;
+  padding: calc(var(--rim-total) + var(--plaque-pad)) calc(var(--cap-w) + var(--plaque-pad)) !important;
+  background-repeat: no-repeat !important;
+  background-image:
+    /* ⑤ 最内：朱砂细线 */
+    linear-gradient(var(--seal-line), var(--seal-line)) padding-box !important;
+  background-size: 100% 100% !important;
+  /* 三层铜壳用伪元素画，避免 background 叠加顺序与 border-image 打架 */
+  background-color: transparent !important;
+}
+
+/* 铜壳本体：画在 ::before 上，一个元素画完凸缘→亮面→斜面→凹槽 */
+html[data-v6="on"] .plaque::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--corner-r) !important;
+  pointer-events: none;
+  z-index: 0;
+  border: var(--rim-out) solid var(--bz-dark) !important;
+  box-shadow:
+    inset 0 0 0 var(--rim-lit) rgba(201, 164, 92, .85),        /* 受光亮铜 */
+    inset 0 0 0 calc(var(--rim-lit) + 1px) rgba(59, 42, 23, .9), /* 斜面转暗 */
+    inset 0 0 0 var(--rim-groove) var(--bz-shadow),           /* 凹槽 */
+    inset 0 0 0 var(--rim-seal) rgba(212, 96, 63, .55);       /* 内侧朱砂细线 */
+  background: linear-gradient(150deg, rgba(107, 74, 38, .22), rgba(26, 16, 8, .16));
+}
+/* 侧耳：小按钮也保留识别特征，但只在 ≥sm 尺寸出现 */
+html[data-v6="on"] .plaque.sm::after,
+html[data-v6="on"] .plaque:not(.xs)::after {
+  content: "";
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 7px; height: 34%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--bz-mid), var(--bz-dark));
+  box-shadow: inset 0 1px 0 rgba(201, 164, 92, .6);
+  pointer-events: none; z-index: 0;
+  left: -4px;
+}
+html[data-v6="on"] .plaque:not(.xs)::after { right: -4px; left: auto; transform: translateY(-50%) scaleX(-1); }
+html[data-v6="on"] .plaque.xs { --corner-r: 5px; --cap-w: 9px; }
+html[data-v6="on"] .plaque.xs::after { display: none !important; }
+
+/* 牌面内容要浮在铜壳之上 */
+html[data-v6="on"] .plaque > .plaque-face { position: relative; z-index: 1; display: block; }
+
+/* ── 朝议选项：**用 flex 两列**，并彻底清掉 V3 的 grid-template-areas ──
+   实测链（不是推断）：
+     outerHTML = button.qx-opt > (b + span)，**没有 .plaque-face 包装**
+     V3 给的是 `display:grid; grid-template-areas:"t c"`，
+     col1(1fr≈208px) 被 `::before` 标记占满，标题+代价挤进 col2(auto≈137px) 而溢出右移。
+   所以这里：① 改 flex（不需要 area 概念）② 标题 `flex:1` 左对齐、代价 `flex:none` 右对齐
+   ③ 标记用固定宽 flex 项，**不再参与"分栏"**。 */
+html[data-v6="on"] .qx-opt {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  text-align: left !important;
+  grid-template-columns: none !important;
+  grid-template-areas: none !important;
+  padding: 10px 14px 9px 12px !important;   /* 会被 v6-btnsrc 的端帽内边距覆盖 */
+  /* 900：标题左、代价右，同一行。空间不足也不压扁牌高，交给下面的 768 断点处理。 */
+  flex-wrap: nowrap !important;
+  row-gap: 2px !important;
+}
+/* 注意：768 的断点块必须放在 `> b` / `> span` 规则**之后**。
+   同优先级下后写的赢，之前把它放在前面，结果 `text-align:center` 被后面的
+   `text-align:left` 盖掉 —— 表现为"已经换行了，但标题还是左对齐"。 */
+html[data-v6="on"] .qx-opt > b { flex: 1 1 auto !important; min-width: 0 !important; text-align: left !important; display: block !important; }
+html[data-v6="on"] .qx-opt > span { flex: 0 0 auto !important; text-align: right !important; white-space: nowrap !important; display: block !important; margin-left: auto !important; }
+/* 768：标题**居中**独占一行，代价换到下一行（两者都保留在 DOM，不删内容）。
+   断点取 820：900 保持"标题左、代价右"同一行，≤820 才切到居中 + 换行。 */
+@media (max-width: 820px) {
+  html[data-v6="on"] .qx-opt { flex-wrap: wrap !important; row-gap: 3px !important; }
+  html[data-v6="on"] .qx-opt > b {
+    flex: 1 1 100% !important; min-width: 100% !important;
+    text-align: center !important;
+  }
+  html[data-v6="on"] .qx-opt > span {
+    flex: 1 1 100% !important; width: 100% !important;
+    text-align: center !important; margin-left: 0 !important; white-space: normal !important;
+  }
+}
+html[data-v6="on"] .qx-delib-title { display: flex !important; align-items: baseline !important; gap: 8px !important; flex-wrap: wrap !important; }
+html[data-v6="on"] .nav-item > .plaque-face { display: flex !important; align-items: center !important; gap: 5px !important; justify-content: flex-start !important; }
+html[data-v6="on"] .qx-btn > .plaque-face,
+html[data-v6="on"] .modal-foot button > .plaque-face,
+html[data-v6="on"] .act-btn > .plaque-face { display: flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }
+
+/* ── 窄控件**移除端帽**（过滤器 / 极小工具）─────────────────────────
+   端帽 30px 会把「全部 / 仅待决」这种 2–3 字按钮挤成竖排并吞掉整枚按钮。
+   窄控件改用**同一材质的极简边框**：不设端帽、不设侧耳，只留一圈 3px 铜，
+   形状、材质、颜色与铜牌一致。 */
+html[data-v6="on"] .plaque.xs,
+html[data-v6="on"] .v3-rail-filter button.plaque,
+html[data-v6="on"] .nav-tool.plaque,
+html[data-v6="on"] .nav-item.plaque {
+  background-image: none !important;
+  background-color: transparent !important;
+  border-radius: 4px !important;
+  padding: 5px 9px !important;
+  white-space: nowrap !important;
+}
+html[data-v6="on"] .plaque.xs::before,
+html[data-v6="on"] .v3-rail-filter button.plaque::before,
+html[data-v6="on"] .nav-tool.plaque::before,
+html[data-v6="on"] .nav-item.plaque::before {
+  box-shadow: inset 0 0 0 1px rgba(201, 164, 92, .8), inset 0 0 0 2px rgba(58, 42, 26, .8), inset 0 0 0 3px rgba(196, 74, 40, .45) !important;
+  border-radius: inherit !important;
+}
+html[data-v6="on"] .plaque.xs::after,
+html[data-v6="on"] .v3-rail-filter button.plaque::after,
+html[data-v6="on"] .nav-tool.plaque::after,
+html[data-v6="on"] .nav-item.plaque::after { display: none !important; }
+
+/* 底栏：端帽收窄 + 只给"当前去处"完整铜牌（其余用极简铜边），缓解拥挤 */
+html[data-v6="on"] .nav-item.plaque { --cap-w: 0px !important; }
+html[data-v6="on"] .nav-item.v3-now.plaque {
+  --cap-w: 26px !important;
+  border-radius: 8px !important;
+  padding: 7px 13px 6px 14px !important;
+}
+/* 双计数：已有 V6 角标就藏掉生产 .bdg */
+html[data-v6="on"] .nav-item:has(> .v6-todo) > .plaque-face .bdg,
+html[data-v6="on"] .nav-item:has(> .v6-todo) > .bdg { display: none !important; }
+
+/* ══ 右栏：深铜**题签条** + 纸面内容（Codex：右栏/朝议整体层次要落实）══
+   三层：铜题签条（深）→ 纸消息面（浅、无纹理）→ 漆色侧边线（重点）。
+   **正文面绝不加铜纹或漆纹** —— 消息文字仍坐在干净纸上。 */
+html[data-v6="on"] .right { background: var(--paper) !important; }
+html[data-v6="on"] .v3-rail-filter {
+  background: linear-gradient(180deg, #43301a, #2a1c10) !important;
+  border-bottom: 1px solid #0f0a06 !important;
+  box-shadow: inset 0 1px 0 rgba(201, 164, 92, .32) !important;
+}
+html[data-v6="on"] .v3-rail-filter .lbl { color: #e8d9ba !important; }
+html[data-v6="on"] .v3-tier { background: var(--paper) !important; }
+html[data-v6="on"] .v3-tier + .v3-tier { border-top: 1px solid var(--paper-mount) !important; }
+html[data-v6="on"] .v3-tier-head {
+  background: linear-gradient(180deg, #3f2d18 0%, #2b1d10 100%) !important;
+  border-bottom: 1px solid #0f0a06 !important;
+  box-shadow: inset 0 1px 0 rgba(201, 164, 92, .30) !important;
+  min-height: 24px !important; padding: 7px 12px !important;
+}
+html[data-v6="on"] .v3-tier-head .t { color: #ecdcbe !important; }
+html[data-v6="on"] .v3-tier-head .t-sub { color: #bda37a !important; }
+html[data-v6="on"] .v3-tier-head .n { color: #e6d3ac !important; background: rgba(0, 0, 0, .30) !important; border: 1px solid rgba(201, 164, 92, .45) !important; }
+html[data-v6="on"] .v3-tier.is-pending .v3-tier-head { box-shadow: inset 3px 0 0 var(--seal), inset 0 1px 0 rgba(201, 164, 92, .30) !important; }
+html[data-v6="on"] .v3-tier.is-pending .v3-tier-head .t,
+html[data-v6="on"] .v3-tier.is-pending .v3-tier-head .n { color: #f2c6b2 !important; }
+html[data-v6="on"] .v3-tier-body { background: var(--paper) !important; }
+html[data-v6="on"] .v3-tier.is-pending .v3-tier-body { background: var(--paper-2) !important; }
+html[data-v6="on"] .msg-item,
+html[data-v6="on"] .v3-tier-body .msg-item {
+  background: var(--paper-2) !important; background-image: none !important;
+  border: 1px solid var(--paper-deep) !important;
+  border-left: 3px solid var(--seal) !important;
+  color: var(--ink) !important;
+}
+html[data-v6="on"] .msg-item .tag { background: var(--seal-wash) !important; color: var(--seal-2) !important; border: 1px solid var(--seal-edge) !important; }
+
+/* ══ 朝议：铜只给"必答"那一层，正文块仍是纸 ═══════════════════════════ */
+html[data-v6="on"] .qx-gate {
+  background: linear-gradient(180deg, #f0e4cc, #e6d8ba) !important;
+  border: 1px solid var(--bz-line) !important;
+  border-left: 3px solid var(--seal) !important;
+  color: var(--ink) !important;
+}
+html[data-v6="on"] .qx-gate b { color: var(--seal-2) !important; }
+html[data-v6="on"] .qx-delib {
+  background: var(--paper-2) !important; background-image: none !important;
+  border: 1px solid var(--paper-deep) !important; border-top: 2px solid var(--bz-line) !important;
+}
+html[data-v6="on"] .qx-delib-title { color: var(--ink) !important; }
+html[data-v6="on"] .qx-delib-text { color: var(--ink) !important; background: none !important; }
+
+/* ── 面板与标题：克制的角边（角饰简化，铜层 5–7px，不压字）────────── */
+html[data-v6="on"] #modal .modal-card {
+  border-radius: var(--panel-corner-r) !important;
+  border: 1px solid var(--bz-dark) !important;
+  box-shadow:
+    inset 0 0 0 2px rgba(201, 164, 92, .55),
+    inset 0 0 0 4px var(--bz-shadow),
+    inset 0 0 0 5px rgba(212, 96, 63, .40),
+    0 14px 40px rgba(26, 16, 8, .40) !important;
+}
+html[data-v6="on"] #modal .modal-card::before { inset: 11px !important; border-color: var(--rule-fine) !important; }
+
+/* 右栏与左栏：铜只做**外框一条**，里面保持纸，绝不做成"浅纸直线卡" */
+html[data-v6="on"] .right,
+html[data-v6="on"] #leftPanel {
+  border-radius: 0 !important;
+  box-shadow: inset 1px 0 0 var(--bz-line), inset -1px 0 0 var(--bz-line) !important;
+}
+/* 分区头：铜条 + 纸字，字必须留足净空（铜条不能吞字） */
+html[data-v6="on"] #leftPanel .sec,
+html[data-v6="on"] #mBody .sec {
+  background: linear-gradient(180deg, #4a341c, #2b1d10) !important;
+  border: 1px solid var(--bz-dark) !important;
+  box-shadow: inset 0 1px 0 rgba(201, 164, 92, .35) !important;
+  color: #f0e2c6 !important;                 /* 浅字压深铜 */
+  padding: 7px 12px !important;
+  min-height: 26px !important;
+  letter-spacing: 5px !important;
+}
+html[data-v6="on"] #leftPanel .sec::before,
+html[data-v6="on"] #mBody .sec::before {
+  content: "" !important; width: 7px !important; height: 7px !important;
+  background: var(--seal-line) !important; border: 1px solid rgba(0,0,0,.45) !important;
+  border-radius: 50% !important; flex: 0 0 auto !important;
+}
+
+/* 顶栏：深铜底 + **高对比文字**（上一轮"文字低对比"就是这里没给足亮度） */
+html[data-v6="on"] #topbar,
+html[data-v6="on"] .topbar {
+  background: linear-gradient(180deg, #3a2716 0%, #22170d 100%) !important;
+  border-bottom: 1px solid #0d0906 !important;
+  box-shadow: inset 0 1px 0 rgba(201, 164, 92, .40) !important;
+  color: #f2e6cd !important;
+}
+html[data-v6="on"] #topbar .res-item,
+html[data-v6="on"] .res-item b,
+html[data-v6="on"] .res-item span { color: #f6ecd8 !important; }   /* 提亮到 ~12:1 */
+html[data-v6="on"] #topbar .res-item .lb,
+html[data-v6="on"] .res-item .lb { color: #d8c39c !important; }
+html[data-v6="on"] #topbar .res-item:hover { background: rgba(201, 164, 92, .14) !important; }
+
+/* 底栏同理：短导航文字要清楚 */
+html[data-v6="on"] .navbar { background: linear-gradient(180deg, #33230f, #1d1409) !important; }
+html[data-v6="on"] .nav-item { color: #eadfc6 !important; }
+html[data-v6="on"] .nav-tool { color: #ddcfb0 !important; }
+html[data-v6="on"] .v3-grouplabel { color: #c4ab80 !important; }
+
+/* ══ 顶栏：深铜底 + 浅字，且**逐项**给足对比 ═════════════════════════
+   Codex：顶栏文字低对比、且若干标题空白须逐项查。
+   之前只写了 `#topbar` / `.res-item`，**分组标题（.v5-grouplabel 之类）
+   与 `span.lb` 标签**没点到，它们沿用生产的暗色低对比值。
+   这里把四类文本逐一显式给色：单位名 / 标签 / 数值 / 分组标题。 */
+html[data-v6="on"] #topbar,
+html[data-v6="on"] .topbar,
+html[data-v6="on"] .res-bar,
+html[data-v6="on"] .resources {
+  background: linear-gradient(180deg, #3a2716 0%, #22170d 100%) !important;
+  border-bottom: 1px solid #0d0906 !important;
+  box-shadow: inset 0 1px 0 rgba(201, 164, 92, .40) !important;
+  color: #f6ecd8 !important;
+}
+/* 数值：最亮，等宽防跳动 */
+html[data-v6="on"] #topbar b,
+html[data-v6="on"] .res-item b,
+html[data-v6="on"] .res-item .v,
+html[data-v6="on"] .res-item > b { color: #fbf3e2 !important; font-variant-numeric: tabular-nums !important; }
+/* 单位与标签：次亮，但仍在深铜上 ≥7:1 */
+html[data-v6="on"] #topbar span,
+html[data-v6="on"] .res-item span,
+html[data-v6="on"] .res-item .lb,
+html[data-v6="on"] .res-item .u { color: #e2d3b2 !important; }
+/* 行动力 / 纪年等分组标题：明确给色，不留空 */
+html[data-v6="on"] #topbar .grp,
+html[data-v6="on"] #topbar .gname,
+html[data-v6="on"] .v5-grouplabel,
+html[data-v6="on"] .res-grp { color: #d9c7a2 !important; }
+/* 顶栏里若仍有"看似空白"的元素（透明字/被压成 0 高度），强制可见 */
+html[data-v6="on"] #topbar * { text-shadow: none !important; }
+html[data-v6="on"] #topbar .res-item { display: inline-flex !important; align-items: baseline !important; gap: 4px !important; min-height: 18px !important; }
+html[data-v6="on"] #topbar .res-item:empty::after { content: attr(title) !important; color: #e2d3b2 !important; }

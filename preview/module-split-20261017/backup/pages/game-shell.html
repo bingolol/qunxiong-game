@@ -1,0 +1,421 @@
+<!-- ===== 正式接入预备包（UI_FORMAL_INTEGRATION_STAGING_PREVIEW_20261005） =====
+     本文件 = 当前已交回的组合拆分候选 preview/ui-map-modular-startup-fix-20261004/index.html
+     逐字复制，只有三类改动：
+       ① 删除 <base href="…/pages/">（其说明注释同步改写为本包事实）
+       ② 21 个 <link href> + 27 个 <script src> 由旧 preview/本机绝对 file:/// 改为
+          `../assets/ui-visual-20261005/…`（相对本页）。**每个 tag 的文档位置与加载顺序逐字不变**。
+       ③ 无。DOM、内联 `<style type="text/tailwindcss">`、两个 CDN、id/class/data、
+          动态 DOM 正文与数值、尺寸/字重/字号、海洋 #f6e5c7、题签、单 QX/QXMAP 状态链、
+          32 国 owner、六地图层、五主浪零 aux 两 B2、朱砂陆界海岸无红线、无全幅暗罩
+          —— 一律未改。
+     **这是预备包，不是部署许可**；正式 pages/game-shell.html 未动。 -->
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="xuan-light" class="light" data-v6="on" data-ui-system="unified">
+<head>
+<!-- 正式接入预备包（UI_FORMAL_INTEGRATION_STAGING_PREVIEW_20261005）：
+     本文件删除了原预览专用的 <base href="file:///…/pages/">。删除后 `../assets/…` 仍相对
+     本页面所在目录解析 ⇒ 既有 13 个生产 JS、qx-ui.css 与 #mapBg 的解析结果与原预览**逐字相同**，
+     只是不再依赖本机绝对地址与旧 preview 目录。 -->
+<!-- ===== 模块化拆分（UI_MAP_MODULAR_SELFCHECK_PREVIEW_20261004） =====
+     本文件 = preview/ui-map-nav-parity-20261004/index.html 的**职责拆分版**：
+     4 个内联 <style> → styles/ 下 9 个经典 CSS；内联主 <script> →
+     scripts/ 下 14 个经典 JS。**HTML 结构、id、固定字、DOM 动态正文、
+     规则 API、地图层序、素材参数一律未改**；base 仍指向 pages/，故新 href/src 一律
+     用绝对 file:/// 指向本目录（与本页既有 v6 / qx- 引用同一约定）。
+     加载序 = 原内联脚本的原行序；启动握手集中在末尾 scripts/14-bootstrap.js。
+     每模块职责 / 全局读写 / 行号来源见 DEPENDENCIES.md 与 MANIFEST.json。
+     海洋 #f6e5c7、题签、单 QX/QXMAP 状态链、32 国 owner、六地图层、五主浪/零 aux/
+     两 B2 山水、朱砂陆界、海岸无红线、无全幅暗罩均未动。仍是**预览**，非生产。 -->
+<!-- ===== 导航对齐（UI_MAP_NAV_PARITY_PREVIEW_20261004） =====
+     本文件 = 暖黄组合页 preview/ui-map-ochre-bold-20261003/index.html
+     逐字节复制 + 本说明块 + 6 处逐字最小编辑（见 qa/patch-manifest.json；
+     全部 patch 反向撤回后与源逐字节相同，sha256 已实测核对）。
+     补的是**正式页早已交付、本组合一直没搬进来**的导航接线，逐字取自
+     qunxiong-main-ui.design/pages/game-shell.html（92,890 B / ebafb796…28718e2）：
+       1 <svg id="map"> 的 tabindex=0 / role=img / 实际 aria-label（不加样式）
+       2 DRAG_TOL=5 / dragMoved / suppressClick（视口仍只有既有的 zm/zx/zy）
+       3 window.__qxNavDiag + window.__qxNav 适配器（readState/viewportPx/
+         setScale/pan/reset/commit），插在 toMap 之后、regionAt 之前
+       4 svg click 开头的一次性 suppressClick 抑制（选国与 owner 逻辑未动）
+       5 mousedown/mousemove/mouseup 三 handler 的阈值与重置表达式（逐字取正式）
+       6 </script> 之后、qx-ui.js 之前，按正式加载序加唯一一条 qx-navkeys.js
+     方向键按可见范围 10% 平移用 frame（CSS px），不新建第二套视口状态；
+     键鼠共用同一条 clamp + applyZoom 路径；焦点环保留浏览器原生 outline。
+     ⚠ 下方注释块里「未搬入：键盘导航接线 …」是**上一轮的历史说明**，
+     指当时的组合页；本文件**已包含**该接线，不是在说本文件缺导航。
+     海洋/字重/按钮/字体/玩法/存档/郡县一概未动；本文件仍是**预览**，非生产。 -->
+<!-- ===== 组合入口（UI_MAP_COMBINE_AND_ISOLATED_TEXT_LAB_20261002） =====
+     本文件 = 主界面预览 v6 源页逐字节复制 + 3 处最小编辑；源：
+     preview/main-ui-aesthetic-20260930/v6-bronze-cinnabar/index.html
+     sha256 c238960d51f6a81c62f02fda59fc3f3e139673863783e72c4d4ea4e6948c5400
+     base 值**原样保留**（指向 pages/）⇒ 全部 ../assets/* 依赖解析与源页完全一致。
+     只从地图候选借：wash-v2 / wash-b2 landonly / terrain-decor data+layer /
+     sea_waves_asset / composition-adapter 六个层脚本的副本（在 ./layers/），
+     以及 buildHighlight 删除全幅暗罩后的版本。
+     未搬入：键盘导航接线（qx-navkeys.js / __qxNav / DRAG_TOL / suppressClick /
+     <svg> 的 tabindex·role·aria-label）—— 属另一议题，见 REPORT「刻意排除」。
+     核心 QX/QXMAP 与游戏状态只装配一次：6 模块 + qx-core 门面各一条，无第二份。 --><!-- ===== 深黄海洋 + 字重加一档变体（UI_OCHRE_BOLD_HUMAN_RETRY2_20261003） =====
+     本文件 = 已核组合页 preview/ui-map-combined-20261002/index.html 逐字节复制
+     + 恰好 5 处编辑（见 qa/build-variant.json；反向撤回后与源逐字节相同）：
+       E1 本注释块 · E2 追加 <link qx-bold-weights.css> · E3 <image id="qxOcean">
+       · E4 追加 <script qx-ocean-ochre.js> · E5 --map-sea-fill 深黄
+     base 值**原样保留**（指向 pages/）⇒ 全部 ../assets/* 依赖解析与组合页完全一致。
+     六条地图层 <script src> 一字未改，仍原样指向 ui-map-combined-20261002/layers/
+     的只读副本（五主浪 / 零 aux / 山 2 / B2 参数因此**逐字节未变**）；
+     32 国 owner、朱砂陆地国界、海岸线、无全幅暗罩高亮同样未动。
+     单 QX / QXMAP 状态仍只装配一次，无 iframe 第二份状态。
+     键盘导航接线仍未搬入（属另一议题，见组合页 REPORT「刻意排除」）。 -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>群雄 · 游戏主框架</title>
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/theme-vars.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--qx-background);
+    --color-foreground: var(--qx-foreground);
+    --color-card: var(--qx-card);
+    --color-card-foreground: var(--qx-card-foreground);
+    --color-popover: var(--qx-popover);
+    --color-popover-foreground: var(--qx-popover-foreground);
+    --color-primary: var(--qx-primary);
+    --color-primary-foreground: var(--qx-primary-foreground);
+    --color-muted: var(--qx-muted);
+    --color-muted-foreground: var(--qx-muted-foreground);
+    --color-border: var(--qx-border);
+    --color-input: var(--qx-input);
+    --color-ring: var(--qx-ring);
+    --radius-sm: var(--qx-radius-sm);
+    --radius-md: var(--qx-radius-md);
+    --radius-lg: var(--qx-radius-lg);
+  }
+  @layer base {
+    body { background: var(--qx-background); color: var(--qx-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/semantic-token-fallback.css">
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/shell-utilities.css">
+    <link rel="stylesheet" href="../assets/qx-ui.css">
+<!-- V3 分级结构层（先于 V6 加载：V6 要能覆盖它的 !important 规则） -->
+<link rel="stylesheet" href="../assets/ui-visual-20261005/styles/preview-v3.css">
+<!-- V6「古铜包边 · 朱砂漆面 · 暖纸墨字」覆盖层（仅本预览目录，不改生产） -->
+<link rel="stylesheet" href="../assets/ui-visual-20261005/styles/v6-tokens.css">
+<!-- Retired button presentation: v6-plaque.css; unified in ui-unified.css. -->
+<!-- Retired button presentation: v6-frame.css; unified in ui-unified.css. -->
+<!-- Retired button presentation: v6-btnsrc.css; unified in ui-unified.css. -->
+<link rel="stylesheet" href="../assets/ui-visual-20261005/styles/v6-materials.css">
+<link rel="stylesheet" href="../assets/ui-visual-20261005/styles/v6-panels.css">
+<link rel="stylesheet" href="../assets/ui-visual-20261005/styles/v6-narrow.css">
+<!-- 完整按钮位图样例（仅两个 selector，必须最后加载才能压过大 CSS 的旧框/切片） -->
+<!-- Retired button presentation: v6-buttons-complete.css; unified in ui-unified.css. -->
+<!-- 素宣墨印暖纸墨字 · 全量带文字成品图（71 label × 5 态 = 355 张；materials/paper-cinnabar-full-20261001） -->
+<!-- Retired button presentation: v6-paper-cinnabar.css; unified in ui-unified.css. -->
+<!-- 朝议成品方框（局部模块 · 必须最后加载：它要压过 v6-btnsrc/v6-plaque/v6-paper-cinnabar 对 .qx-opt 的旧层） -->
+<!-- Retired button presentation: v6-delib-bind.css; unified in ui-unified.css. -->
+<!-- 任务B：字重原值+100。排在全部 v6/qx-ui 样式之后，否则同特异性下会输给他们。
+     本页保留 base=pages/，故相对 URL 会解析到生产 pages/ —— 与六条地图层脚本同理，
+     这里也用绝对 file:/// 指向本目录副本；**未在生产 pages/ 或 assets/ 写入任何字节**。 -->
+<link rel="stylesheet" href="../assets/ui-visual-20261005/styles/qx-bold-weights.css">
+<!-- V4 预览覆盖层（仅本预览目录；正式页面无这些行）：V1 材质 → V3 层级 → V4 画幅 -->
+</head>
+<body>
+
+<div id="app" data-viewport-mode="app-shell">
+
+  <!-- ═══ 顶栏（纯数据） ═══ -->
+  <header class="topbar" role="banner">
+    <h1 class="brand" id="brand" title="群雄争霸">群雄争霸</h1>
+    <div class="era" id="era">
+      <span class="season" id="era-dyn">战国 · 秦</span>
+      <span>·</span>
+      <span id="era-year">孝公元年</span>
+      <span class="season" id="era-season">春</span>
+    </div>
+
+    <div class="res" id="res" aria-label="资源栏">
+      <div class="res-item" data-res="silver" title="银两 · 府库岁入与用度（演示数值）">
+        <span class="ico">银</span>
+        <b id="res-silver">480</b><span class="unit">万两</span>
+      </div>
+      <div class="res-item" data-res="grain" title="粮仓 · 每季入库与军粮官廪（演示数值）">
+        <span class="ico">石</span>
+        <b id="res-grain">400</b><span class="unit">万石</span>
+      </div>
+      <div class="res-item" data-res="troops" title="兵力 · 常备军（万）">
+        <span class="ico">兵</span>
+        <b id="res-troops">24</b><span class="unit">万</span>
+      </div>
+      <div class="res-item" data-res="prestige" title="名望 · 0—100，只随有理由事件变动">
+        <span class="ico">望</span>
+        <b id="res-prestige">60</b>
+      </div>
+      <span class="res-sep" aria-hidden="true"></span>
+      <div class="res-item is-chip" data-res="ap" title="行动力 · 每季 3 点，耗尽不结束游戏">
+        <span class="ico">令</span>
+        <b id="res-ap">3</b><span class="unit" id="res-apmax">/3</span>
+      </div>
+      <div class="res-item is-aux" data-res="pop" title="人口 · 演示分郡之和（万），地图不绘制郡界">
+        <span class="ico">民</span>
+        <b id="res-pop">480</b><span class="unit">万</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ 左：明细栏（窄/宽两态） ═══ -->
+  <aside class="left is-collapsed" aria-label="疆域明细" id="leftPanel">
+<!-- 窄态：选中后显示疆域关键信息（约 80px） -->
+<div class="left-mini" id="leftMini">
+<div class="mini-empty" id="miniEmpty">
+<div class="dot"></div>
+<div class="hint">点击地图<br>看疆域</div>
+</div>
+<div class="mini-info" id="miniInfo">
+<div class="mname" id="miniName">未选</div>
+<div class="mrule" id="miniRule">—</div>
+<div class="msep"></div>
+<div class="mstat"><span class="mk">民</span><span class="mv" id="miniMorale">—</span></div>
+<div class="mstat"><span class="mk">乱</span><span class="mv" id="miniUnrest">—</span></div>
+<div class="mstat"><span class="mk">兵</span><span class="mv" id="miniMen">—</span></div>
+<div class="mocc" id="miniOcc">无</div>
+</div>
+</div>
+
+    <!-- 宽态：展开的完整明细 -->
+    <div class="left-body">
+      <div class="left-head">
+        <span class="prov" id="headName">群雄</span>
+        <button class="close" id="leftClose" title="收起 (Esc)">×</button>
+      </div>
+    <div class="left-scroll overflow-y-auto" id="leftScroll" data-scroll-region="primary">
+      <div class="prov-head">
+        <div>
+          <div class="prov-name" id="pName">秦</div>
+          <div class="prov-sub" id="pSub">所属政权 · 战国 · 秦（玩家）</div>
+        </div>
+      </div>
+
+      <!-- 本省军政 -->
+      <div class="sec">本省军政<span class="sec-line"></span></div>
+      <button type="button" class="act-primary" data-op="recruit" id="opRecruit">征 兵</button>
+      <div class="act-grid">
+        <button type="button" class="act-btn" data-op="move">移防</button>
+        <button type="button" class="act-btn" data-op="relief">赈灾</button>
+        <button type="button" class="act-btn" data-op="rebel">平叛</button>
+        <button type="button" class="act-btn alt" data-op="general">换将</button>
+      </div>
+      <p class="act-hint">首版演示：本组为旧占位按钮（已停用，不再改写数值）——真实行动见底栏「国政 / 军备 / 邦交」面板。</p>
+
+      <div class="note">地方民气/城防为静态风闻背景；真实规则资源（银两/粮仓/兵力/名望）见顶栏，行动一律经「国政」面板执行并经四资源校验。</div>
+
+      <!-- 区域描述 -->
+      <div class="sec">区域描述<span class="sec-line"></span></div>
+      <p class="blurb" id="pBlurb">据崤函之固、拥雍州之地，东向以争天下。点选地图任一国查看形势与情报。</p>
+
+      <!-- 基本信息 -->
+      <div class="sec">基本信息<span class="sec-line"></span></div>
+      <div class="kv"><span class="k">人口</span><span class="v" id="pPop">480万</span></div>
+      <div class="kv" style="flex-direction:column;align-items:stretch;gap:2px">
+        <div style="display:flex;justify-content:space-between">
+          <span class="k">民气（风闻）</span>
+          <span class="v" id="pMorale">58 · 静态背景</span>
+        </div>
+        <div class="meter mid" id="pMoraleBar"><i style="width:58%"></i></div>
+      </div>
+      <div class="kv"><span class="k">治安（风闻）</span><span class="v" id="pUnrest">40</span></div>
+      <div class="kv"><span class="k">城防等级</span><span class="v" id="pFort">6</span></div>
+      <div class="kv"><span class="k">当前灾害</span><span class="v dim" id="pDisaster">无</span></div>
+      <div class="kv"><span class="k">税粮</span><span class="v" id="pTax">—</span></div>
+      <div class="kv"><span class="k">军势</span><span class="v dim" id="pGarrison" style="font-size:12px">—</span></div>
+      <div class="kv"><span class="k">总兵</span><span class="v dim" id="pGeneral">— 首版未设武将</span></div>
+
+      <!-- 情报（接入 qx-core 情报层级） -->
+      <div class="sec">情报<span class="sec-line"></span></div>
+      <div class="kv"><span class="k">情报层级</span><span class="v" id="pIntelLvl">—</span></div>
+      <div class="kv"><span class="k">兵员</span><span class="v" id="pIntelTroops">—</span></div>
+      <div class="kv"><span class="k">动向 / 国力</span><span class="v" id="pIntelAct">—</span></div>
+      <div class="note" id="pIntelNote">点选地图上的国家查看情报；他国只显示估计值。</div>
+
+      <!-- 驻军 -->
+      <div class="sec">军势<span class="sec-line"></span></div>
+      <div class="force-list" id="pForces">
+        <div class="force"><span class="fn">登莱水师</span><span class="fv">2.0 万</span></div>
+        <div class="force"><span class="fn">山东卫所军</span><span class="fv">3.0 万</span></div>
+        <div class="force"><span class="fn">机动力量</span><span class="fv">0.5 万</span></div>
+      </div>
+    </div><!-- .left-scroll -->
+
+    <!-- 占领切换（原 #detail 内容移入）：首版演示无占领机制，按钮停用并说明 -->
+    <div class="left-occupy" id="pOccupy">
+      <button type="button" class="occ-btn" id="pOccBtn" disabled
+        title="首版演示无占领机制（旧「演示占领」已停用）；国家仍可点选查看情报层级。">占 领</button>
+      <span class="occ-state" id="pOccState">首版无占领机制</span>
+    </div>
+
+    <div class="left-foot">
+      <div class="foot-row">
+        <button type="button" class="foot-btn primary" data-op="edict">下旨</button>
+        <button type="button" class="foot-btn" data-op="inspect">巡视</button>
+        <button type="button" class="foot-btn" data-op="more">···</button>
+      </div>
+    </div>
+    </div><!-- .left-body -->
+
+    <!-- 窄态展开按钮 -->
+    <div class="left-collapsed-btn">
+      <button type="button" id="leftExpand">详 情 ▸</button>
+    </div>
+  </aside>
+
+  <!-- ═══ 中：地图 ═══ -->
+  <main class="map-pane" id="mapPane" aria-label="天下舆图">
+    <div class="map-frame">
+      <div id="qxMapError" class="qx-map-error" role="alert" hidden></div>
+      <div class="map-zoom" id="mapZoom">
+      <svg id="map" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" tabindex="0" role="img" aria-label="天下舆图。可拖动平移；方向键按当前可见宽高 10% 平移；加号减号缩放；Home 回到咸阳（减号可缩回全图）；点击选中该国。">
+        <g id="qxCamera">
+        <image id="mapBg" x="0" y="0" width="1536" height="1024" href="../assets/无错.png"/>
+        <!-- 任务A：深黄海洋像素层。**静态**插在 #mapBg 之后 ⇒ 一定在 landwash(B2)
+             / 海浪组 / 山水组 / 国界 / 归属色 / 高亮之下（实测层序见 qa/ocean-proof.json）。
+             href 由 qx-ocean-ochre.js 在真实 maskData 就绪后写入；未就绪时无 href = 完全不可见。
+             1536x1024、pointer-events:none、opacity:1。 -->
+        <image id="qxOcean" x="0" y="0" width="1536" height="1024" opacity="1" pointer-events="none"/>
+        <g id="borderLayer" fill="none" pointer-events="none"></g>
+        <image id="dominionTint" x="0" y="0" width="1536" height="1024" opacity="0.82"/>
+        <image id="hitHighlight" x="0" y="0" width="1536" height="1024" opacity="1"/>
+        </g>
+      </svg>
+      </div>
+
+      <div id="tip" role="tooltip"></div>
+
+      <div id="detail" aria-hidden="true">
+        <div class="card">
+          <div class="close" id="dClose" title="关闭">×</div>
+          <h3 id="dName">—</h3>
+          <div class="sub" id="dSub"></div>
+          <div class="acts">
+            <button type="button" id="dDom">占领：无</button>
+            <button type="button" id="dSync">同步左栏</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ 右：三消息框 ═══ -->
+  <aside class="right" aria-label="消息总览">
+    <div class="msg-box" id="msgCourt" data-channel="court">
+      <div class="msg-head">朝廷动向<span class="cnt" id="cntCourt">0</span></div>
+      <div class="msg-body" id="bodyCourt"></div>
+    </div>
+    <div class="msg-box" id="msgBorder" data-channel="border">
+      <div class="msg-head">边报军情<span class="cnt" id="cntBorder">0</span></div>
+      <div class="msg-body" id="bodyBorder"></div>
+    </div>
+    <div class="msg-box" id="msgPalace" data-channel="palace">
+      <div class="msg-head">宫廷风闻<span class="cnt" id="cntPalace">0</span></div>
+      <div class="msg-body" id="bodyPalace"></div>
+    </div>
+  </aside>
+  <!-- ═══ 底部导航横条 ═══ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="主导航">
+    <div id="navItems"></div>
+    <div class="nav-tools">
+      <button type="button" class="nav-tool is-narrow-only" id="btn-msgs" title="消息总览（窄屏右栏已收起）">✉ 消息</button>
+      <button type="button" class="nav-tool" id="btn-save" title="手动存档（localStorage）">⛂ 存档</button>
+      <button type="button" class="nav-tool" id="btn-load" title="读取手动存档">⛃ 读档</button>
+      <button type="button" class="nav-tool" id="btn-orient" title="横竖切换">屏·竖</button>
+      <button type="button" class="nav-tool on" id="btn-audio" title="音乐开关">乐·开</button>
+      <button type="button" class="nav-tool" id="btn-help" title="图例">❖ 图例</button>
+      <button type="button" class="nav-tool" id="btn-theme" title="配色主题">◑ 主题</button>
+    </div>
+  </nav>
+</div>
+
+<!-- 模态 -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-card">
+    <h2 id="mTitle">大朝会</h2>
+    <div class="msub" id="mSub">战国 · 秦</div>
+    <div class="modal-body" id="mBody">
+      <div class="placeholder">面板加载中…<br>（qx-ui.js 就绪后由底栏导航打开）</div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" id="mClose">收 起</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script src="../assets/map-mask.js"></script>
+<script src="../assets/map-borders.js"></script>
+<!-- 六依赖：与正式 pages/game-shell.html L423–L428 **同顺序**、同样在 qx-core 之前。
+     缺这六个时 qx-core 只是一层门面，QX 不会被注册 → 后续全部 undefined。
+     顺序是经典 file:// 依赖序（params → util → territory → events → save → settle → core），
+     不要重排，也不要用 typeof 守卫去掩盖缺失。 -->
+<script src="../assets/qx-params.js"></script>
+<script src="../assets/qx-util.js"></script>
+<script src="../assets/qx-territory.js"></script>
+<script src="../assets/qx-events.js"></script>
+<script src="../assets/qx-save.js"></script>
+<script src="../assets/qx-settle.js"></script>
+<script src="../assets/qx-core.js"></script>
+<script src="../assets/qx-map-data.js"></script>
+<script src="../assets/qx-map-vector-data.js"></script>
+<script src="../assets/qx-map-vector.js"></script>
+<script src="../assets/qx-map.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/01-shell-core.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/02-nations-metadata.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/03-navbar-config-init.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/04-messages.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/05-mask-index.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/06-tint-highlight.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/07-viewport-nav-adapter.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/08-region-owner-labels.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/09-left-panel.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/10-tip-detail-map-input.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/11-panels-log-ops.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/12-nav-tools-resource-fx.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/13-theme.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/14-bootstrap.js"></script>
+
+<!-- 纯键盘导航模块：不绑 wheel、不绑指针拖动、不持视口状态 -->
+<script src="../assets/qx-navkeys.js"></script>
+
+<script src="../assets/qx-ui.js"></script>
+<!-- V4 展示层脚本（仅本预览目录；只重排展示层，不改玩法/事件/存档/地图） -->
+<!-- 职责分离：消息分级同步放在独立模块 tier-sync.js（修观察器死循环 + 陈旧节点） -->
+<script src="../assets/ui-visual-20261005/scripts/v5/tier-sync.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/v5/msg-entry.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/v6/preview-v6.js"></script>
+<!-- Retired button decorator: v6-plaque.js; real DOM labels stay visible. -->
+<!-- 朝议成品绑定（局部模块 · 在 v6-plaque.js 之后：它已把子节点包进 .plaque-face） -->
+<!-- Retired button decorator: v6-delib-bind.js; real DOM labels stay visible. -->
+
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/shell-global-theme-layout.css">
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/shell-topbar-navbar.css">
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/shell-right-messages.css">
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/shell-left-panel.css">
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/shell-map-tip-modal.css">
+    <link rel="stylesheet" href="../assets/ui-visual-20261005/styles/shell-motion-responsive.css">
+<link rel="stylesheet" href="../assets/ui-unified.css">
+<script src="../assets/ui-unified-controls.js"></script>
+<!-- 地图层（源：preview/sea-parchment-20260930/composition-candidate-20261001/map/index.html L2131-L2136 的 6 条 ../layers/*.js；此处改为绝对 file:/// 指向本目录副本，因为本组合页保留 base=pages/，相对 ../layers 会解析到 qunxiong-main-ui.design/layers（不存在）。层序与参数一律沿用来源，未调任何素材参数。 -->
+<script src="../assets/ui-visual-20261005/scripts/layers/wash-v2.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/layers/wash-b2-overlay.landonly.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/layers/terrain-decor.data.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/layers/terrain-decor-layer.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/layers/sea_waves_asset.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/layers/composition-adapter.js"></script>
+<!-- 任务A：深黄海洋层模块。放在页面主脚本之后 ⇒ 顶层 let maskData / function idAt
+     已完成初始化声明；模块自身还有 idAt + rid1..32 双守卫，mask 未就绪即拒绝铺色。
+     同 E2，base=pages/ ⇒ 用绝对 file:/// 指向本目录副本。 -->
+<script src="../assets/ui-visual-20261005/scripts/ocean/qx-ocean-ochre.js"></script>
+<script src="../assets/ui-visual-20261005/scripts/shell/15-startup-ready.js"></script>
+</body>
+</html>

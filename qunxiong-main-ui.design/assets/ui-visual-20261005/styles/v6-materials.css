@@ -1,0 +1,112 @@
+/* ══════════════════════════════════════════════════════════════════════
+   v6-materials.css — 接入 Codex 供图（真实像素，加工后）
+   ─────────────────────────────────────────────────────────────────────
+   已接入（v6-process.mjs 实测加工，报告见 assets/_process-report.json）：
+     · v6-frame-plaque.png  888×316  供图 1774×887 缩半，九宫格
+                              slice 95 / 67 / 95 / 67（上下取弧、左右取直边）
+     · v6-face-cinnabar.png 1024×1024 **镜像 2x2**（源图 2x2 接缝实测
+                              竖 3.51 / 横 3.37，判据 ≤3 → **不通过**，
+                              故改用镜像平铺，数学上四边无缝，并如实标注）
+     · v6-face-bronze.png   1024×1024 镜像 2x2 铜锈
+
+   分工不变：**轮廓与体积 = CSS（border-image + 多层渐变）**，
+   **表面材质 = 供图像素**（用 background-blend-mode 叠在体积层之上）。
+   任一文件缺失时自动退回纯 CSS 体积层，不会变成方框。
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. 牌框：真实供图走 border-image，厚度由 border-image-width 控 ──
+   - 把 slice 设成供图自身的结构（上下 95 取云头弧、左右 67 取直边）
+   - 用 border-image-width 把"20px 源边"放大成 7–9px 的可读厚度
+   - 左右重复用 round（不拉伸），中段永远是可延展的
+   - border-box 内再加 CSS profile 作为**内层**厚度，缺图时也有体积 */
+.plaque {
+  /* border-image 要画出边框，必须有**非 none 的 border-style 与实际宽度**。
+     第一轮写了 `border: 0`，结果整块牌根本不渲染（computed borderImageSource 为空、
+     截图里就是一堆平框）——这是本轮最大的一个坑，记在这里以免再犯。 */
+  border-style: solid !important;
+  border-color: transparent !important;
+
+  border-image-slice: 95 67 95 67 fill !important;
+  border-image-width: 8px 22px 8px 22px !important;
+  border-image-outset: 0 !important;
+  border-image-repeat: round round !important;
+  background: transparent !important;
+  padding: calc(8px + var(--plaque-pad)) calc(22px + var(--plaque-pad)) !important;
+}
+.plaque.sm { border-image-width: 6px 18px 6px 18px !important; padding: calc(6px + var(--plaque-pad)) calc(18px + var(--plaque-pad)) !important; }
+.plaque.xs { border-image-slice: 95 45 95 45 fill !important; border-image-width: 4px 11px 4px 11px !important; padding: calc(4px + 5px) calc(11px + 5px) !important; }
+
+/* 缺图时（素材还没到 / 路径错）的兜底：纯 CSS 三层 profile */
+html[data-v6-nomat="1"] .plaque,
+.plaque.nomat {
+  border: 1px solid var(--bz-dark) !important;
+  background-image:
+    linear-gradient(var(--seal-line), var(--seal-line)),
+    linear-gradient(145deg, var(--bz-shadow), #120b05),
+    linear-gradient(145deg, var(--bz-mid) 0%, var(--bz-deep) 42%, var(--bz-dark) 100%),
+    linear-gradient(150deg, var(--bz-pale) 0%, var(--bz-lit) 26%, var(--bz-mid) 55%, var(--bz-deep) 100%) !important;
+}
+
+/* ── 2. 漆面：朱砂漆纹理叠在 CSS 漆面之上（不覆盖体积，只加材质）──── */
+.plaque-face.lacquer {
+  background-color: var(--seal) !important;
+  background-image:
+    url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/v6-face-cinnabar.png"),
+    linear-gradient(180deg, var(--seal-lit) 0%, var(--seal) 26%, var(--seal) 62%, var(--seal-deep) 100%) !important;
+  background-size: 210px 210px, 100% 100% !important;   /* 纹理按实际按钮尺寸克制缩放 */
+  background-blend-mode: soft-light, normal !important;
+  background-repeat: repeat, no-repeat !important;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 200, .40), inset 0 -3px 6px rgba(0, 0, 0, .34) !important;
+  color: var(--ink-inv) !important;
+}
+
+/* ── 2b. （已删除）旧的一组 qx-opt 复原规则 ──────────────────────────
+   这里原本有 `.qx-opt{display:block!important}` 和三条 `.qx-opt > .plaque-face{...}`。
+   两者都是**有害的**：
+     ① `display:block!important` 位于本文件，而本文件**晚于** v6-frame.css 加载，
+        于是它把 v6-frame 里写好的三列 grid **整个清掉** —— 这就是朝议选项
+        「文字右挤、左侧孤点」的真凶（不是包装打断，是这条自己）。
+     ② `.qx-opt > .plaque-face` 永远选不中：实测 `.qx-opt` 的
+        outerHTML 是 `button > (b + span)`，**根本没有 .plaque-face 包装**。
+   故删除；真正的两列 flex 布局统一放在**最后加载**的 v6-frame.css。 */
+
+
+.plaque-face.bronze {
+  background-color: var(--bz-field) !important;
+  background-image:
+    url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/v6-face-bronze.png"),
+    linear-gradient(160deg, var(--bz-mid), var(--bz-field) 45%, var(--bz-deep)) !important;
+  background-size: 190px 190px, 100% 100% !important;
+  background-blend-mode: soft-light, normal !important;
+  background-repeat: repeat, no-repeat !important;
+  box-shadow: inset 0 1px 0 rgba(201, 164, 92, .38), inset 0 -3px 6px rgba(0, 0, 0, .30) !important;
+  color: #e8dcc2 !important;
+}
+
+/* 纸面：低噪纹代码生成，**不加任何供图纹理**（正文区必须干净） */
+.plaque-face.paper {
+  background-color: var(--paper-2) !important;
+  background-image:
+    repeating-linear-gradient(94deg, rgba(120, 96, 56, .022) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 30% 12%, rgba(255, 255, 255, .5), transparent 60%),
+    linear-gradient(180deg, var(--paper-2), var(--paper)) !important;
+  background-size: 100% 100% !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -2px 4px rgba(90, 70, 40, .12) !important;
+  color: var(--ink) !important;
+}
+
+/* ── 4. 面板 / 弹窗的纸质暗角（若 A5 到位则叠加；未到位则只有 CSS 内投影） */
+#modal .modal-card {
+  background-image:
+    radial-gradient(120% 100% at 50% 50%, transparent 62%, rgba(120, 96, 56, .07) 100%) !important;
+  background-color: var(--paper) !important;
+}
+
+/* ── 5. 地图裱边的铜框（真实材质用在小面积，取 v6-face-bronze 低透明叠加） */
+.map-frame {
+  background-image: linear-gradient(var(--map-sea-fill), var(--map-sea-fill)), url("../bitmaps/main-ui-aesthetic-20260930/v6-bronze-cinnabar/assets/v6-face-bronze.png") !important;
+  background-size: 100% 100%, 300px 300px !important;
+  background-blend-mode: normal, overlay !important;
+  background-repeat: no-repeat, repeat !important;
+  background-blend-mode: multiply, normal !important;
+}

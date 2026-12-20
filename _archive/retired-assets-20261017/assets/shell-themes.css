@@ -1,0 +1,446 @@
+/* ═══════════════════════════════════════════
+   群雄 · game-shell 配色方案
+   用法：html/body[data-theme="xxx"] 覆盖 CSS 变量
+   选型页：theme-picker.html
+   ═══════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────
+   A. 玄墨（备选 · 深墨中性 · 水墨克制）
+   深墨中性 + 朱砂印 ≤10% · 冷峻
+   ─────────────────────────────────────────── */
+html[data-theme="xuan"],
+body[data-theme="xuan"]{
+  color-scheme:dark;
+  --bg:#0e1012;
+  --bar:#161a1e;
+  --bar2:#12161a;
+  --panel:#12161a;
+  --panel2:#1a2026;
+  --top-a:#1a2026;--top-b:#12161a;
+  --util-a:#161a1e;--util-b:#12161a;--util-line:#2a323a;
+  --side-a:#12161a;--side-b:#0e1216;--side-rgb:18,22,26;
+  --foot-a:#14181c;--foot-b:#101418;
+  --line:#3a4550;
+  --line2:#5a6a78;
+  --gold:#c4b49a;
+  --gold-hi:#e8dcc8;
+  --title:#f0e8d8;
+  --ink:#d8d0c4;
+  --ink-dim:#a09888;
+  --ink-faint:#6a6458;
+  --note:#8a8270;
+  --red:#c23a28;
+  --red-hi:#e04a34;
+  --btn:#1e262e;
+  --btn-a:#2a343e;--btn-b:#1e262e;--btn-border:#5a6a78;
+  --on-a:#c23a28;--on-b:#a02818;--on-border:#e07060;--on-text:#fff0e8;
+  --emph-a:#4a5560;--emph-b:#3a444e;--emph-border:#8a9aaa;--emph-text:#f0f4f8;
+  --prim-a:#3a4a58;--prim-b:#2a3a48;--prim-border:#7a90a8;--prim-text:#e8f0f8;
+  --danger-a:#c23a28;--danger-b:#a02818;--danger-border:#e07060;--danger-text:#ffe8e0;
+  --expand-a:#d8d0c0;--expand-b:#b0a890;--expand-border:#f0e8d8;--expand-fg:#1a1814;
+  --util-on-bg:rgba(194,58,40,.4);--util-on-border:#e04a34;
+  --map-sea:#0c1a22;
+  --frame-1:#2a343c;--frame-2:#141a20;--frame-in:rgba(180,200,220,.2);
+  --vign-a:rgba(10,14,18,.18);--vign-b:rgba(6,8,12,.45);--vign-box:rgba(12,16,20,.55);
+  --scroll-thumb:#3a4550;--scroll-track:#12161a;
+  --tip-a:rgba(22,28,34,.97);--tip-b:rgba(16,20,26,.97);--tip-border:#5a6a78;
+  --tip-ink:#e0d8cc;--tip-h:#f0e8d8;--tip-tag:#c4b49a;--tip-row:#d0c8bc;--tip-hi:#f0e8d8;--tip-bl:#a09888;
+  --detail-a:rgba(24,30,36,.97);--detail-b:rgba(16,20,26,.97);--detail-border:#6a7a88;
+  --detail-ring:#0e1216;--detail-ink:#e0d8cc;--detail-sub:#c4b49a;
+  --modal-a:#1a2026;--modal-b:#12161a;--modal-ring1:#0a0e12;--modal-ring2:#3a4550;
+  --modal-mask:rgba(4,6,8,.75);--modal-inner:rgba(180,200,220,.18);
+  --toast-bg:rgba(22,28,34,.95);
+  --body-fg:#d8d0c4;
+  --res-hover:rgba(220,230,240,.08);
+  --sec-blink:rgba(194,58,40,.55);
+  --rtitle-blink:rgba(194,58,40,.55);
+  --meter-track:rgba(0,0,0,.45);
+  --meter-border:rgba(90,106,120,.5);
+  --meter-a:#6a7a88;--meter-b:#a8b8c8;
+  --force-bg:rgba(0,0,0,.3);--force-border:rgba(90,106,120,.35);
+  --kv-dash:rgba(90,106,120,.4);
+  --fac-track:rgba(0,0,0,.4);--fac-border:rgba(90,106,120,.4);
+  --fac-a:#4a5a68;--fac-b:#c4b49a;
+  --log-edge:rgba(140,150,160,.45);--log-tag:rgba(224,74,52,.5);
+  --note-bg:rgba(12,16,20,.5);
+  --safe:rgba(200,210,220,.55);
+  --ph-border:rgba(140,150,160,.4);
+  --detail-act-hover-border:#e07060;
+  --map-pane-bg:#0c1a22;
+  --scroll-thumb-r:#3a4550;--scroll-track-r:#12161a;
+  --note:#8a8270;
+}
+
+/* ───────────────────────────────────────────
+   B. 鎏金（日月将沉式 · 深褐鎏金 · 密信息）
+   原 game-shell 色板（:root 内联，data-theme="jin" 时生效）
+   ─────────────────────────────────────────── */
+/* 变量在 game-shell.html :root；此处仅别名注册 + color-scheme */
+html[data-theme="jin"]{color-scheme:dark}
+
+/* ───────────────────────────────────────────
+   C. 石青（界画青绿 · 冷青矿物色）
+   石青/石绿点金 · 清朗
+   ─────────────────────────────────────────── */
+html[data-theme="qing"],
+body[data-theme="qing"]{
+  color-scheme:dark;
+  --bg:#0a1418;
+  --bar:#0f1e24;
+  --bar2:#0a181e;
+  --panel:#0c1a20;
+  --panel2:#12262e;
+  --top-a:#143038;--top-b:#0c2228;
+  --util-a:#0f1e24;--util-b:#0a181e;--util-line:#1e3a44;
+  --side-a:#0c1a20;--side-b:#081418;--side-rgb:12,26,32;
+  --foot-a:#0e1c22;--foot-b:#0a161c;
+  --line:#2a5a68;
+  --line2:#3a7a8c;
+  --gold:#7ec8b0;
+  --gold-hi:#b8f0dc;
+  --title:#e8f8f0;
+  --ink:#c8e8e0;
+  --ink-dim:#7ab0a4;
+  --ink-faint:#4a7a70;
+  --note:#5a9088;
+  --red:#c45a40;
+  --red-hi:#e87050;
+  --btn:#142830;
+  --btn-a:#1e3a44;--btn-b:#142830;--btn-border:#3a7a8c;
+  --on-a:#c45a40;--on-b:#a04028;--on-border:#e89070;--on-text:#fff0e8;
+  --emph-a:#2a6a70;--emph-b:#1a5058;--emph-border:#7ec8b0;--emph-text:#e8fff8;
+  --prim-a:#1a5a68;--prim-b:#124450;--prim-border:#5ab0c0;--prim-text:#e0f8fc;
+  --danger-a:#c45a40;--danger-b:#a04028;--danger-border:#e89070;--danger-text:#ffe8e0;
+  --expand-a:#7ec8b0;--expand-b:#4a9a84;--expand-border:#b8f0dc;--expand-fg:#0a1814;
+  --util-on-bg:rgba(196,90,64,.4);--util-on-border:#e87050;
+  --map-sea:#061820;
+  --frame-1:#1a4a54;--frame-2:#0a2028;--frame-in:rgba(126,200,176,.25);
+  --vign-a:rgba(6,20,24,.18);--vign-b:rgba(4,12,16,.45);--vign-box:rgba(8,24,28,.55);
+  --scroll-thumb:#2a5a68;--scroll-track:#0c1a20;
+  --tip-a:rgba(14,32,38,.97);--tip-b:rgba(10,24,30,.97);--tip-border:#3a7a8c;
+  --tip-ink:#d8f0e8;--tip-h:#e8fff8;--tip-tag:#7ec8b0;--tip-row:#b8e0d4;--tip-hi:#b8f0dc;--tip-bl:#7ab0a4;
+  --detail-a:rgba(16,36,42,.97);--detail-b:rgba(10,24,30,.97);--detail-border:#4a8a9c;
+  --detail-ring:#081418;--detail-ink:#d8f0e8;--detail-sub:#7ec8b0;
+  --modal-a:#142830;--modal-b:#0c1c22;--modal-ring1:#061014;--modal-ring2:#2a5a68;
+  --modal-mask:rgba(4,10,12,.75);--modal-inner:rgba(126,200,176,.2);
+  --toast-bg:rgba(14,32,38,.95);
+  --body-fg:#c8e8e0;
+  --res-hover:rgba(126,200,176,.1);
+  --sec-blink:rgba(196,90,64,.55);
+  --rtitle-blink:rgba(196,90,64,.55);
+  --meter-track:rgba(0,0,0,.45);
+  --meter-border:rgba(58,122,140,.5);
+  --meter-a:#3a7a8c;--meter-b:#7ec8b0;
+  --force-bg:rgba(0,0,0,.3);--force-border:rgba(58,122,140,.35);
+  --kv-dash:rgba(58,122,140,.4);
+  --fac-track:rgba(0,0,0,.4);--fac-border:rgba(58,122,140,.4);
+  --fac-a:#1a5a68;--fac-b:#7ec8b0;
+  --log-edge:rgba(58,122,140,.5);--log-tag:rgba(232,112,80,.55);
+  --note-bg:rgba(6,20,24,.5);
+  --safe:rgba(126,200,176,.55);
+  --ph-border:rgba(90,160,160,.4);
+  --detail-act-hover-border:#e89070;
+  --map-pane-bg:#061820;
+  --scroll-thumb-r:#2a5a68;--scroll-track-r:#0c1a20;
+}
+
+/* ───────────────────────────────────────────
+   D. 赭朱（宫墙朱砂 · 暖赭权威）
+   赭石墙色 + 朱印 · 厚重
+   ─────────────────────────────────────────── */
+html[data-theme="zhu"],
+body[data-theme="zhu"]{
+  color-scheme:dark;
+  --bg:#140c0c;
+  --bar:#1e1212;
+  --bar2:#180e0e;
+  --panel:#181010;
+  --panel2:#241616;
+  --top-a:#2a1814;--top-b:#1c100e;
+  --util-a:#1e1212;--util-b:#180e0e;--util-line:#3a201c;
+  --side-a:#181010;--side-b:#120c0c;--side-rgb:24,16,16;
+  --foot-a:#1a1010;--foot-b:#140c0c;
+  --line:#6a3a32;
+  --line2:#8a5048;
+  --gold:#d4a070;
+  --gold-hi:#f0c898;
+  --title:#f8e8d0;
+  --ink:#e8d4c0;
+  --ink-dim:#b89080;
+  --ink-faint:#8a6858;
+  --note:#9a7868;
+  --red:#c23a28;
+  --red-hi:#e04a34;
+  --btn:#2a1814;
+  --btn-a:#3a221c;--btn-b:#2a1814;--btn-border:#8a5048;
+  --on-a:#c23a28;--on-b:#a02018;--on-border:#e88070;--on-text:#fff0e8;
+  --emph-a:#8a5a30;--emph-b:#6a4020;--emph-border:#d4a070;--emph-text:#fff0d8;
+  --prim-a:#6a4a30;--prim-b:#4a3018;--prim-border:#c09060;--prim-text:#fff0e0;
+  --danger-a:#c23a28;--danger-b:#a02018;--danger-border:#e88070;--danger-text:#ffe8e0;
+  --expand-a:#e0a060;--expand-b:#b87838;--expand-border:#f0c898;--expand-fg:#1a100c;
+  --util-on-bg:rgba(194,58,40,.45);--util-on-border:#e04a34;
+  --map-sea:#1a1014;
+  --frame-1:#4a2820;--frame-2:#2a1410;--frame-in:rgba(212,160,112,.3);
+  --vign-a:rgba(20,10,8,.18);--vign-b:rgba(12,6,4,.45);--vign-box:rgba(24,12,8,.55);
+  --scroll-thumb:#6a3a32;--scroll-track:#181010;
+  --tip-a:rgba(40,22,18,.97);--tip-b:rgba(30,16,14,.97);--tip-border:#8a5048;
+  --tip-ink:#ecd8c4;--tip-h:#f8e8d0;--tip-tag:#d4a070;--tip-row:#dcc0a8;--tip-hi:#f0c898;--tip-bl:#b89080;
+  --detail-a:rgba(48,26,20,.97);--detail-b:rgba(34,18,14,.97);--detail-border:#a06858;
+  --detail-ring:#2a1410;--detail-ink:#ecd8c4;--detail-sub:#d4a070;
+  --modal-a:#2e1a16;--modal-b:#1e100e;--modal-ring1:#140c0c;--modal-ring2:#6a3a32;
+  --modal-mask:rgba(8,4,4,.75);--modal-inner:rgba(212,160,112,.25);
+  --toast-bg:rgba(40,22,18,.95);
+  --body-fg:#e8d4c0;
+  --res-hover:rgba(255,210,170,.1);
+  --sec-blink:rgba(224,74,52,.55);
+  --rtitle-blink:rgba(224,74,52,.55);
+  --meter-track:rgba(0,0,0,.45);
+  --meter-border:rgba(138,80,72,.5);
+  --meter-a:#8a5048;--meter-b:#d4a070;
+  --force-bg:rgba(0,0,0,.3);--force-border:rgba(138,80,72,.4);
+  --kv-dash:rgba(138,80,72,.4);
+  --fac-track:rgba(0,0,0,.4);--fac-border:rgba(138,80,72,.4);
+  --fac-a:#6a3a20;--fac-b:#d4a070;
+  --log-edge:rgba(160,90,70,.5);--log-tag:rgba(224,74,52,.55);
+  --note-bg:rgba(20,10,8,.5);
+  --safe:rgba(240,200,152,.55);
+  --ph-border:rgba(160,104,88,.45);
+  --detail-act-hover-border:#e88070;
+  --map-pane-bg:#1a1014;
+  --scroll-thumb-r:#6a3a32;--scroll-track-r:#181010;
+}
+
+/* ───────────────────────────────────────────
+   E. 素宣 · 水墨（当前默认 · 用户选定并深化）
+   宣纸底 · 墨阶层次 · 朱砂印 ≤10%
+   参考：Ink Wash / Kami / Washi Veil / DESIGN.md
+   ─────────────────────────────────────────── */
+html[data-theme="xuan-light"],
+body[data-theme="xuan-light"]{
+  color-scheme:light;
+
+  /* 纸：暖宣，绝不用纯白 */
+  --bg:#f5f4f0;                 /* rice paper ground */
+  --bar:#faf9f6;                /* xuan paper top */
+  --bar2:#f0efe9;
+  --panel:#f7f6f1;
+  --panel2:#edece8;             /* warm paper surface */
+  --top-a:#faf9f6;--top-b:#f0efe8;
+  --util-a:#f0efe9;--util-b:#e8e7e0;--util-line:#dcdcc8;
+  --side-a:#f7f6f1;--side-b:#edece8;--side-rgb:247,246,241;
+  --foot-a:#f0efe9;--foot-b:#e8e7e0;
+
+  /* 线：淡墨发丝，非金边 */
+  --line:#c4c4c4;               /* faint wash */
+  --line2:#8a8a8a;              /* light-medium wash */
+
+  /* 墨阶：浓 → 淡 */
+  --gold:#4d4d4d;               /* meta “金”位 → 中墨（浅底可读） */
+  --gold-hi:#1a1a1a;
+  --title:#0d0d0d;              /* concentrated ink */
+  --ink:#333333;                /* dark wash body */
+  --ink-dim:#6b6b6b;            /* medium wash */
+  --ink-faint:#8a8a8a;
+  --note:#6b6b6b;
+
+  /* 朱砂印：唯一饱和色 */
+  --red:#c23b22;
+  --red-hi:#8b2500;
+
+  /* 按钮：墨 / 印 */
+  --btn:#edece8;
+  --btn-a:#f5f4f0;--btn-b:#e4e3dc;--btn-border:#8a8a8a;
+  --on-a:#c23b22;--on-b:#8b2500;--on-border:#8b2500;--on-text:#faf9f6;
+  --emph-a:#1a1a1a;--emph-b:#0d0d0d;--emph-border:#333333;--emph-text:#f5f4f0;
+  --prim-a:#1a1a1a;--prim-b:#0d0d0d;--prim-border:#333333;--prim-text:#f5f4f0;
+  --danger-a:#c23b22;--danger-b:#8b2500;--danger-border:#8b2500;--danger-text:#faf9f6;
+  --expand-a:#c23b22;--expand-b:#8b2500;--expand-border:#8b2500;--expand-fg:#faf9f6;
+  --util-on-bg:rgba(194,59,34,.14);--util-on-border:#c23b22;
+
+  /* 地图装裱：墨框，非鎏金 */
+  --map-sea:#d6ecf0;
+  --frame-1:#4d4d4d;--frame-2:#1a1a1a;--frame-in:rgba(13,13,13,.18);
+  --vign-a:rgba(13,13,13,.06);--vign-b:rgba(13,13,13,.14);--vign-box:rgba(13,13,13,.1);
+  --scroll-thumb:#c4c4c4;--scroll-track:#f5f4f0;
+  --scroll-thumb-r:#c4c4c4;--scroll-track-r:#f5f4f0;
+
+  /* 浮层：宣纸托 */
+  --tip-a:rgba(250,249,246,.98);--tip-b:rgba(237,236,232,.98);--tip-border:#8a8a8a;
+  --tip-ink:#333333;--tip-h:#0d0d0d;--tip-tag:#c23b22;--tip-row:#4d4d4d;--tip-hi:#1a1a1a;--tip-bl:#6b6b6b;
+  --detail-a:rgba(250,249,246,.985);--detail-b:rgba(245,244,240,.985);--detail-border:#8a8a8a;
+  --detail-ring:#e4e3dc;--detail-ink:#333333;--detail-sub:#c23b22;
+  --modal-a:#faf9f6;--modal-b:#f0efe9;--modal-ring1:#e4e3dc;--modal-ring2:#c4c4c4;
+  --modal-mask:rgba(13,13,13,.35);--modal-inner:rgba(13,13,13,.1);
+  --toast-bg:rgba(26,26,26,.92);
+
+  --body-fg:#333333;
+  --res-hover:rgba(13,13,13,.05);
+  --sec-blink:rgba(194,59,34,.45);
+  --rtitle-blink:rgba(194,59,34,.45);
+
+  --meter-track:rgba(13,13,13,.08);
+  --meter-border:rgba(13,13,13,.14);
+  --meter-a:#8a8a8a;--meter-b:#4d4d4d;
+  --force-bg:rgba(13,13,13,.04);--force-border:rgba(13,13,13,.1);
+  --kv-dash:rgba(13,13,13,.14);
+  --fac-track:rgba(13,13,13,.08);--fac-border:rgba(13,13,13,.12);
+  --fac-a:#4d4d4d;--fac-b:#1a1a1a;
+  --log-edge:rgba(13,13,13,.28);--log-tag:rgba(194,59,34,.45);
+  --note-bg:rgba(13,13,13,.04);
+  --safe:rgba(13,13,13,.4);
+  --ph-border:rgba(13,13,13,.22);
+  --detail-act-hover-border:#c23b22;
+  --map-pane-bg:#e8e7e0;
+
+  color:var(--ink);
+}
+
+/* 水墨 · 组件深化（仅浅色主题） */
+html[data-theme="xuan-light"] body{
+  color:var(--ink);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 8% 0%,rgba(13,13,13,.03),transparent 55%),
+    radial-gradient(ellipse 50% 35% at 100% 100%,rgba(13,13,13,.025),transparent 50%);
+}
+/* 宣纸纤维感：极轻颗粒，勿抢读 */
+html[data-theme="xuan-light"] body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
+  opacity:.035;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Crect width='1' height='1' x='1' y='0' fill='%23333' opacity='.35'/%3E%3Crect width='1' height='1' x='4' y='3' fill='%23333' opacity='.28'/%3E%3Crect width='1' height='1' x='0' y='5' fill='%23333' opacity='.4'/%3E%3C/svg%3E");
+  background-size:6px 6px;
+}
+html[data-theme="xuan-light"] .act-btn:hover{color:#fff}
+/* 顶栏：纸面压淡墨线，去鎏金高光 */
+html[data-theme="xuan-light"] .topbar{
+  box-shadow:0 1px 0 rgba(13,13,13,.06);
+}
+html[data-theme="xuan-light"] .nav-btn{
+  box-shadow:none;
+  background:linear-gradient(180deg,#f7f6f1,#ebeae3);
+  color:#333;
+}
+html[data-theme="xuan-light"] .nav-btn:hover{
+  filter:none;color:#0d0d0d;border-color:#4d4d4d;
+  background:#f0efe9;
+}
+html[data-theme="xuan-light"] .nav-btn.on{
+  background:linear-gradient(180deg,#c23b22,#8b2500);
+  border-color:#8b2500;color:#faf9f6;box-shadow:none;
+}
+html[data-theme="xuan-light"] .nav-btn.emph{
+  background:linear-gradient(180deg,#1a1a1a,#0d0d0d);
+  border-color:#333;color:#f5f4f0;
+}
+/* 主操作：墨笔实心 · 危险=朱砂 */
+html[data-theme="xuan-light"] .act-primary{
+  background:linear-gradient(180deg,#1a1a1a,#0d0d0d);
+  border-color:#333;color:#f5f4f0;
+  box-shadow:none;
+}
+html[data-theme="xuan-light"] .act-primary:hover{filter:brightness(1.15)}
+html[data-theme="xuan-light"] .act-btn{
+  background:linear-gradient(180deg,#c23b22,#8b2500);
+  border-color:#8b2500;color:#faf9f6;box-shadow:none;
+}
+html[data-theme="xuan-light"] .act-btn.alt{
+  background:linear-gradient(180deg,#f5f4f0,#e4e3dc);
+  border-color:#8a8a8a;color:#333;
+}
+/* 分节朱点 = 印泥 */
+html[data-theme="xuan-light"] .sec::before{
+  background:#c23b22;box-shadow:none;border-radius:1px;
+}
+html[data-theme="xuan-light"] .r-title::before{
+  background:#c23b22;box-shadow:none;border-radius:1px;
+}
+/* 地图框：双墨线装裱 */
+html[data-theme="xuan-light"] .map-frame{
+  box-shadow:
+    0 0 0 4px #f5f4f0,
+    0 0 0 5px #4d4d4d,
+    0 0 0 8px #f5f4f0,
+    0 0 0 9px #1a1a1a,
+    inset 0 0 0 1px rgba(13,13,13,.12);
+}
+html[data-theme="xuan-light"] .map-frame::after{
+  background:radial-gradient(ellipse 78% 82% at 50% 48%,
+    rgba(0,0,0,0) 55%,rgba(13,13,13,.06) 82%,rgba(13,13,13,.14) 100%);
+  box-shadow:inset 0 0 60px rgba(13,13,13,.08);
+}
+html[data-theme="xuan-light"] .safe-corner{
+  border-color:rgba(13,13,13,.45);
+}
+/* 选中视图 = 朱印按钮 */
+html[data-theme="xuan-light"] .mv.on{
+  background:linear-gradient(180deg,#c23b22,#8b2500);
+  border-color:#8b2500;color:#faf9f6;
+}
+html[data-theme="xuan-light"] .mv{
+  box-shadow:none;background:rgba(250,249,246,.94);
+}
+/* 底栏主按钮朱印 */
+html[data-theme="xuan-light"] .foot-btn.primary{
+  background:linear-gradient(180deg,#c23b22,#8b2500);
+  border-color:#8b2500;color:#faf9f6;box-shadow:none;
+}
+/* 势力条：墨→淡，不鎏金 */
+html[data-theme="xuan-light"] .fac-bar i{
+  background:linear-gradient(90deg,#8a8a8a,#1a1a1a);
+}
+html[data-theme="xuan-light"] .fac-bar.cool i{background:linear-gradient(90deg,#8a8a8a,#4d4d4d)}
+html[data-theme="xuan-light"] .fac-bar.warm i{background:linear-gradient(90deg,#a85a4a,#c23b22)}
+html[data-theme="xuan-light"] .fac-bar.green i{background:linear-gradient(90deg,#6b8a6b,#3d5a3d)}
+/* 数值高亮：墨字而非鎏金 */
+html[data-theme="xuan-light"] .kv .v,
+html[data-theme="xuan-light"] .fac-head .v,
+html[data-theme="xuan-light"] .force .fv,
+html[data-theme="xuan-light"] .log-item b,
+html[data-theme="xuan-light"] .res-item b{
+  color:#1a1a1a;
+}
+html[data-theme="xuan-light"] .era,
+html[data-theme="xuan-light"] .era b{
+  color:#0d0d0d;
+}
+/* 浮层阴影：纸托轻投影 */
+html[data-theme="xuan-light"] #tip,
+html[data-theme="xuan-light"] #detail .card,
+html[data-theme="xuan-light"] .modal-card{
+  box-shadow:0 8px 28px rgba(13,13,13,.12),0 1px 0 rgba(13,13,13,.06);
+}
+html[data-theme="xuan-light"] .modal-card::before{
+  border-color:rgba(13,13,13,.1);
+}
+html[data-theme="xuan-light"] .modal-foot button{
+  background:linear-gradient(180deg,#c23b22,#8b2500);
+  border-color:#8b2500;color:#faf9f6;box-shadow:none;
+}
+html[data-theme="xuan-light"] .modal-foot button.ghost{
+  background:#f0efe9;color:#333;border-color:#8a8a8a;
+}
+/* 工具条选中 = 淡朱 */
+html[data-theme="xuan-light"] .util-btn.on{
+  color:#8b2500;border-color:#c23b22;background:rgba(194,59,34,.12);
+}
+/* 征兵区提示：淡墨 */
+html[data-theme="xuan-light"] .note{
+  background:rgba(13,13,13,.035);
+  border-left-color:#8a8a8a;
+}
+/* 对比：正文 ≥4.5 锚定 ink=#333 on #f5f4f0 ≈ 10:1 */
+
+/* 主题切换动效（仅背景/边框，避免闪） */
+html[data-theme] body,
+html[data-theme] .topbar,
+html[data-theme] .utilbar,
+html[data-theme] .left,
+html[data-theme] .right{
+  transition:background-color .2s ease-out,border-color .2s ease-out,color .2s ease-out;
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-theme] body,
+  html[data-theme] .topbar,
+  html[data-theme] .utilbar,
+  html[data-theme] .left,
+  html[data-theme] .right{transition:none}
+}

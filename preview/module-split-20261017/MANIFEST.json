@@ -1,0 +1,87 @@
+{
+  "created_at": "2026-10-17",
+  "session": "MODULE_SPLIT_TURNFLOW_20261017",
+  "actor": "opencode",
+  "purpose": "qx-settle.js 拆出第 7 个模块 qx-turnflow.js（进行逻辑）",
+  "source_sha256": {
+    "assets/qx-settle.js": "7053BCBCB874D739A89780540BBB23CF2130C0DBD206AF25D9EDA2F9B71161AA",
+    "assets/qx-core.js": "CF6B74054C51E1C14A533F67F9AD985003A93C8388E9B33CDC2B1710F9AFEC52",
+    "pages/game-shell.html": "125B9D1637E979B8626AE60F99B557EA6E064044461FFBC205F191A428D84E9C"
+  },
+  "target_sha256": {
+    "assets/qx-turnflow.js": "B6B1F15671D2ACD7AF94E06770F333101E86EC014202AF7CC29F1D1F24E0275E",
+    "assets/qx-settle.js": "EA31035321D9AB48133C3AE70B1EF73085D9032057ED3ADB62B88E4B61E983D2",
+    "assets/qx-core.js": "71CF84BF8AFE82F46764F49D67B86786EEF455163BD0A05AF5F1A1A252F19196",
+    "pages/game-shell.html": "0A8E378F2DF39C5E18324F20CAB3FC231EFADA478455615E7EDCB7ECDE46B764"
+  },
+  "files": [
+    {
+      "backup_rel": "assets/qx-settle.js",
+      "target_rel": "assets/qx-settle.js",
+      "bytes": 55080,
+      "sha256": "7053BCBCB874D739A89780540BBB23CF2130C0DBD206AF25D9EDA2F9B71161AA",
+      "action": "OVERWRITE"
+    },
+    {
+      "backup_rel": "assets/qx-core.js",
+      "target_rel": "assets/qx-core.js",
+      "bytes": 6618,
+      "sha256": "CF6B74054C51E1C14A533F67F9AD985003A93C8388E9B33CDC2B1710F9AFEC52",
+      "action": "OVERWRITE"
+    },
+    {
+      "backup_rel": "pages/game-shell.html",
+      "target_rel": "pages/game-shell.html",
+      "bytes": 27307,
+      "sha256": "125B9D1637E979B8626AE60F99B557EA6E064044461FFBC205F191A428D84E9C",
+      "action": "OVERWRITE"
+    },
+    {
+      "backup_rel": "",
+      "target_rel": "assets/qx-turnflow.js",
+      "bytes": 20087,
+      "sha256": "B6B1F15671D2ACD7AF94E06770F333101E86EC014202AF7CC29F1D1F24E0275E",
+      "action": "CREATE"
+    }
+  ],
+  "created_to_delete": [
+    "assets/qx-turnflow.js"
+  ],
+  "protected_untouched": [
+    "assets/qx-params.js",
+    "assets/qx-util.js",
+    "assets/qx-territory.js",
+    "assets/qx-events.js",
+    "assets/qx-save.js",
+    "assets/qx-ui.js",
+    "assets/qx-ui.css",
+    "assets/qx-map.js",
+    "assets/qx-map-data.js",
+    "assets/qx-map-vector.js",
+    "assets/qx-navkeys.js",
+    "tests/**",
+    "verify/**",
+    "qa/**",
+    "docs/**",
+    "_seed-tmp/**",
+    "opencode-relay/**",
+    "preview/**"
+  ],
+  "contract": {
+    "facade_keys": 71,
+    "settle_keys_before": 28,
+    "settle_keys_after": 26,
+    "turnflow_keys": 5,
+    "new_internal_exports": [
+      "buildSnapshot",
+      "snapshotRes",
+      "findNation"
+    ],
+    "note": "3 个内部注入键不被门面转发，E-5 保持；门面键集与键序一字未改"
+  },
+  "restore": {
+    "default": "dry-run, writes nothing",
+    "script": "RESTORE.ps1",
+    "apply": "add -Apply"
+  }
+}

@@ -1,0 +1,6 @@
+【群雄文件归属与文档整理｜长期维护首轮】
+项目 C:\Users\Administrator\Desktop\qunxiong。用户要求 OpenCode 具体执行文件归属、清理和文档整洁，Codex 只调度与验收。先读根目录 AGENTS.md、FILE_INDEX.md、README.md、docs/GAMEPLAY_DECISIONS.md、_AGENT_SYNC.md；这些文件刚更新过一版约定，请核实而不是机械照抄。你的独占写入范围仅 AGENTS.md、FILE_INDEX.md、README.md、docs/FILE_GOVERNANCE_AUDIT.md 和 _AGENT_SYNC.md 中你自己的登记段落。其他文件目录全部只读。尤其不能碰正在工作的地图会话 preview/dynamic-map/**、玩法骨架会话 qx-core.js/tests/**/docs/DEMO_PARAMS.md、生产主页面与地图生成链，也不能清理 opencode-relay/.runtime。
+
+首轮工作：盘点根目录及现行 game-shell 直接依赖、地图生产链、玩法 Demo、动态地图预览与文字资产、事件工坊、测试/验证/QA、文档和旧归档的实际归属。核对 README/FILE_INDEX 中路径、用途、当前状态是否真实；消除明显过时的“主页面还只是原型”“六资源/崇祯仍待裁决”等描述；历史移动清单保留但显式标为历史。将本轮可证实的索引修正写回 FILE_INDEX/README，把潜在重复、失效引用、可归档候选和证据列在 docs/FILE_GOVERNANCE_AUDIT.md。没有核实引用、进程和可逆恢复前不移动、重命名或删除任何文件。正在被其他会话使用的候选仅记待办，不操作。根目录 AGENTS.md 的项目协作规则和用户提供的桌面视频下载约定要保留。
+
+以后每轮 OpenCode 任务完工可按 AGENTS.md 的归属规则核对新增成果；本轮提供一个简短的交付检查清单，供 Codex 后续指派清理。文件移动若确有必要，先输出准确的源/目标/引用扫描/恢复方案，等待 Codex 根据活跃会话情况安排独立操作，别提前搬动。所有结论区分“已验证”和“待确认”。不要使用会挂住后台进程的 question 工具；常规取舍自行按已有约定决定，重大冲突在最终回复里提出。完成标记 FILE_GOVERNANCE_AUDIT_READY，列出改动文件与只读核查证据。

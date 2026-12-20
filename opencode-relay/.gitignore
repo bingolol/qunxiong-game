@@ -1,0 +1,4 @@
+.runtime/
+.smoke/
+*.lock
+*.tmp

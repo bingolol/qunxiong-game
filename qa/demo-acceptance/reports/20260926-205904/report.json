@@ -1,0 +1,305 @@
+{
+  "runId": "20260926-205904",
+  "startedAt": "2026-09-26T12:59:04.894Z",
+  "finishedAt": "2026-09-26T12:59:21.692Z",
+  "page": "C:\\Users\\Administrator\\Desktop\\qunxiong\\qunxiong-main-ui.design\\pages\\game-shell.html",
+  "headless": true,
+  "browser": "msedge.exe",
+  "profile": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\opencode\\qx-qa-demo-acceptance-profile",
+  "env": {
+    "node": "v24.14.1",
+    "platform": "win32 10.0.26200"
+  },
+  "summary": {
+    "total": 20,
+    "ms": 16798,
+    "counts": {
+      "pass": 18,
+      "fail": 0,
+      "waiting": 0,
+      "manual": 2,
+      "skip": 0
+    }
+  },
+  "results": [
+    {
+      "id": "boot-load",
+      "title": "file:// 加载就绪 · 本地资源无缺失 · 无脚本异常",
+      "group": "加载",
+      "status": "pass",
+      "detail": "导航 10 项；本地资源失败 0；外部资源失败 0（CDN，离线环境仅记录）；控制台错误 0；控制台消息共 1 条",
+      "error": null,
+      "evidence": [],
+      "manual": null,
+      "ms": 35
+    },
+    {
+      "id": "topbar-era",
+      "title": "四项资源 / 行动力 / 总人口 / 纪年显示正确，无旧朝残留文案",
+      "group": "顶栏",
+      "status": "pass",
+      "detail": "银 480 · 粮 400 · 兵 24 · 望 60 · AP 3/3 · 人口 480 · 战国 · 秦 孝公元年 春 · 標題「群雄争霸」",
+      "error": null,
+      "evidence": [
+        "shots/01-topbar.png"
+      ],
+      "manual": null,
+      "ms": 294
+    },
+    {
+      "id": "map-image",
+      "title": "地图整图加载（1536×1024 · meet 完整显示）与题款",
+      "group": "地图",
+      "status": "manual",
+      "detail": "底图 1536×1024，viewBox 0 0 1536 1024，preserveAspectRatio xMidYMid meet；左上题款候选区墨色比 0.3988（std 70）/ 对照区 0.5801，比值 0.69；裁图证据见 shots/02-map-crop.png",
+      "error": null,
+      "evidence": [
+        "shots/02-map-crop.png",
+        "shots/02-map.png"
+      ],
+      "manual": "题款「群雄争霸」四字需人工/Codex 视觉核对裁图（黑盒无法 OCR）",
+      "ms": 323
+    },
+    {
+      "id": "select-qin",
+      "title": "秦国点选选中 + 高亮描边 + 左栏展开显示本国准确值",
+      "group": "地图",
+      "status": "pass",
+      "detail": "扫描 954 次命中（553,268）；高亮 href 长度 1015546；情报层级「本国 · 准确值」，兵员「24 万」，动向「银 480 · 粮 400 · 名望 60」",
+      "error": null,
+      "evidence": [
+        "shots/03-select-qin.png"
+      ],
+      "manual": null,
+      "ms": 2379
+    },
+    {
+      "id": "select-other-intel",
+      "title": "他国点选只给估计值，不显示精确银两/粮仓",
+      "group": "情报",
+      "status": "pass",
+      "detail": "楚 · 层级「风闻」· 兵员「兵势可观」· 动向「风闻有异动（详情未详）」· 税粮「未详」",
+      "error": null,
+      "evidence": [
+        "shots/04-select-other.png"
+      ],
+      "manual": null,
+      "ms": 1553
+    },
+    {
+      "id": "intel-table",
+      "title": "探报表 32 国齐全，且无他国精确银两/粮仓列",
+      "group": "情报",
+      "status": "pass",
+      "detail": "32 行；表头 [\"国\",\"情报\",\"兵员\",\"人口/形势\",\"上季动向\",\"状况\"]；出现过的层级 [\"风闻\",\"本国\"]",
+      "error": null,
+      "evidence": [
+        "shots/05-intel-table.png"
+      ],
+      "manual": null,
+      "ms": 321
+    },
+    {
+      "id": "settle-gate-blocked",
+      "title": "朝议未处理时禁止季末结算",
+      "group": "回合流程",
+      "status": "pass",
+      "detail": "待决朝议 2 项（未点选项按钮 6 个）；提示「不能结算：尚有 2 项必须回应的朝议未处理去「大朝会」处理朝议」；结算按钮 disabled；点击被拒（disabled）",
+      "error": null,
+      "evidence": [
+        "shots/06-settle-gate.png"
+      ],
+      "manual": null,
+      "ms": 419
+    },
+    {
+      "id": "resolve-court",
+      "title": "朝议全部处理后放行结算",
+      "group": "回合流程",
+      "status": "pass",
+      "detail": "已处理 2 项朝议（固定取首项）：整军备边银 −10 · 兵力 +2 · | 开仓赈济粮 −12 · 人口 +1 ·",
+      "error": null,
+      "evidence": [],
+      "manual": null,
+      "ms": 12
+    },
+    {
+      "id": "policy-propose-enact",
+      "title": "政策提出→推进，状态为「已推行 · 下季生效」",
+      "group": "政策",
+      "status": "pass",
+      "detail": "「奖励耕战」讨论中→已推行 · 下季生效；AP 3→2；银 470→431（推行费 39 万两，含反对成本上升）；表态 4 席",
+      "error": null,
+      "evidence": [
+        "shots/07-policy-pending.png"
+      ],
+      "manual": null,
+      "ms": 386
+    },
+    {
+      "id": "action-costs",
+      "title": "主动行动按成本扣减四资源与行动力",
+      "group": "行动",
+      "status": "pass",
+      "detail": "募兵：银 431→423、粮 388→382、兵 26→29、AP 2→1；赈济：粮 382→367、望 63→66、AP 1→0；募兵卡头「募兵AP 1银 −8粮 −6」",
+      "error": null,
+      "evidence": [],
+      "manual": null,
+      "ms": 83
+    },
+    {
+      "id": "ap-zero-block",
+      "title": "行动力耗尽后主动行动被拦截",
+      "group": "行动",
+      "status": "pass",
+      "detail": "AP=0 时募兵/赈济/通商均 disabled 且文案含「行动力不足（余 0 点）」，点击无效，资源不变",
+      "error": null,
+      "evidence": [
+        "shots/08-ap-zero.png"
+      ],
+      "manual": null,
+      "ms": 411
+    },
+    {
+      "id": "report-season1",
+      "title": "季末结算出季报：四资源期初/期末 · 收支明细 · 天下纪事 · 32 国行动",
+      "group": "回合流程",
+      "status": "pass",
+      "detail": "第1季 · 孝公元年 春 · 季报；银两 期初 480→433.3 (−46.7)，粮仓 期初 400→391.8 (−8.2)，兵力 期初 24→25.4 (+1.4)，名望 期初 60→67 (+7)；明细 23 行/[\"银两（万两）\",\"粮仓（万石）\",\"兵力 / 名望\"]；纪事 8 条；32 国行动 32 行；结算后顶栏 AP=0",
+      "error": null,
+      "evidence": [
+        "shots/09-report-top.png",
+        "shots/10-report-bottom.png"
+      ],
+      "manual": null,
+      "ms": 821
+    },
+    {
+      "id": "next-season-policy-active",
+      "title": "进入下一季：季节推进 · 政策转为已施行 · 写季初自动档",
+      "group": "回合流程",
+      "status": "pass",
+      "detail": "季节 春→夏，AP 恢复 3/3；自动档 turn=2 phase=season ap=3（写入前 savedAt=1790427547040 → 后 1790427554939）；政策状态「已施行 · 第2季起」",
+      "error": null,
+      "evidence": [
+        "shots/11-policy-active.png"
+      ],
+      "manual": null,
+      "ms": 507
+    },
+    {
+      "id": "auto-save-intact",
+      "title": "季初自动档不被季内行动与失败结算覆盖，刷新后恢复季初状态",
+      "group": "存档",
+      "status": "pass",
+      "detail": "季初快照 银433.3 → 行动后 银425.3（AP 3→2）；失败结算提示「不能结算：尚有 1 项必须回应的朝议未处理去「大朝会」处理朝议」；自动档原文长度 19682 前后一致；刷新后 AP=3、银=433.3、季节=夏，启动面板「大朝会」",
+      "error": null,
+      "evidence": [],
+      "manual": null,
+      "ms": 284
+    },
+    {
+      "id": "manual-save-load",
+      "title": "手动存档 / 读档可往返恢复状态",
+      "group": "存档",
+      "status": "pass",
+      "detail": "存档时 AP3/银433.3 → 变异后银433.3 → 读档恢复银433.3/AP3；待决朝议 1→1；提示「已手动存档 · 第2季 · 孝公元年 夏」/「已读取手动档 · 第2季 · 孝公元年 夏」",
+      "error": null,
+      "evidence": [
+        "shots/12-manual-load.png"
+      ],
+      "manual": null,
+      "ms": 625
+    },
+    {
+      "id": "determinism",
+      "title": "同档同决策结果一致（存档→决策序列→季报全等）",
+      "group": "存档",
+      "status": "pass",
+      "detail": "决策序列：开仓纳之粮 −10 · 人口 +3 ·；季报「第2季 · 孝公元年 夏 · 季报」两 run 全等（四资源 [\"447.4\",\"418.6\",\"23\",\"70\"]、明细 15 行、纪事 7 条、32 国 32 行）",
+      "error": null,
+      "evidence": [
+        "shots/13-determinism-report.png"
+      ],
+      "manual": null,
+      "ms": 1211
+    },
+    {
+      "id": "three-seasons",
+      "title": "至少推进三季并各出季报",
+      "group": "回合流程",
+      "status": "pass",
+      "detail": "本步季报 [\"第2季 · 孝公元年 夏 · 季报\",\"第3季 · 孝公元年 秋 · 季报\",\"第4季 · 孝公元年 冬 · 季报\"]；全程见过第 [1,2,3,4] 季；已结算 4 季；当前 战国 · 秦 孝公二年 春",
+      "error": null,
+      "evidence": [
+        "shots/14-three-seasons.png"
+      ],
+      "manual": null,
+      "ms": 1084
+    },
+    {
+      "id": "narrow-screen",
+      "title": "窄屏（900×700）下顶栏/导航/地图/面板可操作",
+      "group": "适配",
+      "status": "pass",
+      "detail": "900×700：overflowX=false、scrollW=900、资源栏 {\"w\":562,\"h\":26,\"x\":328,\"y\":8}、导航 {\"w\":492,\"h\":35,\"x\":12,\"y\":661}、地图 {\"w\":808,\"h\":602,\"x\":86,\"y\":48}；768×900（参考）：overflowX=false、scrollW=768",
+      "error": null,
+      "evidence": [
+        "shots/15-narrow-900.png",
+        "shots/16-narrow-768.png"
+      ],
+      "manual": null,
+      "ms": 1458
+    },
+    {
+      "id": "zero-resource-block",
+      "title": "资源将归零的主动行动被拦截（≤0 铁律行）",
+      "group": "行动",
+      "status": "manual",
+      "detail": "新局四行动均可用（recruit可用、relief可用、trade可用、envoy可用、scout可用）；实测 1 季净变化：粮 388→374.2（Δ-13.8）、兵 26→22.4（Δ-3.6）、银 470→483.7；推算触「粮 ≤15（赈济单次成本）」需 28 季，触「兵 ≤0 终局」需 8 季",
+      "error": null,
+      "evidence": [
+        "shots/17-zero-block-probe.png"
+      ],
+      "manual": "白盒待审 · 资源为零拦截：黑盒无法在合理步数内构造该前置状态。实测证明——秦开局即背负两线冲突（固定损兵约 3.6 万/季），若靠持续赈济（每季 3 次 = −45 粮）耗粮，兵力会先归零触发终局，「执行后粮仓将 ≤0」一行来不及出现（见 detail 的两个推算季数）。「主动行动费用为零」一侧已由 action-costs（AP=0）黑盒覆盖。请 Codex 复核：① qx-core.js previewAction 中 ≤0 铁律（约 619–622 行）与单测 tests/test-qx-core.js:136–140 是否与当前实现同步且持续通过；② 是否应提供数值实验开关（直接构造低粮/低银）以便黑盒回归。",
+      "ms": 838
+    },
+    {
+      "id": "console-network-final",
+      "title": "全程控制台与网络汇总（本地零失败）",
+      "group": "加载",
+      "status": "pass",
+      "detail": "控制台消息 3 条（error 0）；本地资源失败 0；外部资源失败 0：[]",
+      "error": null,
+      "evidence": [],
+      "manual": null,
+      "ms": 0
+    }
+  ],
+  "evidence": [
+    "shots/01-topbar.png",
+    "shots/02-map-crop.png",
+    "shots/02-map.png",
+    "shots/03-select-qin.png",
+    "shots/04-select-other.png",
+    "shots/05-intel-table.png",
+    "shots/06-settle-gate.png",
+    "shots/07-policy-pending.png",
+    "shots/08-ap-zero.png",
+    "shots/09-report-top.png",
+    "shots/10-report-bottom.png",
+    "shots/11-policy-active.png",
+    "shots/12-manual-load.png",
+    "shots/13-determinism-report.png",
+    "shots/14-three-seasons.png",
+    "shots/15-narrow-900.png",
+    "shots/16-narrow-768.png",
+    "shots/17-zero-block-probe.png"
+  ],
+  "diagnostics": {
+    "pageExceptions": [],
+    "netLocal": [],
+    "netExternal": [],
+    "consoleErrors": []
+  }
+}

@@ -1,0 +1,301 @@
+/* qx · 模块化拆分 · styles/shell-left-panel.css
+ * 职责：左栏明细栏窄/宽两态（.left-mini / .left-body / 左栏顶栏 / 占领停用态 / 省名头 / 主动作 / 属性表 / 进度条 / 驻军 / 底部操作区）
+ * 逐字来源：preview/ui-map-nav-parity-20261004/index.html L1692–L1986（原内联 <style> 的内容区；该元素在原位替换为 <link>）
+ * 除本说明注释外内容逐字未改：原始缩进、原始行尾、原始规则顺序全部保留。
+ * 本页保留 <base href=".../pages/">，相对 URL 会解析到 pages/，故 href 必须写绝对 file:///。
+ */
+/* ═══ 左：明细栏（窄/宽两态） ═══ */
+.left{
+  grid-area:left;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,var(--side-a),var(--side-b));
+  border-right:1px solid var(--line);
+  overflow:hidden;z-index:20;min-width:0;
+}
+/* 窄态：仅约 80px，极简指引 */
+.left.is-collapsed .left-body{ display:none }
+.left.is-collapsed .left-mini{ display:flex }
+/* 宽态：展开完整明细 */
+.left.is-expanded .left-body{ display:flex }
+.left.is-expanded .left-mini{ display:none }
+
+/* 窄态内容：选中后显示疆域关键信息 */
+.left-mini{
+display:none;flex-direction:column;align-items:center;
+justify-content:center;gap:10px;
+flex:1;padding:10px 4px;text-align:center;
+overflow:hidden;
+}
+.left-mini .dot{
+width:14px;height:14px;border-radius:50%;
+background:var(--gold);box-shadow:0 0 8px rgba(212,168,90,.5);
+}
+.left-mini .hint{
+font-size:11px;letter-spacing:2px;line-height:1.6;
+color:var(--ink-dim);writing-mode:vertical-rl;
+}
+/* 未选时显示指引、隐藏信息 */
+.left.is-collapsed:not(.is-selected) .mini-info{ display:none }
+.left.is-collapsed:not(.is-selected) .mini-empty{ display:flex;flex-direction:column;align-items:center;gap:12px }
+/* 选中后不展开：隐藏指引、显示疆域信息 */
+.left.is-collapsed.is-selected .mini-empty{ display:none }
+.left.is-collapsed.is-selected .mini-info{ display:flex;flex-direction:column;align-items:center;gap:6px }
+.mini-info .mname{
+font-family:var(--font-serif);font-size:18px;
+writing-mode:vertical-rl;letter-spacing:4px;
+color:var(--ink-hi);font-weight:600;
+}
+.mini-info .mrule{
+font-size:9px;color:var(--ink-dim);
+letter-spacing:1px;
+}
+.mini-info .msep{
+width:60%;height:1px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+margin:2px 0;
+}
+.mini-info .mstat{
+display:flex;flex-direction:column;align-items:center;gap:1px;
+font-size:10px;
+}
+.mini-info .mstat .mk{
+color:var(--ink-dim);font-size:9px;letter-spacing:2px;
+}
+.mini-info .mstat .mv{
+color:var(--gold-hi);font-size:11px;
+font-variant-numeric:tabular-nums;
+}
+.mini-info .mocc{
+font-size:9px;margin-top:2px;
+padding:2px 5px;border:1px solid var(--line);
+border-radius:2px;color:var(--ink-dim);letter-spacing:1px;
+}
+.mini-info .mocc.is-direct{ color:var(--danger-border);border-color:var(--danger-border) }
+.mini-info .mocc.is-vassal{ color:var(--prim-border);border-color:var(--prim-border) }
+
+/* 宽态内容容器 */
+.left-body{
+  display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;
+}
+.left-scroll{
+  flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:14px 14px 18px;
+  scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-track);
+}
+.left-scroll::-webkit-scrollbar{width:8px}
+.left-scroll::-webkit-scrollbar-track{background:var(--scroll-track)}
+.left-scroll::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:4px}
+
+/* 窄态展开按钮 */
+.left-collapsed-btn{
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;padding:8px;
+  background:linear-gradient(180deg,var(--foot-a),var(--foot-b));
+  border-top:1px solid var(--line);
+}
+.left-collapsed-btn button{
+  font-size:12px;letter-spacing:2px;padding:6px 12px 5px 14px;
+  color:var(--ink-dim);background:var(--btn);
+  border:1px solid var(--line2);border-radius:3px;width:100%;
+}
+.left-collapsed-btn button:hover{color:var(--gold-hi);border-color:var(--line)}
+
+/* 宽态顶栏 */
+.left-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 12px;flex-shrink:0;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+}
+.left-head .prov{
+  font-size:16px;letter-spacing:4px;color:var(--title);
+  font-family:var(--font-serif);
+}
+.left-head .close{
+  width:26px;height:26px;font-size:15px;
+  color:var(--ink-dim);background:var(--btn);
+  border:1px solid var(--line);border-radius:3px;
+  line-height:24px;text-align:center;
+}
+.left-head .close:hover{color:var(--red-hi);border-color:var(--red)}
+
+/* 占领切换（原浮窗内容） */
+.left-occupy{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;flex-shrink:0;
+  border-top:1px solid rgba(140,100,50,.2);
+  background:rgba(0,0,0,.2);
+}
+.left-occupy .occ-btn{
+  flex:1;font-size:13px;letter-spacing:3px;padding:7px 6px 6px;
+  color:var(--on-text);
+  background:linear-gradient(180deg,var(--on-a),var(--on-b));
+  border:1px solid var(--on-border);border-radius:3px;
+}
+.left-occupy .occ-btn.is-direct{
+  background:linear-gradient(180deg,var(--danger-a),var(--danger-b));
+  border-color:var(--danger-border);
+}
+.left-occupy .occ-btn.is-vassal{
+  background:linear-gradient(180deg,var(--prim-a),var(--prim-b));
+  border-color:var(--prim-border);color:var(--prim-text);
+}
+.left-occupy .occ-state{font-size:11px;color:var(--ink-dim);letter-spacing:1px}
+/* 停用态：必须一眼看出「不可点」（原样式与可点按钮完全同观感） */
+.left-occupy .occ-btn:disabled{
+  color:var(--ink-dim);background:rgba(0,0,0,.25);
+  border:1px dashed var(--line2);box-shadow:none;cursor:not-allowed;
+}
+.left-occupy .occ-btn:disabled:hover{filter:none}
+
+/* 窄态时隐藏展开按钮仅显示；宽态反之 */
+.left.is-expanded ~ .left-collapsed-btn,
+.left-expanded .left-collapsed-btn{ display:none }
+.left-collapsed-btn{ display:none }
+.left.is-collapsed.is-selected .left-collapsed-btn{ display:flex }
+.left.is-expanded .left-foot{ display:block }
+.left.is-collapsed .left-foot{ display:none }
+.left.is-collapsed .left-occupy{ display:none }
+
+/* 省名头 */
+.prov-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:8px;margin-bottom:4px;
+}
+.prov-name{
+  font-size:28px;letter-spacing:8px;color:var(--title);
+  text-shadow:0 2px 4px rgba(0,0,0,.55);line-height:1.2;
+}
+.prov-sub{
+  font-size:11px;letter-spacing:2px;color:var(--ink-dim);
+  margin-top:4px;
+}
+
+/* 分区标题 */
+.sec{
+  display:flex;align-items:center;gap:8px;
+  margin:16px 0 10px;font-size:14px;letter-spacing:4px;color:var(--gold);
+}
+.sec::before{
+  content:"";width:3px;height:14px;background:var(--red);
+}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* 主操作：征兵等大按钮 */
+.act-primary{
+  display:block;width:100%;margin-bottom:8px;
+  font-size:16px;letter-spacing:8px;padding:10px 12px 9px;
+  color:var(--prim-text);
+  background:linear-gradient(180deg,var(--prim-a),var(--prim-b));
+  border:1px solid var(--prim-border);border-radius:4px;
+  box-shadow:0 3px 8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,240,200,.2);
+}
+.act-primary:hover{filter:brightness(1.12)}
+.act-primary:active{transform:translateY(1px)}
+.act-primary:disabled{opacity:.45;cursor:not-allowed;filter:none}
+
+/* 2×2 危险操作 */
+.act-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;
+}
+.act-btn{
+  font-size:15px;letter-spacing:4px;padding:9px 6px 8px;
+  color:var(--danger-text);
+  background:linear-gradient(180deg,var(--danger-a),var(--danger-b));
+  border:1px solid var(--danger-border);border-radius:3px;
+  box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,200,180,.2);
+}
+.act-btn:hover{filter:brightness(1.12);color:#fff}
+.act-btn:active{transform:translateY(1px)}
+.act-btn.alt{
+  color:var(--prim-text);
+  background:linear-gradient(180deg,var(--prim-a),var(--prim-b));
+  border-color:var(--prim-border);
+}
+.act-btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+
+/* 本组全部为旧占位（OP_GUIDE 只弹指引、不写数值）：降级为「已停用」观感，
+   把红色/实心的视觉重量让给真正可执行的底栏面板入口 */
+.left [data-op]{
+  color:var(--ink-dim);background:rgba(0,0,0,.22);
+  border:1px dashed var(--line2);box-shadow:none;cursor:default;
+}
+.left [data-op]:hover{
+  color:var(--gold-hi);border-color:var(--gold);
+  background:rgba(255,220,140,.06);filter:none;
+}
+.left [data-op]:active{transform:none}
+
+.act-hint{
+  font-size:11.5px;line-height:1.7;color:var(--ink-faint);
+  letter-spacing:.5px;margin:6px 0 12px;
+}
+
+/* 描述块 */
+.blurb{
+  font-size:12.5px;line-height:1.8;color:var(--ink-dim);
+  margin:0 0 4px;
+}
+.note{
+  font-size:12px;line-height:1.75;color:var(--note);
+  padding:8px 10px;margin:8px 0;
+  background:var(--note-bg);
+  border-left:3px solid var(--line);
+}
+
+/* 属性表 */
+.kv{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:10px;padding:7px 0;
+  border-bottom:1px dashed var(--kv-dash);
+  font-size:13px;
+}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--ink-dim);letter-spacing:2px;flex-shrink:0}
+.kv .v{color:var(--gold-hi);text-align:right;letter-spacing:.5px}
+.kv .v.dim{color:var(--ink)}
+.kv .v small{color:var(--ink-faint);font-size:11px;margin-left:4px}
+
+/* 进度条 */
+.meter{
+  height:6px;margin-top:4px;background:var(--meter-track);
+  border:1px solid var(--meter-border);border-radius:3px;
+  overflow:hidden;
+}
+.meter i{
+  display:block;height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--meter-a),var(--meter-b));
+  transition:width .25s ease-out;
+}
+.meter.good i{background:linear-gradient(90deg,#6e9270,#8fb890)}
+.meter.bad i{background:linear-gradient(90deg,#8a3228,#b84838)}
+.meter.mid i{background:linear-gradient(90deg,#9a7a48,#c4a56e)}
+
+/* 驻军列表 */
+.force-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.force{
+  display:flex;justify-content:space-between;gap:8px;
+  padding:6px 8px;background:var(--force-bg);
+  border:1px solid var(--force-border);border-radius:3px;
+  font-size:12px;
+}
+.force .fn{color:var(--ink)}
+.force .fv{color:var(--gold-hi)}
+
+/* 底部固定操作区 */
+.left-foot{
+  flex-shrink:0;padding:10px 12px;
+  background:linear-gradient(180deg,var(--foot-a),var(--foot-b));
+  border-top:1px solid var(--line);
+}
+.foot-row{display:flex;gap:6px}
+.foot-btn{
+  flex:1;font-size:13px;letter-spacing:2px;padding:8px 4px 7px;
+  color:var(--ink);background:var(--btn);
+  border:1px solid var(--line2);border-radius:3px;
+}
+.foot-btn:hover{filter:brightness(1.12);color:var(--gold-hi)}
+.foot-btn.primary{
+  background:linear-gradient(180deg,var(--on-a),var(--on-b));
+  border-color:var(--on-border);color:var(--on-text);
+}
+
